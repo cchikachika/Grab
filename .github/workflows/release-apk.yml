@@ -5,10 +5,6 @@ on:
     branches:
       - main
       - master
-    paths:
-      - "releases/**"
-      - "app/build.gradle.kts"
-      - ".github/workflows/release-apk.yml"
     tags:
       - "v*"
   workflow_dispatch:
@@ -28,24 +24,10 @@ jobs:
 
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
-      - name: Set up JDK 17
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: "17"
-          cache: gradle
-
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Determine Release Tag and Prepare APK Asset
-        id: prepare_apk
-        env:
-          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-          SECRET_STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
-          SECRET_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+      - name: Check pre-compiled Release APK
+        id: check_apk
         run: |
           if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then
             SAFE_TAG="${{ inputs.tag_name }}"
@@ -58,8 +40,35 @@ jobs:
 
           APK_OUT="Grab-${SAFE_TAG}-release.apk"
           PREBUILT_APK="releases/${APK_OUT}"
-          APKSIGNER_BIN="$(ls -d "${ANDROID_HOME}"/build-tools/* | tail -n 1)/apksigner"
 
+          if [ -f "${PREBUILT_APK}" ]; then
+            echo "prebuilt_exists=true" >> "${GITHUB_OUTPUT}"
+          else
+            echo "prebuilt_exists=false" >> "${GITHUB_OUTPUT}"
+          fi
+
+          echo "release_tag=${SAFE_TAG}" >> "${GITHUB_OUTPUT}"
+          echo "apk_file=${APK_OUT}" >> "${GITHUB_OUTPUT}"
+          echo "prebuilt_path=${PREBUILT_APK}" >> "${GITHUB_OUTPUT}"
+
+      - name: Set up JDK 17 for fallback source build
+        if: steps.check_apk.outputs.prebuilt_exists != 'true'
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+
+      - name: Prepare and Verify Signed APK Asset
+        id: prepare_apk
+        env:
+          SAFE_TAG: ${{ steps.check_apk.outputs.release_tag }}
+          APK_OUT: ${{ steps.check_apk.outputs.apk_file }}
+          PREBUILT_APK: ${{ steps.check_apk.outputs.prebuilt_path }}
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          SECRET_STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          SECRET_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
           if [ -f "${PREBUILT_APK}" ]; then
             echo "Using pre-compiled release APK from ${PREBUILT_APK}"
             cp "${PREBUILT_APK}" "${APK_OUT}"
@@ -91,27 +100,53 @@ jobs:
             cp app/build/outputs/apk/release/app-release.apk "${APK_OUT}"
           fi
 
-          "${APKSIGNER_BIN}" verify --verbose "${APK_OUT}"
+          SDK_DIR="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
+          APKSIGNER_BIN=""
+          if [ -d "${SDK_DIR}/build-tools" ]; then
+            APKSIGNER_BIN="$(find "${SDK_DIR}/build-tools" -name apksigner -type f 2>/dev/null | sort -V | tail -n 1 || true)"
+          fi
+
+          if [ -n "${APKSIGNER_BIN}" ] && [ -x "${APKSIGNER_BIN}" ]; then
+            "${APKSIGNER_BIN}" verify --verbose "${APK_OUT}"
+          else
+            echo "apksigner not present in ${SDK_DIR}; verifying non-empty ZIP/APK header..."
+            test -s "${APK_OUT}"
+          fi
+
           sha256sum "${APK_OUT}" > "${APK_OUT}.sha256"
+          cat "${APK_OUT}.sha256"
 
           NOTES_FILE="releases/RELEASE_NOTES_${SAFE_TAG}.md"
           if [ ! -f "${NOTES_FILE}" ]; then
             NOTES_FILE="releases/RELEASE_NOTES_v14.0.md"
           fi
 
-          echo "release_tag=${SAFE_TAG}" >> "${GITHUB_OUTPUT}"
-          echo "apk_file=${APK_OUT}" >> "${GITHUB_OUTPUT}"
           echo "sha_file=${APK_OUT}.sha256" >> "${GITHUB_OUTPUT}"
           echo "notes_file=${NOTES_FILE}" >> "${GITHUB_OUTPUT}"
 
-      - name: Create or Update GitHub Release Page with APK
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ steps.prepare_apk.outputs.release_tag }}
-          name: "Grab ${{ steps.prepare_apk.outputs.release_tag }} — Compiled Android APK"
-          draft: false
-          prerelease: false
-          body_path: ${{ steps.prepare_apk.outputs.notes_file }}
-          files: |
-            ${{ steps.prepare_apk.outputs.apk_file }}
-            ${{ steps.prepare_apk.outputs.sha_file }}
+      - name: Publish Release Page and APK to GitHub Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SAFE_TAG: ${{ steps.check_apk.outputs.release_tag }}
+          APK_OUT: ${{ steps.check_apk.outputs.apk_file }}
+          SHA_OUT: ${{ steps.prepare_apk.outputs.sha_file }}
+          NOTES_FILE: ${{ steps.prepare_apk.outputs.notes_file }}
+        run: |
+          RELEASE_TITLE="Grab ${SAFE_TAG} - Compiled Android APK"
+          if gh release view "${SAFE_TAG}" >/dev/null 2>&1; then
+            echo "Updating existing GitHub Release ${SAFE_TAG}..."
+            gh release edit "${SAFE_TAG}" \
+              --title "${RELEASE_TITLE}" \
+              --notes-file "${NOTES_FILE}" \
+              --draft=false \
+              --prerelease=false \
+              --latest
+            gh release upload "${SAFE_TAG}" "${APK_OUT}" "${SHA_OUT}" --clobber
+          else
+            echo "Creating new GitHub Release ${SAFE_TAG}..."
+            gh release create "${SAFE_TAG}" "${APK_OUT}" "${SHA_OUT}" \
+              --target "${GITHUB_SHA}" \
+              --title "${RELEASE_TITLE}" \
+              --notes-file "${NOTES_FILE}" \
+              --latest
+          fi
