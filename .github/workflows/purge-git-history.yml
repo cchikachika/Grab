@@ -35,9 +35,23 @@ jobs:
           git filter-repo \
             --path public \
             --path .aistudio \
+            --path .build-outputs \
             --path-glob 'Screenshot_*' \
+            --path-glob 'IMG_*' \
+            --path-glob 'VID_*' \
+            --path-glob 'PXL_*' \
+            --path-glob 'DSC_*' \
+            --path-glob 'image_*' \
             --path-glob '*.MOV' \
             --path-glob '*.mov' \
+            --path-glob '*.MP4' \
+            --path-glob '*.mp4' \
+            --path-glob '*.HEIC' \
+            --path-glob '*.heic' \
+            --path-glob '*.JPG' \
+            --path-glob '*.jpg' \
+            --path-glob '*.JPEG' \
+            --path-glob '*.jpeg' \
             --invert-paths \
             --force
 
