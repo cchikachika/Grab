@@ -1,0 +1,75 @@
+name: Deploy GitHub.io Landing Page
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    paths:
+      - "docs/**"
+      - ".github/workflows/deploy-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  prepare-pages:
+    name: Check Pages Mode and Upload Landing Page
+    runs-on: ubuntu-latest
+    outputs:
+      should_deploy: ${{ steps.pages_mode.outputs.should_deploy }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Detect GitHub Pages source configuration
+        id: pages_mode
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          REPO_NAME="${GITHUB_REPOSITORY#*/}"
+          PAGES_URL="https://${GITHUB_REPOSITORY_OWNER}.github.io/${REPO_NAME}/"
+          BUILD_TYPE="$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq '.build_type' 2>/dev/null || echo 'not_enabled')"
+          echo "Detected GitHub Pages build_type: ${BUILD_TYPE}"
+
+          if [ "${BUILD_TYPE}" = "workflow" ]; then
+            echo "should_deploy=true" >> "${GITHUB_OUTPUT}"
+          elif [ "${BUILD_TYPE}" = "legacy" ]; then
+            echo "should_deploy=false" >> "${GITHUB_OUTPUT}"
+            echo "::notice::GitHub Pages is already active via branch deployment (/docs) at ${PAGES_URL}"
+          else
+            echo "should_deploy=false" >> "${GITHUB_OUTPUT}"
+            echo "::notice::To activate ${PAGES_URL}, open repository Settings > Pages and set Source to 'GitHub Actions' (or 'Deploy from a branch: main /docs')."
+          fi
+
+      - name: Configure GitHub Pages
+        if: steps.pages_mode.outputs.should_deploy == 'true'
+        uses: actions/configure-pages@v5
+
+      - name: Upload docs/ landing page artifact
+        if: steps.pages_mode.outputs.should_deploy == 'true'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: "./docs"
+
+  deploy-pages:
+    name: Publish to github.io
+    needs: prepare-pages
+    if: needs.prepare-pages.outputs.should_deploy == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

@@ -3,439 +3,1448 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Grab v14.0 — Official Release &amp; APK Download</title>
+  <title>Grab — Offline Voice Resonance Studio &amp; Bioacoustic Companion</title>
+  <meta name="description" content="Grab v14.0 for Android: 100% offline voice pitch &amp; formant resonance studio with a single-syllable Mrrow (咕喵) bioacoustic cat synthesizer, 24-segment sleeping cat tail rig, and otter companion." />
+  <meta property="og:title" content="Grab — Offline Voice Resonance Studio &amp; Bioacoustic Companion" />
+  <meta property="og:description" content="100% offline Android voice pitch &amp; resonance studio with single-syllable Mrrow (咕喵) cat bioacoustics. Zero INTERNET permission. Vibe-coded project provided AS IS." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="screenshots/01-live-monitor.png" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <style>
     :root {
-      --bg: #fafafa;
+      --bg: #f6f7f9;
+      --bg-alt: #eef0f4;
       --surface: #ffffff;
-      --text: #141518;
-      --muted: #5a5f6b;
-      --border: #e3e5ea;
-      --accent: #181a1f;
-      --green: #16803c;
-      --gold-bg: #fff8e6;
-      --gold-border: #e6b422;
+      --ink: #111317;
+      --ink-soft: #2a2e37;
+      --muted: #5a606d;
+      --border: #dfe3eb;
+      --border-strong: #c8ceda;
+      --dark-surface: #121419;
+      --dark-card: #1a1d24;
+      --dark-border: #2a2f3a;
+      --amber: #d99b00;
+      --amber-bright: #f0b929;
+      --amber-soft: #fff8e5;
+      --amber-border: #e7c15a;
+      --signal: #15803d;
+      --signal-soft: #eafaf0;
+      --signal-border: #86efac;
       --warn-bg: #fff5f5;
-      --warn-border: #d94a4a;
+      --warn-border: #dc4c4c;
+      --warn-ink: #8f1919;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 11px;
+      --shadow-soft: 0 12px 32px rgba(17, 19, 23, 0.06);
+      --shadow-device: 0 26px 60px rgba(17, 19, 23, 0.16);
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans HK", "Hiragino Sans", "Noto Sans JP", sans-serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Noto Sans HK", "PingFang HK", "Hiragino Sans", "Noto Sans JP", sans-serif;
     }
+
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: var(--sans);
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
+      background:
+        radial-gradient(960px 420px at 12% -6%, rgba(230, 180, 34, 0.11), transparent 60%),
+        radial-gradient(840px 400px at 88% 0%, rgba(21, 128, 61, 0.07), transparent 58%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
     }
-    .wrap {
-      max-width: 980px;
+
+    a { color: inherit; }
+
+    .container {
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 28px 20px 64px;
+      padding: 0 22px;
     }
-    header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      padding-bottom: 18px;
+
+    /* Top Sticky Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(246, 247, 249, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
-    .brand {
+    .topbar-inner {
       display: flex;
-      align-items: baseline;
-      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+      padding: 10px 0;
+      flex-wrap: wrap;
     }
-    .brand h1 {
-      margin: 0;
-      font-size: 1.75rem;
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+    }
+    .brand-name {
+      font-size: 1.32rem;
+      font-weight: 800;
       letter-spacing: -0.03em;
     }
-    .badge {
+    .version-pill {
       font-family: var(--mono);
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 3px 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
       border-radius: 999px;
-      background: var(--gold-bg);
-      border: 1px solid var(--gold-border);
-      color: #6c4f00;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: #6b4c00;
     }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      transition: color 0.16s ease;
+    }
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
     .lang-bar {
       display: inline-flex;
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       border-radius: 999px;
       background: var(--surface);
       padding: 3px;
-      gap: 3px;
+      gap: 2px;
     }
     .lang-btn {
       border: none;
       background: transparent;
-      padding: 6px 14px;
+      padding: 5px 12px;
       border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
+      font-size: 0.8rem;
+      font-weight: 700;
       color: var(--muted);
       cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .lang-btn:hover {
+      color: var(--ink);
     }
     .lang-btn.active {
-      background: var(--accent);
+      background: var(--ink);
       color: #ffffff;
     }
-    .disclaimer {
+
+    .gh-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .gh-nav-btn:hover {
+      border-color: var(--ink);
+      transform: translateY(-1px);
+    }
+
+    /* Vibe-Coded Disclaimer Strip */
+    .warranty-banner {
       margin-top: 20px;
-      padding: 16px 18px;
-      border-radius: 16px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
       background: var(--warn-bg);
       border: 1px solid var(--warn-border);
-      font-size: 0.92rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.89rem;
+      line-height: 1.55;
     }
-    .disclaimer strong {
-      color: #9e1c1c;
+    .warranty-icon {
+      width: 20px;
+      height: 20px;
+      color: var(--warn-ink);
+      flex-shrink: 0;
+      margin-top: 2px;
     }
-    .hero-card {
-      margin-top: 22px;
-      padding: 28px;
-      border-radius: 22px;
-      background: var(--surface);
-      border: 1px solid var(--border);
+    .warranty-banner strong {
+      color: var(--warn-ink);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 36px 0 44px;
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 20px;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
     }
-    .hero-title {
-      margin: 0 0 8px;
-      font-size: 1.6rem;
-      letter-spacing: -0.02em;
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--signal-soft);
+      border: 1px solid var(--signal-border);
+      color: var(--signal);
+      margin-bottom: 16px;
     }
-    .hero-sub {
-      margin: 0;
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--signal);
+      display: inline-block;
+    }
+    .hero h1 {
+      margin: 0 0 16px;
+      font-size: clamp(2.05rem, 4.1vw, 3.15rem);
+      line-height: 1.12;
+      letter-spacing: -0.035em;
+      font-weight: 850;
+    }
+    .hero-lead {
+      margin: 0 0 26px;
+      font-size: 1.07rem;
       color: var(--muted);
-      font-size: 1rem;
+      max-width: 58ch;
     }
-    .cta-row {
+
+    .cta-group {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
+      margin-bottom: 20px;
+    }
+    .btn {
+      display: inline-flex;
       align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 14px 22px;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover {
+      transform: translateY(-1px);
     }
     .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px 24px;
-      border-radius: 14px;
-      background: var(--accent);
+      background: var(--ink);
       color: #ffffff;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.98rem;
+      border: 1px solid var(--ink);
+      box-shadow: 0 10px 24px rgba(17, 19, 23, 0.16);
     }
     .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px 18px;
-      border-radius: 14px;
-      background: var(--bg);
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+    }
+    .btn-secondary:hover {
+      border-color: var(--ink);
+    }
+
+    .checksum-strip {
+      background: var(--surface);
       border: 1px solid var(--border);
-      color: var(--text);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.92rem;
-    }
-    .meta-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 12px;
-    }
-    .meta-box {
+      border-radius: 14px;
       padding: 12px 14px;
-      border-radius: 14px;
-      background: var(--bg);
-      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
     }
-    .meta-label {
-      font-size: 0.76rem;
+    .checksum-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .checksum-label {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--muted);
     }
-    .meta-val {
+    .checksum-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .mini-btn {
       font-family: var(--mono);
-      font-size: 0.9rem;
-      font-weight: 600;
-      margin-top: 2px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink-soft);
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .mini-btn:hover {
+      border-color: var(--ink);
+    }
+    .checksum-code {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--ink-soft);
       word-break: break-all;
-    }
-    .sha-box {
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: #f2f4f7;
+      background: var(--bg);
+      padding: 7px 10px;
+      border-radius: 8px;
       border: 1px solid var(--border);
-      font-family: var(--mono);
-      font-size: 0.82rem;
-      overflow-x: auto;
     }
-    h2.sec-title {
-      margin: 34px 0 14px;
-      font-size: 1.28rem;
+
+    /* Interactive Phone Stage */
+    .stage-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
-    .highlights {
+    .phone-shell {
+      width: 100%;
+      max-width: 318px;
+      background: #14171d;
+      border-radius: 38px;
+      padding: 12px;
+      box-shadow: var(--shadow-device);
+      border: 1px solid #2d323e;
+    }
+    .phone-notch {
+      width: 84px;
+      height: 6px;
+      background: #2b303c;
+      border-radius: 999px;
+      margin: 2px auto 10px;
+    }
+    .phone-screen-wrap {
+      border-radius: 26px;
+      overflow: hidden;
+      background: #ffffff;
+      aspect-ratio: 9 / 19.5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .phone-screen-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .stage-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 16px;
+    }
+    .stage-tab {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .stage-tab:hover {
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+    .stage-tab.active {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+    .stage-caption {
+      margin-top: 9px;
+      font-size: 0.83rem;
+      color: var(--muted);
+      text-align: center;
+      font-weight: 600;
+      min-height: 1.4em;
+    }
+
+    /* Telemetry Strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 8px 0 56px;
+    }
+    .stat-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px 24px;
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-soft);
     }
-    .highlights ul {
+    .stat-value {
+      font-family: var(--mono);
+      font-size: 1.42rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+    .stat-label {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    /* Section Headers */
+    .section {
+      padding: 28px 0 44px;
+    }
+    .section-head {
+      max-width: 720px;
+      margin-bottom: 26px;
+    }
+    .section-kicker {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--amber);
+      margin-bottom: 6px;
+    }
+    .section-title {
+      margin: 0 0 10px;
+      font-size: clamp(1.55rem, 2.8vw, 2.1rem);
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+    .section-sub {
       margin: 0;
-      padding-left: 20px;
+      color: var(--muted);
+      font-size: 0.98rem;
     }
-    .highlights li {
-      margin-bottom: 10px;
-    }
-    .shots {
+
+    /* Feature Bento Grid */
+    .bento-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .feature-card.featured {
+      background: linear-gradient(180deg, #fffdf7 0%, #ffffff 100%);
+      border-color: var(--amber-border);
+    }
+    .feature-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--bg-alt);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+    }
+    .feature-card.featured .feature-icon {
+      background: var(--amber-soft);
+      color: #7c5800;
+    }
+    .feature-card h3 {
+      margin: 0;
+      font-size: 1.08rem;
+      letter-spacing: -0.015em;
+    }
+    .feature-card p {
+      margin: 0;
+      font-size: 0.91rem;
+      color: var(--muted);
+    }
+    .feature-tag {
+      margin-top: auto;
+      padding-top: 8px;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+
+    /* Dark DSP Pipeline Architecture Band */
+    .dsp-band {
+      margin: 20px 0 48px;
+      background: var(--dark-surface);
+      color: #f3f5f8;
+      border-radius: 28px;
+      padding: 36px 32px;
+      border: 1px solid var(--dark-border);
+    }
+    .dsp-band .section-kicker {
+      color: var(--amber-bright);
+    }
+    .dsp-band .section-sub {
+      color: #9da5b4;
+    }
+    .pipeline-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 24px;
+    }
+    .pipe-step {
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      border-radius: 18px;
+      padding: 18px;
+    }
+    .pipe-num {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--amber-bright);
+      margin-bottom: 6px;
+    }
+    .pipe-step h4 {
+      margin: 0 0 8px;
+      font-size: 0.98rem;
+      color: #ffffff;
+    }
+    .pipe-step p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: #9da5b4;
+      line-height: 1.55;
+    }
+
+    /* 5-Screen Synthetic Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
       gap: 14px;
     }
     .shot-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 10px;
-      text-align: center;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .shot-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--ink);
+      box-shadow: var(--shadow-soft);
     }
     .shot-card img {
       width: 100%;
       height: auto;
-      border-radius: 10px;
+      border-radius: 11px;
       border: 1px solid var(--border);
+      display: block;
     }
-    .shot-cap {
+    .shot-title {
+      margin-top: 9px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: center;
+      color: var(--ink);
+    }
+    .shot-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Release & Sideload Spec Card */
+    .release-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 32px;
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+    }
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      font-size: 0.88rem;
+    }
+    .spec-table tr {
+      border-bottom: 1px solid var(--border);
+    }
+    .spec-table tr:last-child {
+      border-bottom: none;
+    }
+    .spec-table th {
+      text-align: left;
+      padding: 10px 8px 10px 0;
+      color: var(--muted);
+      font-weight: 600;
+      width: 38%;
+    }
+    .spec-table td {
+      padding: 10px 0;
+      font-family: var(--mono);
+      font-size: 0.83rem;
+      font-weight: 600;
+      word-break: break-all;
+    }
+    .install-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .install-box h3 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+    .install-steps {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 0.89rem;
+      color: var(--ink-soft);
+    }
+    .install-steps li {
+      margin-bottom: 8px;
+    }
+    .terminal-box {
+      background: #14171d;
+      color: #e5e9f0;
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-family: var(--mono);
+      font-size: 0.77rem;
+      overflow-x: auto;
+      line-height: 1.55;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 56px;
+      padding: 34px 0 54px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+    .footer-legal {
       font-size: 0.8rem;
       color: var(--muted);
-      margin-top: 6px;
-      font-weight: 600;
+      line-height: 1.6;
     }
-    [data-lang] { display: none; }
-    [data-lang].visible { display: block; }
+
+    /* Language visibility */
+    [data-i18n] { display: none; }
+    html[data-active-lang="en"] [data-i18n="en"],
+    html[data-active-lang="jp"] [data-i18n="jp"],
+    html[data-active-lang="hk"] [data-i18n="hk"] {
+      display: revert;
+    }
+
+    @media (max-width: 960px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 24px;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .bento-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .pipeline-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .release-panel {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .nav-links {
+        display: none;
+      }
+      .stats-grid,
+      .bento-grid,
+      .pipeline-grid {
+        grid-template-columns: 1fr;
+      }
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .release-panel {
+        padding: 20px;
+      }
+    }
   </style>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var q = (params.get('lang') || '').toLowerCase();
+      var saved = '';
+      try { saved = localStorage.getItem('grab_lang') || ''; } catch (e) {}
+      var nav = (navigator.language || '').toLowerCase();
+      var initial = 'en';
+      if (q === 'en' || q === 'jp' || q === 'hk') {
+        initial = q;
+      } else if (saved === 'en' || saved === 'jp' || saved === 'hk') {
+        initial = saved;
+      } else if (nav.indexOf('ja') === 0) {
+        initial = 'jp';
+      } else if (nav.indexOf('zh') === 0) {
+        initial = 'hk';
+      }
+      document.documentElement.setAttribute('data-active-lang', initial);
+    })();
+  </script>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="brand">
-        <h1>Grab</h1>
-        <span class="badge">v14.0 Release APK</span>
-      </div>
-      <div class="lang-bar" role="tablist" aria-label="Language Switcher">
-        <button class="lang-btn active" type="button" onclick="setLang('en', this)">EN</button>
-        <button class="lang-btn" type="button" onclick="setLang('jp', this)">日本語</button>
-        <button class="lang-btn" type="button" onclick="setLang('hk', this)">繁體中文（香港）</button>
-      </div>
-    </header>
+  <!-- Top Sticky Navbar -->
+  <nav class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand-link" href="#">
+        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#121417"/>
+          <circle cx="32" cy="32" r="21" stroke="#E6B422" stroke-width="2.5" stroke-opacity="0.35"/>
+          <path d="M13 33H19L23 22L28 43L33 17L38 41L42 27L46 33H51" stroke="#E6B422" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="51" cy="33" r="2.6" fill="#22C55E"/>
+        </svg>
+        <span class="brand-name">Grab</span>
+        <span class="version-pill">v14.0</span>
+      </a>
 
-    <!-- ENGLISH -->
-    <section data-lang="en" class="visible">
-      <div class="disclaimer">
-        <strong>VIBE-CODED PROJECT — NO WARRANTY PROVIDED ("AS IS"):</strong>
-        Grab is an experimental vibe-coded project distributed without warranty of any kind, express or implied. It is not a medical, clinical, or certified speech-therapy tool. Download, install, and use entirely at your own risk.
-      </div>
-
-      <div class="hero-card">
-        <div>
-          <h2 class="hero-title">Grab v14.0 for Android</h2>
-          <p class="hero-sub">100% offline voice pitch &amp; resonance training studio with a single-syllable bioacoustic cat vocalizer (Mrrow / 咕喵), 24-segment sleeping cat tail rig, and 7-persona otter companion.</p>
+      <div class="nav-controls">
+        <div class="nav-links">
+          <a href="#features">
+            <span data-i18n="en">Features</span>
+            <span data-i18n="jp">機能</span>
+            <span data-i18n="hk">核心功能</span>
+          </a>
+          <a href="#dsp">
+            <span data-i18n="en">DSP Pipeline</span>
+            <span data-i18n="jp">音響エンジン</span>
+            <span data-i18n="hk">聲學引擎</span>
+          </a>
+          <a href="#screens">
+            <span data-i18n="en">Screens</span>
+            <span data-i18n="jp">画面一覧</span>
+            <span data-i18n="hk">介面預覽</span>
+          </a>
+          <a href="#download">
+            <span data-i18n="en">Download APK</span>
+            <span data-i18n="jp">APK入手</span>
+            <span data-i18n="hk">下載 APK</span>
+          </a>
         </div>
 
-        <div class="cta-row">
-          <a class="btn-primary" href="apk/Grab-v14.0-release.apk" download="Grab-v14.0-release.apk">Download Grab-v14.0-release.apk (1.6 MB)</a>
-          <a class="btn-secondary" href="apk/Grab-v14.0-release.apk.sha256" download="Grab-v14.0-release.apk.sha256">SHA-256 Checksum File</a>
+        <div class="lang-bar" role="tablist" aria-label="Language Switcher">
+          <button class="lang-btn" type="button" data-lang-btn="en" onclick="setGrabLang('en')">EN</button>
+          <button class="lang-btn" type="button" data-lang-btn="jp" onclick="setGrabLang('jp')">日本語</button>
+          <button class="lang-btn" type="button" data-lang-btn="hk" onclick="setGrabLang('hk')">香港繁中</button>
         </div>
 
-        <div class="meta-grid">
-          <div class="meta-box">
-            <div class="meta-label">Version</div>
-            <div class="meta-val">14.0 (versionCode 14)</div>
-          </div>
-          <div class="meta-box">
-            <div class="meta-label">Android OS</div>
-            <div class="meta-val">Android 7.0+ (API 24–37)</div>
-          </div>
-          <div class="meta-box">
-            <div class="meta-label">APK Signature</div>
-            <div class="meta-val">Scheme v2 Verified</div>
-          </div>
-          <div class="meta-box">
-            <div class="meta-label">Permissions</div>
-            <div class="meta-val">RECORD_AUDIO only (Zero Internet)</div>
-          </div>
-        </div>
-
-        <div>
-          <div class="meta-label" style="margin-bottom:6px;">SHA-256 Digest</div>
-          <div class="sha-box">69412e747f025e5ce01d190c937509edfc2d5a39cf1d1dc60ed37af9211ee9a0  Grab-v14.0-release.apk</div>
-        </div>
-      </div>
-
-      <h2 class="sec-title">What's New in v14.0</h2>
-      <div class="highlights">
-        <ul>
-          <li><strong>Single-Syllable Hi-Fi Cat Vocalizer (Mrrow / 咕喵):</strong> Restricted all cat greetings and replies strictly to 1 syllable using the rolled laryngeal-trill Mrrow model with adjustable single-syllable drawl length and rising-question pitch mirroring.</li>
-          <li><strong>24-Segment Caudal-Spine Nap Tail Rig:</strong> Curled sleeping cat stage flicks and sweeps her tail smoothly when you call her name or make pspsps sibilant calls (supports Tail + Soft Purr and silent Tail Only modes).</li>
-          <li><strong>Unified Cross-Section Settings:</strong> Goal presets, reference pitch drone tracking, resonance overlays, and mic pause states stay synchronized across Live, Resonance, Drone, Cat/Otter, and Clips.</li>
-          <li><strong>Strict Offline Privacy:</strong> Zero INTERNET permission, zero cloud calls, zero telemetry, zero ads.</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- JAPANESE -->
-    <section data-lang="jp">
-      <div class="disclaimer">
-        <strong>重要：バイブコーディング（Vibe-Coded）プロジェクト／完全無保証（AS IS）:</strong>
-        本アプリ（Grab）はバイブコーディングで制作された実験的プロジェクトであり、明示・黙示を問わず一切の保証（NO WARRANTY）を提供しません。医療機器や公認の言語聴覚療法ツールではありません。ダウンロードおよび利用はすべて自己責任で行ってください。
-      </div>
-
-      <div class="hero-card">
-        <div>
-          <h2 class="hero-title">Grab v14.0 Android リリース版 APK</h2>
-          <p class="hero-sub">100%オフライン動作のリアルタイム音声ピッチ＆共鳴トレーニングスタジオ。単音節「咕喵（Mrrow）」限定ハイファイ猫シンセサイザー、24セグメント骨格の丸寝猫尻尾アニメーション、カワウソ対話モードを搭載。</p>
-        </div>
-
-        <div class="cta-row">
-          <a class="btn-primary" href="apk/Grab-v14.0-release.apk" download="Grab-v14.0-release.apk">Grab-v14.0-release.apk をダウンロード (1.6 MB)</a>
-          <a class="btn-secondary" href="apk/Grab-v14.0-release.apk.sha256" download="Grab-v14.0-release.apk.sha256">SHA-256 チェックサム</a>
-        </div>
-
-        <div class="meta-grid">
-          <div class="meta-box">
-            <div class="meta-label">バージョン</div>
-            <div class="meta-val">14.0 (versionCode 14)</div>
-          </div>
-          <div class="meta-box">
-            <div class="meta-label">対応 Android</div>
-            <div class="meta-val">Android 7.0 以上 (API 24–37)</div>
-          </div>
-          <div class="meta-box">
-            <div class="meta-label">署名検証</div>
-            <div class="meta-val">APK Signature v2 検証済</div>
-          </div>
-          <div class="meta-box">
-            <div class="meta-label">使用権限</div>
-            <div class="meta-val">RECORD_AUDIO のみ（通信権限なし）</div>
-          </div>
-        </div>
-
-        <div>
-          <div class="meta-label" style="margin-bottom:6px;">SHA-256 ハッシュ値</div>
-          <div class="sha-box">69412e747f025e5ce01d190c937509edfc2d5a39cf1d1dc60ed37af9211ee9a0  Grab-v14.0-release.apk</div>
-        </div>
-      </div>
-
-      <h2 class="sec-title">v14.0 の主な更新内容</h2>
-      <div class="highlights">
-        <ul>
-          <li><strong>単音節「咕喵（Mrrow）」ハイファイ猫ボイス合成:</strong> 本物の猫の鳴き声に近づけるため、すべての猫応答を1音節の喉鳴り「咕喵（Mrrow）」のみに統一し、単音節の伸び・ピッチ・ゴロゴロ濃度を調整可能にしました。</li>
-          <li><strong>24セグメント骨格の丸寝猫テールアニメーション:</strong> 名前を呼ぶと丸くなって眠る愛猫が尻尾を大きく振って応答します（無音の「尻尾のみ」モードにも対応）。</li>
-          <li><strong>全タブ間の設定完全同期:</strong> 目標プリセット、基準音ドローン追従、共鳴オーバーレイ、マイク一時停止状態が全セクション間で一貫して保持されます。</li>
-          <li><strong>完全オフライン＆プライバシー保護:</strong> INTERNET 権限を一切持たず、すべての処理が端末内で完結します。</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- HONG KONG TRADITIONAL CHINESE -->
-    <section data-lang="hk">
-      <div class="disclaimer">
-        <strong>重要免責聲明：VIBE-CODED 實驗項目／概不提供任何保證（AS IS）:</strong>
-        Grab 屬透過 Vibe Coding 開發的實驗性質項目，所有編譯版 APK 均按「現狀（AS IS）」提供，概不附帶任何明示或暗示之保證（NO WARRANTY）。本程式並非醫療器材或認證言語治療工具，下載、安裝及使用風險概由用家自行承擔。
-      </div>
-
-      <div class="hero-card">
-        <div>
-          <h2 class="hero-title">Grab v14.0 Android 正式編譯版 APK</h2>
-          <p class="hero-sub">100% 本機離線聲音音高與共鳴訓練室，內置單音節高擬真「咕喵（Mrrow）」貓咪物理聲道合成器、24 節尾椎熟睡搖尾互動及 7 角色水獺家族對話伴侶。</p>
-        </div>
-
-        <div class="cta-row">
-          <a class="btn-primary" href="apk/Grab-v14.0-release.apk" download="Grab-v14.0-release.apk">下載 Grab-v14.0-release.apk (1.6 MB)</a>
-          <a class="btn-secondary" href="apk/Grab-v14.0-release.apk.sha256" download="Grab-v14.0-release.apk.sha256">下載 SHA-256 校驗檔</a>
-        </div>
-
-        <div class="meta-grid">
-          <div class="meta-box">
-            <div class="meta-label">版本編號</div>
-            <div class="meta-val">14.0 (versionCode 14)</div>
-          </div>
-          <div class="meta-box">
-            <div class="meta-label">系統需求</div>
-            <div class="meta-val">Android 7.0+ (API 24–37)</div>
-          </div>
-          <div class="meta-box">
-            <div class="meta-label">APK 簽章</div>
-            <div class="meta-val">APK Signature v2 已驗證</div>
-          </div>
-          <div class="meta-box">
-            <div class="meta-label">系統權限</div>
-            <div class="meta-val">僅 RECORD_AUDIO（零網絡權限）</div>
-          </div>
-        </div>
-
-        <div>
-          <div class="meta-label" style="margin-bottom:6px;">SHA-256 校驗碼</div>
-          <div class="sha-box">69412e747f025e5ce01d190c937509edfc2d5a39cf1d1dc60ed37af9211ee9a0  Grab-v14.0-release.apk</div>
-        </div>
-      </div>
-
-      <h2 class="sec-title">v14.0 版本更新重點</h2>
-      <div class="highlights">
-        <ul>
-          <li><strong>單音節高擬真「咕喵」貓咪發聲合成器：</strong> 嚴格限制所有貓咪回應為 1 個音節，並只播放最高擬真度的喉部顫音「咕喵（Mrrow）」，滑桿可自由調整單音節拖音長度、音調、興奮度與呼嚕濃度。</li>
-          <li><strong>24 節尾椎骨骼熟睡搖尾動畫：</strong> 呼喚愛貓名字或發出 pspsps 即可觸發大幅度自然搖尾回應，支援有聲及靜音熟睡模式。</li>
-          <li><strong>跨分頁設定與預設全面同步：</strong> 即時、共鳴、參考音、貓咪／水獺及片段分頁之間的所有目標預設、參考音跟隨與顯示設定完全一致保存。</li>
-          <li><strong>極致私隱保障：</strong> 完全不申請 INTERNET 網絡權限，聲音數據絕不外傳。</li>
-        </ul>
-      </div>
-    </section>
-
-    <h2 class="sec-title">Synthetic UI Previews</h2>
-    <div class="shots">
-      <div class="shot-card">
-        <img src="screenshots/01-live-monitor.png" alt="Live Pitch and Resonance Monitor" />
-        <div class="shot-cap">Live Monitor</div>
-      </div>
-      <div class="shot-card">
-        <img src="screenshots/02-cat-companion-hk.png" alt="Single-Syllable Mrrow Cat Companion" />
-        <div class="shot-cap">Cat (1-Syllable 咕喵)</div>
-      </div>
-      <div class="shot-card">
-        <img src="screenshots/03-otter-companion.png" alt="Otter Family Companion" />
-        <div class="shot-cap">Otter Companion</div>
-      </div>
-      <div class="shot-card">
-        <img src="screenshots/04-resonance-map.png" alt="2D F1 F2 Vowel Resonance Map" />
-        <div class="shot-cap">2D Vowel Map</div>
-      </div>
-      <div class="shot-card">
-        <img src="screenshots/05-reference-drone.png" alt="Reference Pitch Drone" />
-        <div class="shot-cap">Reference Drone</div>
+        <a class="gh-nav-btn" href="https://github.com/cchikachika/Grab-VoiceTrain" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
       </div>
     </div>
-  </div>
+  </nav>
+
+  <main class="container">
+    <!-- Vibe-Coded / No-Warranty Notice -->
+    <div class="warranty-banner" role="note">
+      <svg class="warranty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3L2 20h20L12 3Z"/>
+        <line x1="12" y1="9" x2="12" y2="13.5"/>
+        <circle cx="12" cy="17" r="0.8" fill="currentColor"/>
+      </svg>
+      <div>
+        <span data-i18n="en">
+          <strong>VIBE-CODED PROJECT / NO WARRANTY PROVIDED ("AS IS"):</strong>
+          Grab is an experimental vibe-coded software project distributed strictly without warranty of any kind, express or implied. It is not a medical, clinical, or certified speech-therapy instrument. Install and use entirely at your own risk.
+        </span>
+        <span data-i18n="jp">
+          <strong>重要：バイブコーディング（Vibe-Coded）プロジェクト／完全無保証（AS IS）:</strong>
+          Grab はバイブコーディングで制作された実験的プロジェクトであり、明示・黙示を問わず一切の保証（NO WARRANTY）を提供しません。医療機器や公認の言語聴覚療法ツールではありません。導入および利用はすべて自己責任で行ってください。
+        </span>
+        <span data-i18n="hk">
+          <strong>重要免責聲明：VIBE-CODED 實驗項目／概不提供任何保證（AS IS）:</strong>
+          Grab 屬以 Vibe Coding 開發的個人實驗項目，所有程式碼及 APK 均按「現狀（AS IS）」提供，概不附帶任何明示或暗示保證（NO WARRANTY）。本程式並非醫療器材或認證言語治療工具，下載、安裝及使用風險概由用家自行承擔。
+        </span>
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div>
+        <div class="eyebrow">
+          <span class="pulse-dot"></span>
+          <span data-i18n="en">100% On-Device DSP  |  Zero Internet Permission  |  Android 7.0+</span>
+          <span data-i18n="jp">100% 端末内 DSP  |  通信権限ゼロ  |  Android 7.0 以上</span>
+          <span data-i18n="hk">100% 本機離線 DSP  |  零網絡權限  |  Android 7.0+</span>
+        </div>
+
+        <h1>
+          <span data-i18n="en">Offline Voice Resonance Studio &amp; Single-Syllable Cat Bioacoustics.</span>
+          <span data-i18n="jp">オフライン音声共鳴スタジオ＆単音節「咕喵」生物音響コンパニオン。</span>
+          <span data-i18n="hk">離線聲音共鳴訓練室，與單音節「咕喵」高擬真貓咪聲學伴侶。</span>
+        </h1>
+
+        <p class="hero-lead">
+          <span data-i18n="en">
+            Real-time YIN pitch tracking, 16th-order LPC vowel formant mapping (F1/F2/F3), apparent vocal tract length telemetry, and a physical laryngeal-trill cat vocalizer strictly tuned to a lifelike 1-syllable Mrrow (咕喵) with a 24-segment sleeping cat tail stage.
+          </span>
+          <span data-i18n="jp">
+            リアルタイム YIN 基本周波数追跡、16次 LPC 母音フォルマント解析（F1/F2/F3）、推定声道長モニターに加え、本物の猫に最も近い1音節の喉鳴り「咕喵（Mrrow）」のみを物理合成する猫コンパニオンと24節尾椎の丸寝猫ステージを搭載。
+          </span>
+          <span data-i18n="hk">
+            結合即時 YIN 基頻追蹤、16 階 LPC 母音共振峰地圖（F1/F2/F3）與估算聲道長度分析，並內置嚴格鎖定單音節高擬真喉顫音「咕喵（Mrrow）」的貓咪聲道合成器、24 節尾椎熟睡搖尾舞台與水獺家族對話伴侶。
+          </span>
+        </p>
+
+        <div class="cta-group">
+          <a class="btn btn-primary" href="apk/Grab-v14.0-release.apk" download="Grab-v14.0-release.apk">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12"/>
+              <path d="m7 10 5 5 5-5"/>
+              <path d="M5 21h14"/>
+            </svg>
+            <span data-i18n="en">Download APK v14.0 (1.6 MB)</span>
+            <span data-i18n="jp">APK v14.0 をダウンロード (1.6 MB)</span>
+            <span data-i18n="hk">直接下載 APK v14.0 (1.6 MB)</span>
+          </a>
+
+          <a class="btn btn-secondary" href="https://github.com/cchikachika/Grab-VoiceTrain/releases/latest" target="_blank" rel="noopener noreferrer">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82Z"/>
+              <circle cx="7" cy="7" r="1.5" fill="currentColor"/>
+            </svg>
+            <span data-i18n="en">GitHub Releases Page</span>
+            <span data-i18n="jp">GitHub Releases ページ</span>
+            <span data-i18n="hk">前往 GitHub Releases 專頁</span>
+          </a>
+        </div>
+
+        <div class="checksum-strip">
+          <div class="checksum-top">
+            <span class="checksum-label">SHA-256  |  APK Signature Scheme v2 Verified</span>
+            <div class="checksum-actions">
+              <button class="mini-btn" type="button" id="copyShaBtn" onclick="copySha256()">
+                <span data-i18n="en">Copy Hash</span>
+                <span data-i18n="jp">コピー</span>
+                <span data-i18n="hk">複製校驗碼</span>
+              </button>
+              <a class="mini-btn" href="apk/Grab-v14.0-release.apk.sha256" download="Grab-v14.0-release.apk.sha256">.sha256</a>
+            </div>
+          </div>
+          <div class="checksum-code" id="shaValue">69412e747f025e5ce01d190c937509edfc2d5a39cf1d1dc60ed37af9211ee9a0</div>
+        </div>
+      </div>
+
+      <!-- Interactive Android Phone Stage -->
+      <div class="stage-col">
+        <div class="phone-shell">
+          <div class="phone-notch"></div>
+          <div class="phone-screen-wrap">
+            <img id="heroScreenImg" src="screenshots/01-live-monitor.png" alt="Grab Android Studio Screen Preview" />
+          </div>
+        </div>
+
+        <div class="stage-tabs" role="tablist" aria-label="Screen Preview Switcher">
+          <button class="stage-tab active" type="button" onclick="selectScreen(0)">
+            <span data-i18n="en">Live</span>
+            <span data-i18n="jp">Live</span>
+            <span data-i18n="hk">即時</span>
+          </button>
+          <button class="stage-tab" type="button" onclick="selectScreen(1)">
+            <span data-i18n="en">Cat (咕喵)</span>
+            <span data-i18n="jp">猫 (咕喵)</span>
+            <span data-i18n="hk">貓咪 (咕喵)</span>
+          </button>
+          <button class="stage-tab" type="button" onclick="selectScreen(2)">
+            <span data-i18n="en">Otter</span>
+            <span data-i18n="jp">カワウソ</span>
+            <span data-i18n="hk">水獺</span>
+          </button>
+          <button class="stage-tab" type="button" onclick="selectScreen(3)">
+            <span data-i18n="en">2D Map</span>
+            <span data-i18n="jp">母音マップ</span>
+            <span data-i18n="hk">共鳴地圖</span>
+          </button>
+          <button class="stage-tab" type="button" onclick="selectScreen(4)">
+            <span data-i18n="en">Drone</span>
+            <span data-i18n="jp">基準音</span>
+            <span data-i18n="hk">參考音</span>
+          </button>
+        </div>
+
+        <div class="stage-caption" id="heroScreenCaption">
+          Real-time YIN F0 pitch contour, Apparent VTL (cm), and H1-H2 vocal weight telemetry
+        </div>
+      </div>
+    </section>
+
+    <!-- Telemetry & Privacy Stats -->
+    <section class="stats-grid" aria-label="Technical Highlights">
+      <div class="stat-card">
+        <div class="stat-value">0 Bytes</div>
+        <div class="stat-label">
+          <span data-i18n="en">Cloud traffic — INTERNET permission omitted from AndroidManifest</span>
+          <span data-i18n="jp">外部通信ゼロ — AndroidManifest から INTERNET 権限を完全除外</span>
+          <span data-i18n="hk">外部流量為零 — AndroidManifest 完全不申請 INTERNET 權限</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">1 Syllable</div>
+        <div class="stat-label">
+          <span data-i18n="en">Hi-fi rolled laryngeal-trill Mrrow (咕喵) cat vocalization engine</span>
+          <span data-i18n="jp">本物の猫に近い1音節の喉鳴り「咕喵（Mrrow）」限定シンセ</span>
+          <span data-i18n="hk">鎖定最高擬真度單音節喉部顫音「咕喵（Mrrow）」物理合成</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">16th-Order</div>
+        <div class="stat-label">
+          <span data-i18n="en">Levinson-Durbin LPC formant tracking (F1, F2, F3) + YIN F0</span>
+          <span data-i18n="jp">Levinson-Durbin LPC フォルマント追跡（F1/F2/F3）＋ YIN F0</span>
+          <span data-i18n="hk">Levinson-Durbin LPC 共振峰追蹤（F1/F2/F3）配合 YIN 基頻</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">1.6 MB</div>
+        <div class="stat-label">
+          <span data-i18n="en">R8-minified, V2-signed native Kotlin &amp; Jetpack Compose APK</span>
+          <span data-i18n="jp">R8 最小化・V2 署名済みの軽量 Kotlin + Jetpack Compose APK</span>
+          <span data-i18n="hk">經 R8 精簡壓縮及 V2 簽署之原生 Kotlin + Compose APK</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Bento Grid -->
+    <section class="section" id="features">
+      <div class="section-head">
+        <div class="section-kicker">STUDIO MODULES</div>
+        <h2 class="section-title">
+          <span data-i18n="en">Six Acoustic Instruments, Synchronized Across Every Tab</span>
+          <span data-i18n="jp">全タブ間で一貫して同期される 6 つの音響スタジオモジュール</span>
+          <span data-i18n="hk">六大聲學模組，跨分頁設定與目標預設即時一致同步</span>
+        </h2>
+        <p class="section-sub">
+          <span data-i18n="en">Goal presets, noise floor thresholds, smoothing, resonance overlays, and microphone pause state remain unified wherever you practice.</span>
+          <span data-i18n="jp">目標プリセット、ノイズゲート閾値、スムージング、共鳴オーバーレイ、マイク一時停止状態はすべてのセクション間で自動的に統一・保持されます。</span>
+          <span data-i18n="hk">無論切換至哪一個練習分頁，目標預設範圍、雜訊閘門、平滑度、共鳴疊加線與咪高峰暫停狀態均保持一致。</span>
+        </p>
+      </div>
+
+      <div class="bento-grid">
+        <article class="feature-card featured">
+          <div class="feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 19c4.4 0 8-3.1 8-7V5l-3.2 2.4A8.6 8.6 0 0 0 12 6c-1.8 0-3.4.5-4.8 1.4L4 5v7c0 3.9 3.6 7 8 7Z"/>
+              <circle cx="9.5" cy="12" r="1" fill="currentColor"/>
+              <circle cx="14.5" cy="12" r="1" fill="currentColor"/>
+            </svg>
+          </div>
+          <h3>
+            <span data-i18n="en">Single-Syllable Mrrow (咕喵) Cat Synthesizer</span>
+            <span data-i18n="jp">単音節「咕喵（Mrrow）」ハイファイ猫ボイス</span>
+            <span data-i18n="hk">單音節「咕喵（Mrrow）」高擬真貓咪合成器</span>
+          </h3>
+          <p>
+            <span data-i18n="en">Restricted strictly to 1 syllable using the rolled laryngeal-trill Mrrow vocal-tract contour. Fine-tune single-syllable drawl length, pitch register, excitement, purr trill depth, and rising question inflection.</span>
+            <span data-i18n="jp">本物の猫の鳴き声に最も近い 1 音節の喉頭トリル「咕喵（Mrrow）」のみを発声。単音節の伸び（長さ）、ピッチ、興奮度、ゴロゴロ濃度、疑問イントネーション追従を自在に調整できます。</span>
+            <span data-i18n="hk">嚴格限制所有貓咪回應為 1 個音節，只播放最高擬真度的喉部顫音「咕喵（Mrrow）」。提供滑桿微調單音節拖音長度、音調高低、興奮度、呼嚕顫音濃度及尾音上揚呼應。</span>
+          </p>
+          <div class="feature-tag">CatSyllableKind.MRROW  |  1-Syllable Lock</div>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 16c2.5-6 6.5-8 10-5s5 1 6-5"/>
+              <circle cx="20" cy="6" r="2"/>
+            </svg>
+          </div>
+          <h3>
+            <span data-i18n="en">24-Segment Sleeping Cat Tail Rig</span>
+            <span data-i18n="jp">24セグメント骨格の丸寝猫テール応答</span>
+            <span data-i18n="hk">24 節尾椎骨骼熟睡搖尾互動舞台</span>
+          </h3>
+          <p>
+            <span data-i18n="en">Call your curled sleeping cat's custom name or make pspsps sibilant calls to trigger broad, organic caudal-spine tail sweeps—with optional silent Tail-Only deep-nap mode.</span>
+            <span data-i18n="jp">丸くなって眠る愛猫の名前を呼ぶか「pspsps」と呼びかけると、24節の尾椎リグが滑らかにしなって応答。無音で尻尾だけを振る熟睡モードにも対応。</span>
+            <span data-i18n="hk">對咪高峰呼喚愛貓自訂名字或發出 pspsps，蜷縮熟睡的貓咪即會以 24 節尾椎骨骼擺動尾巴回應，支援有聲呼嚕及靜音「只搖尾巴」模式。</span>
+          </p>
+          <div class="feature-tag">24-Joint Caudal Kinematics  |  Sibilant Trigger</div>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="2 12 6 12 9 4 13 20 17 9 20 12 22 12"/>
+            </svg>
+          </div>
+          <h3>
+            <span data-i18n="en">Real-Time Pitch, VTL &amp; Vocal Weight</span>
+            <span data-i18n="jp">リアルタイム音高・声道長・声帯ウェイト</span>
+            <span data-i18n="hk">即時基頻音高、聲道長度與聲帶重量</span>
+          </h3>
+          <p>
+            <span data-i18n="en">Tracks fundamental frequency (Hz &amp; musical note), vowel-invariant formant spacing (Delta-F), apparent vocal tract length (cm), and glottal H1-H2 spectral tilt on a scrolling canvas.</span>
+            <span data-i18n="jp">基本周波数（Hz・音名）、母音非依存フォルマント間隔（Delta-F）、見かけの声道長（VTL cm）、声門ウェイト（H1-H2 dB）をスクロール波形上にリアルタイム描画。</span>
+            <span data-i18n="hk">即時追蹤基頻（Hz 與音名）、跨母音平均共振峰間距（Delta-F）、估算聲道長度（VTL cm）及 H1-H2 聲門重量，並繪製滾動軌跡圖。</span>
+          </p>
+          <div class="feature-tag">YIN F0  |  Delta-F VTL  |  H1-H2 dB</div>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="4 5 20 5 16 19 8 19 4 5"/>
+              <circle cx="13" cy="11" r="2" fill="currentColor"/>
+            </svg>
+          </div>
+          <h3>
+            <span data-i18n="en">2D F1 / F2 Vowel Resonance Map</span>
+            <span data-i18n="jp">2D F1 / F2 母音フォルマント共鳴マップ</span>
+            <span data-i18n="hk">2D F1 / F2 母音共鳴四邊形地圖</span>
+          </h3>
+          <p>
+            <span data-i18n="en">Plots jaw openness (F1) against oral brightness (F2) inside an interactive vowel quadrilateral (/i/, /e/, /ae/, /a/, /u/) with live glowing trails and guided resonance drills.</span>
+            <span data-i18n="jp">開口度（F1）と口腔の明るさ（F2）を母音四辺形（/i/・/e/・/ae/・/a/・/u/）上にリアルタイムプロット。ガイド付き共鳴シェイピング練習を収録。</span>
+            <span data-i18n="hk">將開口度（F1）與口腔明亮度（F2）即時投射至母音四邊形（/i/、/e/、/ae/、/a/、/u/），附設動態軌跡與共鳴塑形練習指引。</span>
+          </p>
+          <div class="feature-tag">16th-Order LPC  |  Cardinal Landmarks</div>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="8"/>
+              <path d="M9 10h.01M15 10h.01"/>
+              <path d="M9.5 14.5c1.5 1.2 3.5 1.2 5 0"/>
+            </svg>
+          </div>
+          <h3>
+            <span data-i18n="en">7-Persona Otter Family Companion</span>
+            <span data-i18n="jp">7キャラクターのカワウソ対話モード</span>
+            <span data-i18n="hk">7 角色水獺家族互動對話伴侶</span>
+          </h3>
+          <p>
+            <span data-i18n="en">Switch among Classic, Big Bro, Lil Sis, Cousin, PhD Cousin, Crown Nephew, and Happy Nephew otter personas that answer your phrasing with expressive multi-syllable chatter trills.</span>
+            <span data-i18n="jp">7種類の個性豊かなカワウソ声色ペルソナを切り替え可能。発話の長さや疑問調イントネーションに反応して表情豊かなチャターで返答します。</span>
+            <span data-i18n="hk">內置經典、哥哥、妹妹、表親、博士表親、皇冠外甥及開心姪仔 7 款水獺聲線，依你的語句長度與語氣即時合成多音節叫聲回應。</span>
+          </p>
+          <div class="feature-tag">7 Acoustic Personas  |  Prosody Mirroring</div>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 18V5l12-2v13"/>
+              <circle cx="6" cy="18" r="3"/>
+              <circle cx="18" cy="16" r="3"/>
+            </svg>
+          </div>
+          <h3>
+            <span data-i18n="en">Goal-Synced Drone &amp; Local Practice Clips</span>
+            <span data-i18n="jp">目標連動ドローン基準音＆ローカル録音分析</span>
+            <span data-i18n="hk">目標同步參考音與本機錄音規格分析</span>
+          </h3>
+          <p>
+            <span data-i18n="en">Phase-continuous Pure Sine, Warm Hum, and Soft Harmonics reference drone synced to your active target preset, paired with on-device SQLite clip history and target-fit scoring.</span>
+            <span data-i18n="jp">選択中の目標プリセットに自動追従する倍音ドローン基準音（Pure Sine / Warm Hum / Soft Harmonics）と、端末内 SQLite 完結の録音クリップ分析を搭載。</span>
+            <span data-i18n="hk">支援自動對齊目標預設中心頻率之連續相位參考音（Pure Sine / Warm Hum / Soft Harmonics），以及 100% 儲存在本機 SQLite 的錄音回放與達標分析。</span>
+          </p>
+          <div class="feature-tag">Phase-Continuous Oscillator  |  Room SQLite</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Dark DSP Signal Chain Section -->
+    <section class="dsp-band" id="dsp">
+      <div class="section-kicker">AIR-GAPPED AUDIO ARCHITECTURE</div>
+      <h2 class="section-title">
+        <span data-i18n="en">Zero Cloud Calls. Every Sample Stays in RAM or Local App Storage.</span>
+        <span data-i18n="jp">クラウド通信ゼロ。すべての音声サンプルは端末メモリとローカル領域内で完結。</span>
+        <span data-i18n="hk">零雲端連線。每一幀音訊樣本均只留存於本機記憶體或應用專屬儲存空間。</span>
+      </h2>
+      <p class="section-sub">
+        <span data-i18n="en">Grab declares only a single Android permission — android.permission.RECORD_AUDIO — making external network transmission impossible at the OS sandbox level.</span>
+        <span data-i18n="jp">Grab が要求する Android 権限は android.permission.RECORD_AUDIO の1つのみ。OS サンドボックスレベルで外部通信が物理的に不可能な設計です。</span>
+        <span data-i18n="hk">Grab 於系統層面僅聲明 android.permission.RECORD_AUDIO 一項權限，從 OS 沙盒根源杜絕任何網絡連線與數據外洩可能。</span>
+      </p>
+
+      <div class="pipeline-grid">
+        <div class="pipe-step">
+          <div class="pipe-num">01 / CAPTURE</div>
+          <h4>16 kHz Mono PCM16</h4>
+          <p>
+            <span data-i18n="en">Low-latency AudioRecord ring buffer with configurable RMS noise gate and high-frequency sibilant energy detector.</span>
+            <span data-i18n="jp">調整可能な RMS ノイズゲートと高域シビラント（pspsps）検出器を備えた低遅延 AudioRecord リングバッファ。</span>
+            <span data-i18n="hk">低延遲 AudioRecord 環形緩衝區，具備可調式 RMS 雜訊閘門與高頻呼喚聲（pspsps）能量偵測。</span>
+          </p>
+        </div>
+        <div class="pipe-step">
+          <div class="pipe-num">02 / ESTIMATE</div>
+          <h4>YIN F0 + 16th-Order LPC</h4>
+          <p>
+            <span data-i18n="en">Parabolic-interpolated YIN pitch estimator paired with pre-emphasized Hamming-windowed Levinson-Durbin formant root solving.</span>
+            <span data-i18n="jp">放物線補間付き YIN 基本周波数推定と、プリエンファシス＋ハミング窓 16次 Levinson-Durbin LPC 共鳴ピーク解析。</span>
+            <span data-i18n="hk">拋物線插值 YIN 基頻估算，結合預加重 Hamming 視窗 16 階 Levinson-Durbin LPC 共振峰求解。</span>
+          </p>
+        </div>
+        <div class="pipe-step">
+          <div class="pipe-num">03 / SYNTHESIZE</div>
+          <h4>24 kHz Bioacoustic Engine</h4>
+          <p>
+            <span data-i18n="en">Dual-regime glottal source + time-varying biquad vocal-tract resonators generating 1-syllable Mrrow (咕喵) trills and otter chatter.</span>
+            <span data-i18n="jp">二段階声門音源と時変バイクアッド声道フィルタにより、単音節「咕喵（Mrrow）」喉鳴り音とカワウソ音声を物理合成。</span>
+            <span data-i18n="hk">雙聲區聲門激勵源配合時變雙二階聲道濾波器，即時物理合成單音節「咕喵（Mrrow）」與水獺叫聲。</span>
+          </p>
+        </div>
+        <div class="pipe-step">
+          <div class="pipe-num">04 / PERSIST</div>
+          <h4>DataStore &amp; Room SQLite</h4>
+          <p>
+            <span data-i18n="en">Cross-tab presets, custom cat names, and recorded WAV clips persist exclusively inside device-private storage.</span>
+            <span data-i18n="jp">全タブ共通プリセット、愛猫の名前、録音クリップは端末内のアプリ専用領域（DataStore / Room）のみに保存。</span>
+            <span data-i18n="hk">跨分頁目標預設、自訂愛貓名字及練習錄音片段，全數僅保存於本機私有 DataStore 與 Room 資料庫。</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Synthetic Screen Captures Gallery -->
+    <section class="section" id="screens">
+      <div class="section-head">
+        <div class="section-kicker">SYNTHETIC COMPOSE UI GALLERY</div>
+        <h2 class="section-title">
+          <span data-i18n="en">Code-Rendered Interface Previews</span>
+          <span data-i18n="jp">コードから直接描画した合成UIスクリーン</span>
+          <span data-i18n="hk">由 Jetpack Compose 程式碼直接渲染之介面預覽</span>
+        </h2>
+        <p class="section-sub">
+          <span data-i18n="en">Click any screen below to load it into the interactive phone frame above. All captures are rendered from Compose code using synthetic telemetry.</span>
+          <span data-i18n="jp">各カードをクリックすると上部のスマートフォンフレームに拡大表示されます（すべて合成テストデータから描画、個人画像ゼロ）。</span>
+          <span data-i18n="hk">點擊下方任何畫面即可切換至上方手機預覽框（所有圖片均由模擬測試數據渲染，絕無任何個人截圖或相片）。</span>
+        </p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="shot-card" onclick="selectScreen(0, true)">
+          <img src="screenshots/01-live-monitor.png" alt="Live Pitch and Resonance Monitor" loading="lazy" />
+          <div class="shot-title">Live Monitor</div>
+          <div class="shot-sub">F0  |  VTL  |  H1-H2</div>
+        </div>
+        <div class="shot-card" onclick="selectScreen(1, true)">
+          <img src="screenshots/02-cat-companion-hk.png" alt="Single-Syllable Mrrow Cat Companion" loading="lazy" />
+          <div class="shot-title">Cat (1-Syllable 咕喵)</div>
+          <div class="shot-sub">Mrrow  |  24-Joint Tail</div>
+        </div>
+        <div class="shot-card" onclick="selectScreen(2, true)">
+          <img src="screenshots/03-otter-companion.png" alt="Otter Family Companion" loading="lazy" />
+          <div class="shot-title">Otter Family</div>
+          <div class="shot-sub">7 Vocal Personas</div>
+        </div>
+        <div class="shot-card" onclick="selectScreen(3, true)">
+          <img src="screenshots/04-resonance-map.png" alt="2D F1 F2 Vowel Resonance Map" loading="lazy" />
+          <div class="shot-title">2D Vowel Map</div>
+          <div class="shot-sub">F1 vs F2 LPC Space</div>
+        </div>
+        <div class="shot-card" onclick="selectScreen(4, true)">
+          <img src="screenshots/05-reference-drone.png" alt="Goal-Synced Reference Pitch Drone" loading="lazy" />
+          <div class="shot-title">Reference Drone</div>
+          <div class="shot-sub">Goal-Synced Harmonics</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download & Release Spec Section -->
+    <section class="section" id="download">
+      <div class="section-head">
+        <div class="section-kicker">RELEASE v14.0 ARTIFACT</div>
+        <h2 class="section-title">
+          <span data-i18n="en">Download Compiled APK &amp; Verify Integrity</span>
+          <span data-i18n="jp">コンパイル済み APK のダウンロードと署名・整合性検証</span>
+          <span data-i18n="hk">下載正式編譯版 APK 及驗證檔案完整性</span>
+        </h2>
+      </div>
+
+      <div class="release-panel">
+        <div>
+          <div class="cta-group">
+            <a class="btn btn-primary" href="apk/Grab-v14.0-release.apk" download="Grab-v14.0-release.apk">
+              <span data-i18n="en">Download Grab-v14.0-release.apk</span>
+              <span data-i18n="jp">Grab-v14.0-release.apk を入手</span>
+              <span data-i18n="hk">下載 Grab-v14.0-release.apk</span>
+            </a>
+            <a class="btn btn-secondary" href="https://github.com/cchikachika/Grab-VoiceTrain/releases/tag/v14.0" target="_blank" rel="noopener noreferrer">
+              <span>GitHub Release v14.0</span>
+            </a>
+          </div>
+
+          <table class="spec-table" aria-label="APK Build Metadata">
+            <tbody>
+              <tr>
+                <th>Application ID</th>
+                <td>com.aistudio.resona.vtxqmn</td>
+              </tr>
+              <tr>
+                <th>Version</th>
+                <td>14.0 (versionCode 14)</td>
+              </tr>
+              <tr>
+                <th>Android Target</th>
+                <td>minSdk 24 (Android 7.0) — targetSdk 37</td>
+              </tr>
+              <tr>
+                <th>Binary Size</th>
+                <td>1,656,295 bytes (~1.6 MB, R8 Shrunk)</td>
+              </tr>
+              <tr>
+                <th>Signature</th>
+                <td>APK Signature Scheme v2 Verified</td>
+              </tr>
+              <tr>
+                <th>Permissions</th>
+                <td>android.permission.RECORD_AUDIO only</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="install-box">
+          <h3>
+            <span data-i18n="en">Android Sideload &amp; Checksum Verification</span>
+            <span data-i18n="jp">インストール手順と SHA-256 検証コマンド</span>
+            <span data-i18n="hk">Android 安裝步驟與 SHA-256 校驗指令</span>
+          </h3>
+          <ol class="install-steps">
+            <li>
+              <span data-i18n="en">Download <strong>Grab-v14.0-release.apk</strong> directly from this page or the GitHub Releases Assets list.</span>
+              <span data-i18n="jp">本ページまたは GitHub Releases の Assets から <strong>Grab-v14.0-release.apk</strong> をダウンロードします。</span>
+              <span data-i18n="hk">由本頁或 GitHub Releases 的 Assets 清單下載 <strong>Grab-v14.0-release.apk</strong>。</span>
+            </li>
+            <li>
+              <span data-i18n="en">Open the APK on your Android 7.0+ phone or tablet and allow installation from your browser/files app if prompted.</span>
+              <span data-i18n="jp">Android 7.0 以上の端末で APK を開き、必要に応じて「不明なアプリのインストール」を許可します。</span>
+              <span data-i18n="hk">於 Android 7.0+ 裝置開啟 APK，如系統提示請允許瀏覽器或檔案管理員安裝應用程式。</span>
+            </li>
+            <li>
+              <span data-i18n="en">Grant microphone permission when starting live voice monitoring or calling your cat.</span>
+              <span data-i18n="jp">起動後、リアルタイム音声モニターや猫への呼びかけを行う際にマイク権限を許可してください。</span>
+              <span data-i18n="hk">啟動後於開始即時監測或呼喚貓咪時授權咪高峰權限即可離線使用。</span>
+            </li>
+          </ol>
+
+          <div class="terminal-box">sha256sum -c Grab-v14.0-release.apk.sha256
+# Expected:
+# 69412e747f025e5ce01d190c937509edfc2d5a39cf1d1dc60ed37af9211ee9a0  Grab-v14.0-release.apk</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-row">
+        <div><strong>Grab v14.0</strong> — Offline Voice Resonance Studio &amp; Bioacoustic Companion</div>
+        <div class="footer-links">
+          <a href="https://github.com/cchikachika/Grab-VoiceTrain" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+          <a href="https://github.com/cchikachika/Grab-VoiceTrain/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>
+          <a href="https://github.com/cchikachika/Grab-VoiceTrain/blob/main/README.md" target="_blank" rel="noopener noreferrer">README (EN)</a>
+          <a href="https://github.com/cchikachika/Grab-VoiceTrain/blob/main/README.ja.md" target="_blank" rel="noopener noreferrer">README (JP)</a>
+          <a href="https://github.com/cchikachika/Grab-VoiceTrain/blob/main/README.zh-HK.md" target="_blank" rel="noopener noreferrer">README (HK)</a>
+        </div>
+      </div>
+
+      <div class="footer-legal">
+        <span data-i18n="en">
+          DISCLAIMER: This is a vibe-coded experimental project provided "AS IS", WITHOUT WARRANTY OF ANY KIND, express or implied, including but not limited to the warranties of merchantability, fitness for a particular purpose, accuracy, or non-infringement. Not a medical device or clinical speech-therapy product.
+        </span>
+        <span data-i18n="jp">
+          免責事項：本ソフトウェアはバイブコーディングによる実験的プロジェクトであり、「現状有姿（AS IS）」で提供され、明示・黙示を問わず一切の保証（NO WARRANTY）を伴いません。医療機器または臨床言語聴覚療法プログラムではありません。
+        </span>
+        <span data-i18n="hk">
+          免責聲明：本軟件屬 Vibe Coding 實驗性質項目，純粹按「現狀（AS IS）」提供，概不附帶任何形式之明示或暗示保證（NO WARRANTY）。本程式並非醫療器材或臨床言語治療工具。
+        </span>
+      </div>
+    </div>
+  </footer>
 
   <script>
-    function setLang(code, btn) {
-      var sections = document.querySelectorAll('[data-lang]');
-      for (var i = 0; i < sections.length; i++) {
-        sections[i].classList.toggle('visible', sections[i].getAttribute('data-lang') === code);
+    var SCREENS = [
+      {
+        src: 'screenshots/01-live-monitor.png',
+        en: 'Live Monitor — Real-time YIN F0 pitch contour, Apparent VTL (cm), and H1-H2 vocal weight',
+        jp: 'リアルタイムモニター — YIN 基本周波数軌跡・推定声道長（VTL）・声帯ウェイト（H1-H2）',
+        hk: '即時監測 — YIN 基頻音高軌跡、估算聲道長度（VTL cm）與 H1-H2 聲帶重量'
+      },
+      {
+        src: 'screenshots/02-cat-companion-hk.png',
+        en: 'Cat Companion — Strictly 1-syllable hi-fi Mrrow (咕喵) vocalizer & 24-segment sleeping cat tail rig',
+        jp: '猫コンパニオン — 単音節「咕喵（Mrrow）」限定ハイファイ声道合成＆24節尾椎の丸寝猫ステージ',
+        hk: '貓咪伴侶 — 單音節高擬真「咕喵（Mrrow）」喉顫音合成器與 24 節尾椎熟睡搖尾舞台'
+      },
+      {
+        src: 'screenshots/03-otter-companion.png',
+        en: 'Otter Companion — 7 family vocal personas responding with prosody-mirrored chatter trills',
+        jp: 'カワウソ対話 — 発話の抑揚に反応して多音節チャターを返す7種類のカワウソ家族ペルソナ',
+        hk: '水獺家族 — 7 款水獺家族聲線角色，依語氣與句長即時合成多音節叫聲回應'
+      },
+      {
+        src: 'screenshots/04-resonance-map.png',
+        en: '2D Vowel Resonance Map — Live 16th-order LPC F1 (openness) vs F2 (oral brightness) tracking',
+        jp: '2D 母音共鳴マップ — 16次 LPC による開口度（F1）× 口腔明亮度（F2）のリアルタイム軌跡',
+        hk: '2D 母音共鳴地圖 — 16 階 LPC 即時追蹤開口度（F1）與口腔明亮度（F2）軌跡'
+      },
+      {
+        src: 'screenshots/05-reference-drone.png',
+        en: 'Reference Pitch Drone — Goal-synced Pure Sine, Warm Hum, and Soft Harmonics generator',
+        jp: 'リファレンス基準音 — 目標プリセットに連動する Pure Sine / Warm Hum / Soft Harmonics',
+        hk: '目標同步參考音 — 自動對齊目標預設中心頻率之 Pure Sine / Warm Hum / Soft Harmonics'
       }
-      var buttons = document.querySelectorAll('.lang-btn');
-      for (var j = 0; j < buttons.length; j++) {
-        buttons[j].classList.toggle('active', buttons[j] === btn);
+    ];
+
+    var currentScreenIdx = 0;
+
+    function syncLangButtons() {
+      var code = document.documentElement.getAttribute('data-active-lang') || 'en';
+      var btns = document.querySelectorAll('[data-lang-btn]');
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.toggle('active', btns[i].getAttribute('data-lang-btn') === code);
+      }
+      updateCaption();
+    }
+
+    function setGrabLang(code) {
+      document.documentElement.setAttribute('data-active-lang', code);
+      try { localStorage.setItem('grab_lang', code); } catch (e) {}
+      syncLangButtons();
+    }
+
+    function updateCaption() {
+      var code = document.documentElement.getAttribute('data-active-lang') || 'en';
+      var cap = document.getElementById('heroScreenCaption');
+      if (cap && SCREENS[currentScreenIdx]) {
+        cap.textContent = SCREENS[currentScreenIdx][code] || SCREENS[currentScreenIdx].en;
       }
     }
+
+    function selectScreen(idx, scrollHero) {
+      if (!SCREENS[idx]) return;
+      currentScreenIdx = idx;
+      var img = document.getElementById('heroScreenImg');
+      if (img) img.src = SCREENS[idx].src;
+      var tabs = document.querySelectorAll('.stage-tab');
+      for (var i = 0; i < tabs.length; i++) {
+        tabs[i].classList.toggle('active', i === idx);
+      }
+      updateCaption();
+      if (scrollHero) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function copySha256() {
+      var sha = '69412e747f025e5ce01d190c937509edfc2d5a39cf1d1dc60ed37af9211ee9a0';
+      var btn = document.getElementById('copyShaBtn');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(sha).then(function () {
+          if (btn) {
+            var prev = btn.textContent;
+            btn.textContent = 'Copied';
+            setTimeout(function () { syncLangButtons(); btn.innerHTML = '<span data-i18n="en">Copy Hash</span><span data-i18n="jp">コピー</span><span data-i18n="hk">複製校驗碼</span>'; }, 1600);
+          }
+        });
+      }
+    }
+
+    syncLangButtons();
   </script>
 </body>
 </html>

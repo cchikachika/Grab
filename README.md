@@ -2,7 +2,7 @@
 
 **Languages:** [English](#english) | [日本語 (Japanese)](#日本語-japanese) ([README.ja.md](README.ja.md)) | [繁體中文（香港）](#繁體中文香港) ([README.zh-HK.md](README.zh-HK.md))
 
-**Release Page & Compiled APK:** [Open Release Page (`releases/README.md`)](releases/README.md) | [Direct APK (`releases/Grab-v14.0-release.apk`)](releases/Grab-v14.0-release.apk) | [Web Release Page (`docs/index.html`)](docs/index.html)
+**Official Website (`github.io`) & Release APK:** [Live Landing Page (`cchikachika.github.io/Grab-VoiceTrain`)](https://cchikachika.github.io/Grab-VoiceTrain/) | [GitHub Releases (`v14.0`)](https://github.com/cchikachika/Grab-VoiceTrain/releases/latest) | [Direct APK (`releases/Grab-v14.0-release.apk`)](releases/Grab-v14.0-release.apk) | [Landing Page Source (`docs/index.html`)](docs/index.html)
 
 ---
 

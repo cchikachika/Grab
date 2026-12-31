@@ -2,7 +2,7 @@
 
 **語言切換:** [English](README.md#english) | [日本語](README.ja.md) | **繁體中文（香港）**
 
-**發佈專頁與 APK 下載:** [發佈專頁 (`releases/README.md`)](releases/README.md) | [編譯版 APK (`releases/Grab-v14.0-release.apk`)](releases/Grab-v14.0-release.apk) | [網頁版發佈頁 (`docs/index.html`)](docs/index.html)
+**官方網站 (`github.io`) 與 APK 下載:** [官方網站 (`cchikachika.github.io/Grab-VoiceTrain`)](https://cchikachika.github.io/Grab-VoiceTrain/) | [GitHub Releases (`v14.0`)](https://github.com/cchikachika/Grab-VoiceTrain/releases/latest) | [編譯版 APK (`releases/Grab-v14.0-release.apk`)](releases/Grab-v14.0-release.apk) | [網頁原始碼 (`docs/index.html`)](docs/index.html)
 
 ---
 
