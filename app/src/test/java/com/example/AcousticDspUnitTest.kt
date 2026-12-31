@@ -675,6 +675,48 @@ class AcousticDspUnitTest {
             maxStageRadiusDp < 104.0
         )
     }
+
+    @Test
+    fun decimator48kTo16kPreservesPitchAndRejectsHighFrequencyAliasing() {
+        val engine = AcousticDspEngine()
+        val fs48 = AcousticDspEngine.CAPTURE_SAMPLE_RATE
+        // Generate 4096 samples at 48 kHz containing 220 Hz voice tone + 13,500 Hz sibilant hiss
+        // (Without anti-aliasing FIR, 13,500 Hz would alias to |16,000 - 13,500| = 2,500 Hz inside F2/F3!)
+        val input48k = ShortArray(AcousticDspEngine.FRAME_SIZE * AcousticDspEngine.DECIMATION_FACTOR + 120) { n ->
+            val voice = 0.50 * sin(2.0 * PI * 220.0 * n / fs48) +
+                0.16 * sin(2.0 * PI * 440.0 * n / fs48)
+            val sibilant = 0.25 * sin(2.0 * PI * 13500.0 * n / fs48)
+            ((voice + sibilant) * Short.MAX_VALUE).toInt()
+                .coerceIn(Short.MIN_VALUE.toInt(), Short.MAX_VALUE.toInt())
+                .toShort()
+        }
+        val decimated = ShortArray(input48k.size / AcousticDspEngine.DECIMATION_FACTOR + 8)
+        val outCount = engine.decimate48kTo16k(input48k, input48k.size, decimated)
+        assertTrue("Expected at least 1024 decimated samples, got $outCount", outCount >= AcousticDspEngine.FRAME_SIZE)
+
+        val tailWindow = decimated.copyOfRange(outCount - AcousticDspEngine.FRAME_SIZE, outCount)
+        val frame = engine.analyzeFrame(tailWindow, noiseGateDb = -50f)
+        assertTrue("Expected voiced frame after 48k->16k FIR decimation", frame.isVoiced)
+        assertNotNull(frame.pitchHz)
+        assertEquals(220f, frame.pitchHz!!, 2.0f)
+        assertEquals("A3", frame.noteName)
+
+        // Pure 13.5 kHz ultrasonic/sibilant signal alone must be strongly attenuated by the 7 kHz Blackman-sinc FIR
+        engine.resetState()
+        val pureHigh48k = ShortArray(AcousticDspEngine.FRAME_SIZE * AcousticDspEngine.DECIMATION_FACTOR + 120) { n ->
+            (0.50 * sin(2.0 * PI * 13500.0 * n / fs48) * Short.MAX_VALUE).toInt().toShort()
+        }
+        val highDec = ShortArray(pureHigh48k.size / AcousticDspEngine.DECIMATION_FACTOR + 8)
+        val highCount = engine.decimate48kTo16k(pureHigh48k, pureHigh48k.size, highDec)
+        val highWindow = highDec.copyOfRange(highCount - AcousticDspEngine.FRAME_SIZE, highCount)
+        var sumSq = 0.0
+        for (s in highWindow) {
+            val v = s / 32768.0
+            sumSq += v * v
+        }
+        val rmsDb = 10.0 * kotlin.math.log10((sumSq / highWindow.size).coerceAtLeast(1e-12))
+        assertTrue("Expected >35 dB stopband attenuation on 13.5 kHz component, got rmsDb=$rmsDb", rmsDb < -42.0)
+    }
 }
 
 

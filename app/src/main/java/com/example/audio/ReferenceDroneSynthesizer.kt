@@ -20,8 +20,8 @@ class ReferenceDroneSynthesizer(
     private val scope: CoroutineScope
 ) {
     companion object {
-        private const val SAMPLE_RATE = 24000
-        private const val CHUNK_SAMPLES = 512
+        private const val SAMPLE_RATE = 48000
+        private const val CHUNK_SAMPLES = 1024
     }
 
     private val isPlayingFlag = AtomicBoolean(false)
@@ -84,8 +84,8 @@ class ReferenceDroneSynthesizer(
                     val activeTimbre = timbre
 
                     for (i in 0 until CHUNK_SAMPLES) {
-                        // Gentle per-sample frequency glide to eliminate zipper noise
-                        currentFreq += (destFreq - currentFreq) * 0.004
+                        // Gentle per-sample frequency glide to eliminate zipper noise at 48 kHz
+                        currentFreq += (destFreq - currentFreq) * 0.002
                         envelope = (envelope + fadeStep).coerceAtMost(1.0)
 
                         val sample = when (activeTimbre) {

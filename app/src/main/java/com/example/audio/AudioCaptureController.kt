@@ -43,6 +43,8 @@ class AudioCaptureController(
     private val activeWavWriter = AtomicReference<WavFileWriter?>(null)
     private var activeRecordingFile: File? = null
     private val recordedFrames = mutableListOf<AcousticFrame>()
+    @Volatile
+    private var activeCaptureSampleRate: Int = AcousticDspEngine.CAPTURE_SAMPLE_RATE
 
     @Volatile
     var noiseGateDb: Float = -46f
@@ -62,18 +64,38 @@ class AudioCaptureController(
     ): Boolean {
         if (!forceRestart && isRunning()) return true
 
-        val minBuf = AudioRecord.getMinBufferSize(
-            AcousticDspEngine.SAMPLE_RATE,
+        val minBuf48k = AudioRecord.getMinBufferSize(
+            AcousticDspEngine.CAPTURE_SAMPLE_RATE,
             AudioFormat.CHANNEL_IN_MONO,
             AudioFormat.ENCODING_PCM_16BIT
         )
-        if (minBuf == AudioRecord.ERROR || minBuf == AudioRecord.ERROR_BAD_VALUE) {
-            onError(context.getString(R.string.err_mic_unavailable))
-            return false
+        val targetRate: Int
+        val minBuf: Int
+        if (minBuf48k != AudioRecord.ERROR && minBuf48k != AudioRecord.ERROR_BAD_VALUE && minBuf48k > 0) {
+            targetRate = AcousticDspEngine.CAPTURE_SAMPLE_RATE
+            minBuf = minBuf48k
+        } else {
+            val minBuf16k = AudioRecord.getMinBufferSize(
+                AcousticDspEngine.SAMPLE_RATE,
+                AudioFormat.CHANNEL_IN_MONO,
+                AudioFormat.ENCODING_PCM_16BIT
+            )
+            if (minBuf16k == AudioRecord.ERROR || minBuf16k == AudioRecord.ERROR_BAD_VALUE) {
+                onError(context.getString(R.string.err_mic_unavailable))
+                return false
+            }
+            targetRate = AcousticDspEngine.SAMPLE_RATE
+            minBuf = minBuf16k
         }
+        activeCaptureSampleRate = targetRate
 
         val previousJob = stopCaptureInternal(keepRecordingState = false)
-        val bufferSize = maxOf(minBuf * 2, AcousticDspEngine.FRAME_SIZE * 4)
+        val hopSamplesAtCaptureRate = if (targetRate == AcousticDspEngine.CAPTURE_SAMPLE_RATE) {
+            AcousticDspEngine.CAPTURE_HOP_SIZE
+        } else {
+            AcousticDspEngine.HOP_SIZE
+        }
+        val bufferSize = maxOf(minBuf * 2, hopSamplesAtCaptureRate * 8)
         val sessionId = sessionCounter.incrementAndGet()
         isCapturing.set(true)
         resetSmoothing()
@@ -91,7 +113,8 @@ class AudioCaptureController(
                 return@launch
             }
 
-            val readChunk = ShortArray(AcousticDspEngine.HOP_SIZE)
+            val readChunk = ShortArray(hopSamplesAtCaptureRate)
+            val decimatedChunk = ShortArray(AcousticDspEngine.HOP_SIZE + 4)
             val rollingWindow = ShortArray(AcousticDspEngine.FRAME_SIZE)
             var currentRecorder: AudioRecord? = null
             var consecutiveFailures = 0
@@ -103,7 +126,7 @@ class AudioCaptureController(
                 while (isActive && isCapturing.get() && sessionCounter.get() == sessionId) {
                     val rec = currentRecorder ?: run {
                         val created = try {
-                            createRecorder(bufferSize)
+                            createRecorder(targetRate, bufferSize)
                         } catch (_: SecurityException) {
                             onError(context.getString(R.string.err_mic_permission_required))
                             return@launch
@@ -217,13 +240,27 @@ class AudioCaptureController(
                         }
                     }
 
-                    // Slide rolling 1024-sample window by HOP_SIZE
-                    if (read >= AcousticDspEngine.FRAME_SIZE) {
-                        System.arraycopy(readChunk, 0, rollingWindow, 0, AcousticDspEngine.FRAME_SIZE)
+                    val dspChunk: ShortArray
+                    val dspCount: Int
+                    if (activeCaptureSampleRate == AcousticDspEngine.CAPTURE_SAMPLE_RATE) {
+                        dspChunk = decimatedChunk
+                        dspCount = dspEngine.decimate48kTo16k(readChunk, read, decimatedChunk)
                     } else {
-                        val keep = AcousticDspEngine.FRAME_SIZE - read
-                        System.arraycopy(rollingWindow, read, rollingWindow, 0, keep)
-                        System.arraycopy(readChunk, 0, rollingWindow, keep, read)
+                        dspChunk = readChunk
+                        dspCount = read
+                    }
+
+                    if (dspCount <= 0) {
+                        continue
+                    }
+
+                    // Slide rolling 1024-sample (16 kHz) vocal-tract window by decimated hop count
+                    if (dspCount >= AcousticDspEngine.FRAME_SIZE) {
+                        System.arraycopy(dspChunk, 0, rollingWindow, 0, AcousticDspEngine.FRAME_SIZE)
+                    } else {
+                        val keep = AcousticDspEngine.FRAME_SIZE - dspCount
+                        System.arraycopy(rollingWindow, dspCount, rollingWindow, 0, keep)
+                        System.arraycopy(dspChunk, 0, rollingWindow, keep, dspCount)
                     }
 
                     val rawFrame = dspEngine.analyzeFrame(rollingWindow, noiseGateDb)
@@ -256,33 +293,42 @@ class AudioCaptureController(
     }
 
     @SuppressLint("MissingPermission")
-    private fun createRecorder(bufferSize: Int): AudioRecord? {
+    private fun createRecorder(preferredRate: Int, bufferSize: Int): AudioRecord? {
         synchronized(recorderLock) {
-            val primary = AudioRecord(
-                MediaRecorder.AudioSource.VOICE_RECOGNITION,
-                AcousticDspEngine.SAMPLE_RATE,
-                AudioFormat.CHANNEL_IN_MONO,
-                AudioFormat.ENCODING_PCM_16BIT,
-                bufferSize
-            )
-            val chosen = if (primary.state == AudioRecord.STATE_INITIALIZED) {
-                primary
+            val ratesToTry = if (preferredRate == AcousticDspEngine.CAPTURE_SAMPLE_RATE) {
+                intArrayOf(AcousticDspEngine.CAPTURE_SAMPLE_RATE, AcousticDspEngine.SAMPLE_RATE)
             } else {
-                primary.release()
-                AudioRecord(
-                    MediaRecorder.AudioSource.MIC,
-                    AcousticDspEngine.SAMPLE_RATE,
+                intArrayOf(preferredRate)
+            }
+            val sourcesToTry = intArrayOf(
+                MediaRecorder.AudioSource.VOICE_RECOGNITION,
+                MediaRecorder.AudioSource.MIC
+            )
+            for (rate in ratesToTry) {
+                val minForRate = AudioRecord.getMinBufferSize(
+                    rate,
                     AudioFormat.CHANNEL_IN_MONO,
-                    AudioFormat.ENCODING_PCM_16BIT,
-                    bufferSize
+                    AudioFormat.ENCODING_PCM_16BIT
                 )
+                if (minForRate <= 0) continue
+                val actualBuf = maxOf(bufferSize, minForRate * 2)
+                for (src in sourcesToTry) {
+                    val candidate = AudioRecord(
+                        src,
+                        rate,
+                        AudioFormat.CHANNEL_IN_MONO,
+                        AudioFormat.ENCODING_PCM_16BIT,
+                        actualBuf
+                    )
+                    if (candidate.state == AudioRecord.STATE_INITIALIZED) {
+                        activeCaptureSampleRate = rate
+                        activeRecorder.set(candidate)
+                        return candidate
+                    }
+                    candidate.release()
+                }
             }
-            if (chosen.state != AudioRecord.STATE_INITIALIZED) {
-                chosen.release()
-                return null
-            }
-            activeRecorder.set(chosen)
-            return chosen
+            return null
         }
     }
 
@@ -321,7 +367,7 @@ class AudioCaptureController(
         val recordingsDir = File(context.filesDir, "recordings")
         recordingsDir.mkdirs()
         val file = File(recordingsDir, "clip_${System.currentTimeMillis()}.wav")
-        val writer = WavFileWriter(file, AcousticDspEngine.SAMPLE_RATE)
+        val writer = WavFileWriter(file, activeCaptureSampleRate)
         return try {
             writer.start()
             synchronized(recordingLock) {

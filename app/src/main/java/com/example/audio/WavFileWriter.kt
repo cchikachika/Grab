@@ -10,7 +10,7 @@ import java.io.RandomAccessFile
  */
 class WavFileWriter(
     private val file: File,
-    private val sampleRate: Int = AcousticDspEngine.SAMPLE_RATE
+    private val sampleRate: Int = AcousticDspEngine.CAPTURE_SAMPLE_RATE
 ) {
     private var outputStream: BufferedOutputStream? = null
     private var dataBytesWritten: Long = 0L

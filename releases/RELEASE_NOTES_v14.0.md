@@ -23,7 +23,8 @@
 | **Build Optimization** | R8 code shrinking, obfuscation & resource shrinking (~1.6 MB) |
 | **Signature Scheme** | APK Signature Scheme v2 (`Verified: true`) |
 | **Permissions** | `android.permission.RECORD_AUDIO` only (Zero `INTERNET` permission) |
-| **SHA-256 Checksum** | `69412e747f025e5ce01d190c937509edfc2d5a39cf1d1dc60ed37af9211ee9a0` |
+| **Audio Pipeline** | Native 48 kHz Mono PCM16 capture, WAV recording & reference drone + 21-tap Blackman-sinc FIR 3:1 decimator (16 kHz LPC) |
+| **SHA-256 Checksum** | `c9bf05ff1a8b3a99012f07934d94060b4f900f631a2476d7577d671ef1afa08a` |
 
 ```bash
 sha256sum -c Grab-v14.0-release.apk.sha256
@@ -35,16 +36,16 @@ sha256sum -c Grab-v14.0-release.apk.sha256
 
 ### What's Included in v14.0
 
-- **Real-Time Pitch, VTL & Vocal Weight Studio (`Live`):** Low-latency parabolic YIN fundamental pitch (`F0` in Hz & musical note), vowel-invariant formant spacing (`Delta-F`), Apparent Vocal Tract Length (`VTL` in cm), and `H1 - H2` glottal vocal weight plotted on a live target-band contour canvas.
+- **Native 48 kHz Capture & Anti-Aliased Dual-Rate DSP (`Live`):** Native 48 kHz hardware `AudioRecord` capture and full-bandwidth 48 kHz WAV clip recording paired with a 21-tap Blackman-sinc anti-aliasing FIR 3:1 decimator (16 kHz) for parabolic YIN fundamental pitch (`F0` in Hz & musical note), vowel-invariant formant spacing (`Delta-F`), Apparent Vocal Tract Length (`VTL` in cm), and `H1 - H2` glottal vocal weight.
 - **2D LPC Vowel Resonance Map & Guided Drills (`Resonance`):** 16th-order Levinson-Durbin LPC formant tracking (`F1`, `F2`, `F3`) inside an interactive vowel quadrilateral (`/i/`, `/e/`, `/ae/`, `/a/`, `/u/`) with guided resonance shaping drills.
-- **Goal-Synced Harmonic Reference Drone (`Drone`):** Phase-continuous `Pure Sine`, `Warm Hum`, and `Soft Harmonics` reference pitch generator synced to your active goal preset or manual Hz target.
-- **Multi-Factor Voice Spec & Coaching Replay (`Clips`):** Private on-device practice recordings with synchronized pitch & resonance contour scrubbing, cross-preset goal fit scoring (`% fit`), and automated acoustic coaching notes.
+- **Goal-Synced 48 kHz Harmonic Reference Drone (`Drone`):** Phase-continuous 48 kHz `Pure Sine`, `Warm Hum`, and `Soft Harmonics` reference pitch generator synced to your active goal preset or manual Hz target.
+- **Multi-Factor Voice Spec & Coaching Replay (`Clips`):** Private on-device 48 kHz WAV practice recordings with synchronized pitch & resonance contour scrubbing, cross-preset goal fit scoring (`% fit`), and automated acoustic coaching notes.
 - **Cross-Section Config Synchronization & 100% Offline Privacy:** Unified preset, calibration, overlay, and mic state persistence across every section using **only** `RECORD_AUDIO` permission (zero `INTERNET` permission, plus hidden acoustic easter eggs inside the app).
 
 ### Installation Instructions
 
 1. Download **`Grab-v14.0-release.apk`** from the **Assets** section below (or from [`https://cchikachika.github.io/Grab/`](https://cchikachika.github.io/Grab/)).
-2. Verify the SHA-256 checksum if desired (`69412e747f025e5ce01d190c937509edfc2d5a39cf1d1dc60ed37af9211ee9a0`).
+2. Verify the SHA-256 checksum if desired (`c9bf05ff1a8b3a99012f07934d94060b4f900f631a2476d7577d671ef1afa08a`).
 3. Open the `.apk` file on your Android 7.0+ device and allow installation from your browser or file manager when prompted.
 
 ---
@@ -53,9 +54,9 @@ sha256sum -c Grab-v14.0-release.apk.sha256
 
 ### v14.0 リリースハイライト
 
-- **リアルタイム音高・声道長・声帯ウェイト計測（Live）:** YIN 基本周波数（`F0`）、母音非依存フォルマント間隔（`Delta-F`・推定声道長 `VTL` cm）、`H1 - H2` 声帯ウェイトを目標帯域コンター上に同時描画。
+- **ネイティブ 48 kHz 収録＆アンチエイリアス二重レート DSP（Live）:** ネイティブ 48 kHz 収録＆フル帯域 48 kHz WAV 録音に加え、21タップ Blackman-sinc アンチエイリアス FIR 3:1 デシメータ（16 kHz）による YIN 基本周波数（`F0`）、母音非依存フォルマント間隔（`Delta-F`・推定声道長 `VTL` cm）、`H1 - H2` 声帯ウェイトを目標帯域コンター上に同時描画。
 - **2D LPC 母音共鳴マップ＆ガイド練習（Resonance）:** 16次 Levinson-Durbin LPC 解析による `F1 × F2` 母音四辺形トラッキングとステップ式共鳴シェイピング練習。
-- **目標連動リファレンス・ドローン＆多角的録音スペック分析（Drone / Clips）:** 目標プリセットに連動する倍音基準音と、同期コンター再生・プリセット別適合度スコア診断を備えたプライベート録音機能。
+- **目標連動 48 kHz リファレンス・ドローン＆多角的録音スペック分析（Drone / Clips）:** 目標プリセットに連動する 48 kHz 倍音基準音と、同期コンター再生・プリセット別適合度スコア診断を備えたフル帯域 48 kHz プライベート録音機能。
 - **全セクション間の設定完全同期＆100%オフライン設計:** `RECORD_AUDIO`（マイク）権限のみを使用し、`INTERNET` 権限は一切不要です。
 
 ### インストール方法
@@ -69,9 +70,9 @@ sha256sum -c Grab-v14.0-release.apk.sha256
 
 ### v14.0 版本重點更新
 
-- **即時基頻音高、聲道長度與聲門重量監測（即時 / Live）：** 同步運算 YIN 基頻（`F0`）、跨母音平均共振峰間距（`Delta-F` 與估算聲道長度 `VTL` cm）及 `H1 - H2` 聲門閉合重量，於目標區間色帶上即時描繪發聲曲線。
+- **原生 48 kHz 全頻寬收音與雙取樣率抗混疊 DSP（即時 / Live）：** 採用原生 48 kHz 收音與全頻寬 48 kHz WAV 錄音，結合 21 階 Blackman-sinc 抗混疊 FIR 3:1 降頻濾波（16 kHz）同步運算 YIN 基頻（`F0`）、跨母音平均共振峰間距（`Delta-F` 與估算聲道長度 `VTL` cm）及 `H1 - H2` 聲門閉合重量。
 - **2D LPC 母音共鳴地圖與塑形練習（共鳴 / Resonance）：** 16 階 Levinson-Durbin LPC 即時追蹤 `F1 × F2` 母音四邊形軌跡，附設循序漸進的共鳴塑形訓練。
-- **目標同步參考音與多維度錄音聲學分析（參考音 / 片段）：** 自動跟隨目標預設中心頻率之連續相位參考音，以及支援同步軌跡回放、跨預設契合度評分（`% fit`）與發聲建議之本機錄音庫。
+- **目標同步 48 kHz 參考音與多維度錄音聲學分析（參考音 / 片段）：** 自動跟隨目標預設中心頻率之 48 kHz 連續相位參考音，以及支援同步軌跡回放、跨預設契合度評分（`% fit`）與發聲建議之本機 48 kHz WAV 錄音庫。
 - **跨分頁設定全面同步與 100% 離線私隱設計：** 各分頁目標預設、參考音跟隨與顯示校準完全一致保存；僅需 `RECORD_AUDIO` 咪高峰權限，絕不申請 `INTERNET` 網絡權限。
 
 ### 安裝步驟

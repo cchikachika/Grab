@@ -36,7 +36,7 @@ All screen captures below are rendered directly from Jetpack Compose code using 
 - **Official GitHub Releases Page (`v14.0`):** [`https://github.com/cchikachika/Grab/releases/latest`](https://github.com/cchikachika/Grab/releases/latest)
 - **Repository Release Folder:** [`releases/README.md`](releases/README.md)
   - APK: [`releases/Grab-v14.0-release.apk`](releases/Grab-v14.0-release.apk) (`v14.0`, `versionCode 14`, R8-minified & resource-shrunk, APK Signature Scheme v2 verified, ~1.6 MB, Android 7.0+ / `minSdk 24`)
-  - SHA-256 Checksum (`69412e747f025e5ce01d190c937509edfc2d5a39cf1d1dc60ed37af9211ee9a0`): [`releases/Grab-v14.0-release.apk.sha256`](releases/Grab-v14.0-release.apk.sha256)
+  - SHA-256 Checksum (`c9bf05ff1a8b3a99012f07934d94060b4f900f631a2476d7577d671ef1afa08a`): [`releases/Grab-v14.0-release.apk.sha256`](releases/Grab-v14.0-release.apk.sha256)
   - Release Notes: [`releases/RELEASE_NOTES_v14.0.md`](releases/RELEASE_NOTES_v14.0.md)
 
 ---
@@ -50,16 +50,16 @@ All screen captures below are rendered directly from Jetpack Compose code using 
 ### Core Voice Training Modules
 
 1. **Real-Time Pitch & Resonance Monitor (`Live`)**
-   - Low-latency 16 kHz mono PCM16 analysis powered by parabolic-interpolated YIN fundamental frequency (`F0`) tracking.
+   - Native 48 kHz mono PCM16 capture and full-bandwidth 48 kHz WAV clip recording, paired with a 21-tap Blackman-sinc anti-aliasing FIR 3:1 decimator (16 kHz) for parabolic-interpolated YIN fundamental frequency (`F0`) tracking and well-conditioned 16-pole LPC vocal-tract analysis.
    - Vowel-invariant formant spacing (`Delta-F`), estimated Apparent Vocal Tract Length (`VTL` in cm), and glottal vocal weight (`H1 - H2` in dB + spectral tilt).
    - Scrolling pitch & resonance contour canvas with customizable target bands (`Feminizing`, `Androgynous`, `Masculinizing`, or custom user presets) synchronized consistently across every tab.
 2. **2D Vowel Resonance Map & Guided Drills (`Resonance`)**
    - Real-time 16th-order Levinson-Durbin LPC vocal-tract peak tracking (`F1`, `F2`, `F3`).
    - Interactive `F1` (jaw openness) vs. `F2` (oral brightness) vowel quadrilateral with cardinal vowel landmarks (`/i/`, `/e/`, `/ae/`, `/a/`, `/u/`) and guided resonance shaping drills.
 3. **Goal-Synced Reference Pitch Drone (`Drone`)**
-   - Continuous phase-coherent reference tone (`Pure Sine`, `Warm Hum`, `Soft Harmonics`) that automatically tracks your active Goal Preset center frequency or locks to a custom Hz target while you monitor your live voice.
+   - Continuous 48 kHz phase-coherent reference tone (`Pure Sine`, `Warm Hum`, `Soft Harmonics`) that automatically tracks your active Goal Preset center frequency or locks to a custom Hz target while you monitor your live voice.
 4. **Offline Practice Clips & Multi-Factor Voice Spec (`Clips`)**
-   - Record private practice clips locally, scrub synchronized pitch and resonance contours, re-score any clip against different saved goal presets, and review research-backed multi-factor coaching feedback (`F0` pitch zone, `VTL`/`Delta-F` tract size, `H1-H2` glottal weight, and intonation range in semitones).
+   - Record full-bandwidth 48 kHz private practice clips locally, scrub synchronized pitch and resonance contours, re-score any clip against different saved goal presets, and review research-backed multi-factor coaching feedback (`F0` pitch zone, `VTL`/`Delta-F` tract size, `H1-H2` glottal weight, and intonation range in semitones).
 
 ### Privacy & Permissions
 
