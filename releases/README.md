@@ -1,5 +1,7 @@
 # Grab Release Page — Compiled Android APK Downloads
 
+**Official Website (`github.io`):** [https://cchikachika.github.io/Grab/](https://cchikachika.github.io/Grab/) | **GitHub Releases:** [https://github.com/cchikachika/Grab/releases](https://github.com/cchikachika/Grab/releases)
+
 **Back to Project Home:** [README.md](../README.md) | [日本語 README](../README.ja.md) | [繁體中文（香港）README](../README.zh-HK.md)
 
 ---
@@ -20,9 +22,7 @@
 | :--- | :--- | :--- |
 | **[`Grab-v14.0-release.apk`](./Grab-v14.0-release.apk)** | `1.6 MB` | Compiled universal Android Release APK (R8-minified, resource-shrunk, V2-signed, Android 7.0+ / API 24–37) |
 | **[`Grab-v14.0-release.apk.sha256`](./Grab-v14.0-release.apk.sha256)** | `89 B` | SHA-256 integrity checksum file |
-| **[`RELEASE_NOTES_v14.0.md`](./RELEASE_NOTES_v14.0.md)** | `5.3 KB` | Full EN / JP / HK release notes used for GitHub Releases |
-
-> **Tip for GitHub Web Viewers:** Click **[`Grab-v14.0-release.apk`](./Grab-v14.0-release.apk)** above, then click **Download raw file** (or open the repository's **Releases** tab on the right sidebar of GitHub) to download the `.apk` directly to your Android phone.
+| **[`RELEASE_NOTES_v14.0.md`](./RELEASE_NOTES_v14.0.md)** | `5.0 KB` | Full EN / JP / HK release notes used for GitHub Releases |
 
 ### SHA-256 Checksum Verification
 
@@ -30,35 +30,33 @@
 69412e747f025e5ce01d190c937509edfc2d5a39cf1d1dc60ed37af9211ee9a0  Grab-v14.0-release.apk
 ```
 
-Verify from a terminal on macOS / Linux:
-
 ```bash
 sha256sum -c Grab-v14.0-release.apk.sha256
 ```
 
 ---
 
-## Screen Previews (Synthetic UI Renders)
+## Voice Studio Previews (Synthetic UI Renders)
 
-| Live Pitch & Resonance | Single-Syllable `咕喵` Cat | 2D F1 / F2 Vowel Map |
+| Live Pitch & Resonance | 2D F1 / F2 Vowel Map | Multi-Factor Voice Spec |
 | :---: | :---: | :---: |
-| ![Live](../docs/screenshots/01-live-monitor.png) | ![Cat](../docs/screenshots/02-cat-companion-hk.png) | ![Resonance](../docs/screenshots/04-resonance-map.png) |
+| ![Live](../docs/screenshots/01-live-monitor.png) | ![Resonance](../docs/screenshots/02-resonance-map.png) | ![Spec](../docs/screenshots/05-voice-spec-detail.png) |
 
 ---
 
 ## Release Highlights (EN / JP / HK)
 
 ### English
-- **Single-Syllable `Mrrow` (`咕喵`) Cat Synthesizer:** Every cat greeting and reply is strictly restricted to 1 hi-fi rolled `Mrrow` syllable with adjustable drawl length, pitch, excitement, trill richness, and question-pitch mirroring.
-- **Wide 24-Segment Caudal-Spine Tail Animation:** Curled sleeping cat stage responds to name calls and `pspsps` with a full sweep tail animation (`Tail + Soft Purr` or silent `Tail Only`).
-- **Consistent Cross-Tab Settings & 100% Offline Privacy:** Shared presets, reference drone tracking, and display preferences stay synchronized across all 5 tabs with **only** `RECORD_AUDIO` permission (zero `INTERNET` permission).
+- **Real-Time Pitch, VTL & Vocal Weight HUD:** Simultaneous parabolic YIN `F0` pitch contour, vowel-invariant formant spacing (`Delta-F` & Apparent `VTL` in cm), and `H1 - H2` glottal vocal weight tracking.
+- **2D LPC Vowel Resonance Map & Reference Drone:** Live 16th-order Levinson-Durbin `F1` vs `F2` vowel quadrilateral with guided resonance shaping drills and a goal-synced harmonic pitch drone.
+- **Unified Cross-Tab Presets & 100% Offline Privacy:** Goal presets, calibration settings, and multi-factor practice clip analysis stay synchronized across all views using **only** `RECORD_AUDIO` permission (zero `INTERNET` permission).
 
 ### 日本語
-- **単音節「咕喵（Mrrow）」限定ハイファイ猫シンセサイザー:** すべての猫ボイス応答を本物に近い1音節の喉鳴り「咕喵（Mrrow）」のみに制限し、単音節の長さ・ピッチ・ゴロゴロ濃度を自在に調整可能。
-- **24セグメント骨格の尻尾スウィープ:** 名前を呼ぶと丸くなって眠る愛猫が尻尾を大きく振って応答。
+- **ピッチ・推定声道長・声帯ウェイトの同時計測:** YIN 基本周波数（`F0`）、フォルマント間隔（`Delta-F`・推定声道長 `VTL` cm）、`H1 - H2` 声帯ウェイトをリアルタイム可視化。
+- **2D LPC 母音共鳴マップ＆目標連動基準ドローン:** 16次 LPC による母音四辺形トラッキングと、目標プリセット中心周波数に自動追従する基準音ジェネレーターを搭載。
 - **全タブ設定同期＆完全オフライン設計:** `INTERNET` 権限なし・`RECORD_AUDIO` のみで動作し、外部通信ゼロ。
 
 ### 繁體中文（香港）
-- **單音節高擬真「咕喵」貓咪發聲合成器：** 嚴格限制為 1 音節高擬真「咕喵（Mrrow）」叫聲，支援調整單音節拖音長度、音調、興奮度與呼嚕顫音濃度。
-- **24 節尾椎骨骼搖尾回應：** 呼喚愛貓名字即可觸發大幅度自然搖尾動畫（支援有聲及靜音熟睡模式）。
-- **跨分頁設定同步與 100% 離線私隱：** 絕無 `INTERNET` 權限，所有音訊運算與錄音均只留在本機。
+- **基頻音高、聲道長度與聲門重量同步監測：** 即時追蹤 YIN 基頻（`F0`）、跨母音平均共振峰間距（`Delta-F` 與估算聲道長度 `VTL` cm）及 `H1 - H2` 聲門閉合重量。
+- **2D LPC 母音共鳴地圖與目標同步參考音：** 16 階 LPC 母音四邊形動態軌跡、共鳴塑形練習與自動跟隨目標預設之諧波參考音。
+- **跨分頁設定同步與 100% 離線私隱：** 絕無 `INTERNET` 權限，所有音訊運算與練習錄音均只留在本機。

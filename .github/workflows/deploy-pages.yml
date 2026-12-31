@@ -5,66 +5,67 @@ on:
     branches:
       - main
       - master
-    paths:
-      - "docs/**"
-      - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
-
-permissions:
-  contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: "pages"
   cancel-in-progress: false
 
 jobs:
-  prepare-pages:
-    name: Check Pages Mode and Upload Landing Page
+  sync-gh-pages:
+    name: Sync Landing Page to gh-pages Branch
     runs-on: ubuntu-latest
-    outputs:
-      should_deploy: ${{ steps.pages_mode.outputs.should_deploy }}
+    permissions:
+      contents: write
 
     steps:
       - name: Check out repository
         uses: actions/checkout@v6
 
-      - name: Detect GitHub Pages source configuration
-        id: pages_mode
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Publish docs/ directory to gh-pages branch
         run: |
-          REPO_NAME="${GITHUB_REPOSITORY#*/}"
-          PAGES_URL="https://${GITHUB_REPOSITORY_OWNER}.github.io/${REPO_NAME}/"
-          BUILD_TYPE="$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq '.build_type' 2>/dev/null || echo 'not_enabled')"
-          echo "Detected GitHub Pages build_type: ${BUILD_TYPE}"
+          WORK_DIR="$(mktemp -d)"
+          cp -a docs/. "${WORK_DIR}/"
+          touch "${WORK_DIR}/.nojekyll"
 
-          if [ "${BUILD_TYPE}" = "workflow" ]; then
-            echo "should_deploy=true" >> "${GITHUB_OUTPUT}"
-          elif [ "${BUILD_TYPE}" = "legacy" ]; then
-            echo "should_deploy=false" >> "${GITHUB_OUTPUT}"
-            echo "::notice::GitHub Pages is already active via branch deployment (/docs) at ${PAGES_URL}"
-          else
-            echo "should_deploy=false" >> "${GITHUB_OUTPUT}"
-            echo "::notice::To activate ${PAGES_URL}, open repository Settings > Pages and set Source to 'GitHub Actions' (or 'Deploy from a branch: main /docs')."
-          fi
+          cd "${WORK_DIR}"
+          git init -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Deploy Grab v14.0 github.io landing page"
+          git push --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages:gh-pages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Configure GitHub Pages
-        if: steps.pages_mode.outputs.should_deploy == 'true'
+  build-pages:
+    name: Package Landing Page Artifact
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Setup GitHub Pages
+        id: pages
         uses: actions/configure-pages@v5
 
       - name: Upload docs/ landing page artifact
-        if: steps.pages_mode.outputs.should_deploy == 'true'
         uses: actions/upload-pages-artifact@v5
         with:
           path: "./docs"
 
   deploy-pages:
-    name: Publish to github.io
-    needs: prepare-pages
-    if: needs.prepare-pages.outputs.should_deploy == 'true'
+    name: Deploy to github.io
+    needs: build-pages
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

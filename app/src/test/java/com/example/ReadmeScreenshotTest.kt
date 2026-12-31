@@ -1,6 +1,5 @@
 package com.example
 
-import android.app.Activity
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import androidx.compose.foundation.layout.Box
@@ -23,33 +22,30 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.audio.AcousticFrame
-import com.example.audio.CatSyllableKind
-import com.example.audio.CatSynthParams
 import com.example.audio.CatVoice
 import com.example.audio.DroneTimbre
-import com.example.audio.OtterSyllableKind
-import com.example.audio.OtterSynthParams
 import com.example.audio.OtterVoice
+import com.example.audio.PlaybackState
+import com.example.audio.VoiceSpecAnalyzer
 import com.example.data.CalibrationPrefs
 import com.example.data.GoalPresetEntity
+import com.example.data.VoiceClipEntity
 import com.example.ui.CompanionSpecies
 import com.example.ui.DroneUiState
 import com.example.ui.FormantPoint
 import com.example.ui.LiveUiState
-import com.example.ui.OtterTalkPhase
-import com.example.ui.OtterTalkUiState
 import com.example.ui.ResonaBottomNavigationBar
 import com.example.ui.ResonaTab
 import com.example.ui.components.ResonaIcons
+import com.example.ui.screens.ClipsListScreen
 import com.example.ui.screens.DroneScreen
 import com.example.ui.screens.LiveMonitorScreen
-import com.example.ui.screens.OtterTalkScreen
 import com.example.ui.screens.ResonanceMapScreen
+import com.example.ui.screens.VoiceSpecDetailScreen
 import com.example.ui.tabDisplayLabelRes
 import com.example.ui.theme.JetBrainsMonoFontFamily
 import com.example.ui.theme.LocalAcousticColors
@@ -155,72 +151,202 @@ class ReadmeScreenshotTest {
         )
     }
 
-    private fun feminizingPreset() = GoalPresetEntity(
-        id = 1L,
-        name = "Feminizing",
-        isBuiltIn = true,
-        pitchMinHz = 165f,
-        pitchMaxHz = 255f,
-        targetBrightnessMin = 0.58f,
-        targetBrightnessMax = 0.92f,
-        description = "Higher fundamental range with brighter oral resonance."
+    private fun builtInPresets(): List<GoalPresetEntity> = listOf(
+        GoalPresetEntity(
+            id = 1L,
+            name = "Feminizing",
+            isBuiltIn = true,
+            pitchMinHz = 165f,
+            pitchMaxHz = 255f,
+            targetBrightnessMin = 0.58f,
+            targetBrightnessMax = 0.92f,
+            description = "Higher fundamental range with brighter oral resonance."
+        ),
+        GoalPresetEntity(
+            id = 2L,
+            name = "Androgynous",
+            isBuiltIn = true,
+            pitchMinHz = 135f,
+            pitchMaxHz = 185f,
+            targetBrightnessMin = 0.42f,
+            targetBrightnessMax = 0.68f,
+            description = "Balanced mid-register pitch and neutral tract length."
+        ),
+        GoalPresetEntity(
+            id = 3L,
+            name = "Masculinizing",
+            isBuiltIn = true,
+            pitchMinHz = 85f,
+            pitchMaxHz = 145f,
+            targetBrightnessMin = 0.18f,
+            targetBrightnessMax = 0.48f,
+            description = "Lower fundamental pitch with warmer pharyngeal space."
+        )
     )
+
+    private fun samplePracticeClips(): List<VoiceClipEntity> {
+        val pitchValues = List(120) { idx ->
+            if (idx in 28..33 || idx in 78..82) -1f
+            else (208f + 14f * sin(idx * 0.12) + 5f * cos(idx * 0.25)).toFloat()
+        }
+        val brightValues = List(120) { idx ->
+            if (idx in 28..33 || idx in 78..82) -1f
+            else (0.74f + 0.07f * sin(idx * 0.10)).toFloat().coerceIn(0.45f, 0.92f)
+        }
+        val encodedPitch = VoiceSpecAnalyzer.encodeContour(pitchValues)
+        val encodedBright = VoiceSpecAnalyzer.encodeContour(brightValues)
+        val baseEpoch = 1_767_190_000_000L
+
+        return listOf(
+            VoiceClipEntity(
+                id = 101L,
+                title = "Rainbow Passage — Bright Forward /i/",
+                notes = "Maintained soft palate lift and light glottal closure across phrase endings.",
+                createdAtEpochMs = baseEpoch,
+                durationMs = 18_400L,
+                audioFilePath = "/data/user/0/com.aistudio.resona.vtxqmn/files/clip_101.wav",
+                goalPresetName = "Feminizing",
+                goalMinHz = 165f,
+                goalMaxHz = 255f,
+                medianPitchHz = 211f,
+                meanPitchHz = 209f,
+                minPitchHz = 186f,
+                maxPitchHz = 236f,
+                pitchRangeSemitones = 4.1f,
+                pitchVariabilityHz = 11.4f,
+                inTargetZonePercent = 94f,
+                avgBrightness = 0.75f,
+                avgCentroidHz = 2010f,
+                avgF1Hz = 520f,
+                avgF2Hz = 2260f,
+                avgF3Hz = 3110f,
+                avgDeltaFHz = 1222f,
+                avgVtlCm = 14.3f,
+                avgH1H2Db = 4.8f,
+                avgVocalWeight = 0.33f,
+                voicedRatio = 0.86f,
+                pitchContourEncoded = encodedPitch,
+                brightnessContourEncoded = encodedBright
+            ),
+            VoiceClipEntity(
+                id = 102L,
+                title = "Morning Warm-Hum Glide Drill",
+                notes = "Matched 210 Hz Warm Hum drone before transitioning into conversational sentences.",
+                createdAtEpochMs = baseEpoch - 86_400_000L,
+                durationMs = 14_200L,
+                audioFilePath = "/data/user/0/com.aistudio.resona.vtxqmn/files/clip_102.wav",
+                goalPresetName = "Feminizing",
+                goalMinHz = 165f,
+                goalMaxHz = 255f,
+                medianPitchHz = 204f,
+                meanPitchHz = 202f,
+                minPitchHz = 178f,
+                maxPitchHz = 228f,
+                pitchRangeSemitones = 4.3f,
+                pitchVariabilityHz = 10.8f,
+                inTargetZonePercent = 89f,
+                avgBrightness = 0.71f,
+                avgCentroidHz = 1915f,
+                avgF1Hz = 540f,
+                avgF2Hz = 2170f,
+                avgF3Hz = 3040f,
+                avgDeltaFHz = 1196f,
+                avgVtlCm = 14.6f,
+                avgH1H2Db = 4.2f,
+                avgVocalWeight = 0.36f,
+                voicedRatio = 0.84f,
+                pitchContourEncoded = encodedPitch,
+                brightnessContourEncoded = encodedBright
+            ),
+            VoiceClipEntity(
+                id = 103L,
+                title = "Neutral Reading Baseline Check",
+                notes = "Steady mid-register resonance balance check.",
+                createdAtEpochMs = baseEpoch - 172_800_000L,
+                durationMs = 21_000L,
+                audioFilePath = "/data/user/0/com.aistudio.resona.vtxqmn/files/clip_103.wav",
+                goalPresetName = "Androgynous",
+                goalMinHz = 135f,
+                goalMaxHz = 185f,
+                medianPitchHz = 164f,
+                meanPitchHz = 163f,
+                minPitchHz = 146f,
+                maxPitchHz = 181f,
+                pitchRangeSemitones = 3.7f,
+                pitchVariabilityHz = 8.9f,
+                inTargetZonePercent = 91f,
+                avgBrightness = 0.56f,
+                avgCentroidHz = 1650f,
+                avgF1Hz = 560f,
+                avgF2Hz = 1820f,
+                avgF3Hz = 2760f,
+                avgDeltaFHz = 1085f,
+                avgVtlCm = 16.1f,
+                avgH1H2Db = 2.6f,
+                avgVocalWeight = 0.46f,
+                voicedRatio = 0.82f,
+                pitchContourEncoded = encodedPitch,
+                brightnessContourEncoded = encodedBright
+            )
+        )
+    }
 
     @OptIn(ExperimentalMaterial3Api::class)
     @Composable
     private fun ScreenshotShell(
         selectedTab: ResonaTab,
-        species: CompanionSpecies = CompanionSpecies.CAT,
-        activeCatVoice: CatVoice = CatVoice.MY_CAT,
-        activeOtterVoice: OtterVoice = OtterVoice.CLASSIC,
+        showTopAppBar: Boolean = true,
         livePitchHz: Float? = null,
         liveNote: String? = null,
         inTarget: Boolean = true,
         content: @Composable () -> Unit
     ) {
+        val species = CompanionSpecies.OTTER
         ResonaTheme {
             BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
                 Scaffold(
                     modifier = Modifier.fillMaxSize(),
                     containerColor = MaterialTheme.colorScheme.background,
                     topBar = {
-                        TopAppBar(
-                            title = {
-                                Text(
-                                    text = androidx.compose.ui.res.stringResource(
-                                        tabDisplayLabelRes(selectedTab, species)
-                                    ),
-                                    style = MaterialTheme.typography.headlineMedium
+                        if (showTopAppBar) {
+                            TopAppBar(
+                                title = {
+                                    Text(
+                                        text = androidx.compose.ui.res.stringResource(
+                                            tabDisplayLabelRes(selectedTab, species)
+                                        ),
+                                        style = MaterialTheme.typography.headlineMedium
+                                    )
+                                },
+                                actions = {
+                                    IconButton(onClick = {}) {
+                                        Icon(
+                                            imageVector = ResonaIcons.Tune,
+                                            contentDescription = "Goal Presets",
+                                            modifier = Modifier.size(ResonaIcons.StandardSize)
+                                        )
+                                    }
+                                    IconButton(onClick = {}) {
+                                        Icon(
+                                            imageVector = ResonaIcons.Settings,
+                                            contentDescription = "Calibration",
+                                            modifier = Modifier.size(ResonaIcons.StandardSize)
+                                        )
+                                    }
+                                },
+                                colors = TopAppBarDefaults.topAppBarColors(
+                                    containerColor = MaterialTheme.colorScheme.background,
+                                    titleContentColor = MaterialTheme.colorScheme.onBackground
                                 )
-                            },
-                            actions = {
-                                IconButton(onClick = {}) {
-                                    Icon(
-                                        imageVector = ResonaIcons.Tune,
-                                        contentDescription = "Goal Presets",
-                                        modifier = Modifier.size(ResonaIcons.StandardSize)
-                                    )
-                                }
-                                IconButton(onClick = {}) {
-                                    Icon(
-                                        imageVector = ResonaIcons.Settings,
-                                        contentDescription = "Calibration",
-                                        modifier = Modifier.size(ResonaIcons.StandardSize)
-                                    )
-                                }
-                            },
-                            colors = TopAppBarDefaults.topAppBarColors(
-                                containerColor = MaterialTheme.colorScheme.background,
-                                titleContentColor = MaterialTheme.colorScheme.onBackground
                             )
-                        )
+                        }
                     },
                     bottomBar = {
                         ResonaBottomNavigationBar(
                             selectedTab = selectedTab,
                             companionSpecies = species,
-                            activeCatVoice = activeCatVoice,
-                            activeOtterVoice = activeOtterVoice,
+                            activeCatVoice = CatVoice.MY_CAT,
+                            activeOtterVoice = OtterVoice.CLASSIC,
                             onSelectTab = {}
                         )
                     }
@@ -283,24 +409,16 @@ class ReadmeScreenshotTest {
     }
 
     @Test
-    fun captureEnglishScreensForReadme() {
+    fun captureLiveMonitorScreen() {
         val live = sampleLiveState()
-        val preset = feminizingPreset()
+        val preset = builtInPresets().first()
         val prefs = CalibrationPrefs()
-        val drone = DroneUiState(
-            isPlaying = true,
-            frequencyHz = 210f,
-            followsGoalPreset = true,
-            timbre = DroneTimbre.WARM_HUM,
-            volume = 0.62f
-        )
+        val drone = DroneUiState(isPlaying = false, frequencyHz = 210f)
 
-        // 1. Live Monitor Screen
         composeRule.mainClock.autoAdvance = false
         composeRule.setContent {
             ScreenshotShell(
                 selectedTab = ResonaTab.LIVE,
-                species = CompanionSpecies.CAT,
                 livePitchHz = 212f,
                 liveNote = "G#3",
                 inTarget = true
@@ -310,7 +428,7 @@ class ReadmeScreenshotTest {
                     micPermissionDenied = false,
                     onRequestMicPermission = {},
                     liveState = live,
-                    droneState = drone.copy(isPlaying = false),
+                    droneState = drone,
                     activePreset = preset,
                     calibrationPrefs = prefs,
                     onRetryMonitor = {},
@@ -326,145 +444,14 @@ class ReadmeScreenshotTest {
     }
 
     @Test
-    @Config(sdk = [36], qualifiers = "zh-rHK-w393dp-h852dp-xxhdpi")
-    fun captureCatCompanionHkScreenForReadme() {
-        val catEnvelope = List(30) { i ->
-            val u = i / 29.0
-            val trill = 0.55 + 0.45 * sin(2.0 * PI * 5.0 * u)
-            val arch = sin(PI * u)
-            (arch * (if (u < 0.30) trill else 1.0)).toFloat().coerceIn(0.08f, 1f)
-        }
-        val catState = OtterTalkUiState(
-            isTabActive = true,
-            species = CompanionSpecies.CAT,
-            autoListenEnabled = true,
-            phase = OtterTalkPhase.OTTER_TALKING,
-            catParams = CatSynthParams(
-                voice = CatVoice.MY_CAT,
-                pitchScale = 1.0f,
-                chattiness = 0.58f,
-                excitement = 0.62f,
-                purriness = 0.68f,
-                mirrorUserProsody = true
-            ),
-            otterMouthLevel = 0.72f,
-            lastCatSyllables = listOf(CatSyllableKind.MRROW),
-            lastCatEnvelope = catEnvelope,
-            catTailOnlyNap = false,
-            tailFlickNonce = 3,
-            isTailMoving = true,
-            turnCount = 5
-        )
-        composeRule.mainClock.autoAdvance = false
-        composeRule.setContent {
-            ScreenshotShell(
-                selectedTab = ResonaTab.OTTER,
-                species = CompanionSpecies.CAT,
-                activeCatVoice = CatVoice.MY_CAT
-            ) {
-                OtterTalkScreen(
-                    otterState = catState,
-                    hasMicPermission = true,
-                    isMonitoring = true,
-                    onRequestMicPermission = {},
-                    onSetSpecies = {},
-                    onSetAutoListen = {},
-                    onTriggerManualTalk = {},
-                    onSetVoice = {},
-                    onSetPitchScale = {},
-                    onSetChattiness = {},
-                    onSetExcitement = {},
-                    onSetMirrorProsody = {},
-                    onSetCatVoice = {},
-                    onSetCatPitchScale = {},
-                    onSetCatChattiness = {},
-                    onSetCatExcitement = {},
-                    onSetCatPurriness = {},
-                    onSetCatMirrorProsody = {},
-                    onSetCatTailOnlyNap = {}
-                )
-            }
-        }
-        saveDecorScreenshot("02-cat-companion-hk.png")
-    }
-
-    @Test
-    fun captureOtterResonanceAndDroneScreensForReadme() {
+    fun captureResonanceMapScreen() {
         val live = sampleLiveState()
-        val preset = feminizingPreset()
+        val preset = builtInPresets().first()
         val prefs = CalibrationPrefs()
 
-        // 3. Otter Family Companion Screen (EN)
-        val otterEnv = List(32) { i ->
-            val u = i / 31.0
-            (0.22 + 0.76 * kotlin.math.abs(sin(4.0 * PI * u))).toFloat().coerceIn(0.1f, 1f)
-        }
-        val otterState = OtterTalkUiState(
-            isTabActive = true,
-            species = CompanionSpecies.OTTER,
-            autoListenEnabled = true,
-            phase = OtterTalkPhase.OTTER_TALKING,
-            params = OtterSynthParams(
-                voice = OtterVoice.CROWN_NEPHEW,
-                pitchScale = 1.08f,
-                chattiness = 0.65f,
-                excitement = 0.72f,
-                mirrorUserProsody = true
-            ),
-            otterMouthLevel = 0.68f,
-            lastSyllables = listOf(
-                OtterSyllableKind.CHIRP,
-                OtterSyllableKind.CHATTER_TRILL,
-                OtterSyllableKind.COO,
-                OtterSyllableKind.WHISTLE_WHINE
-            ),
-            lastEnvelope = otterEnv,
-            turnCount = 8
-        )
         composeRule.mainClock.autoAdvance = false
         composeRule.setContent {
-            ScreenshotShell(
-                selectedTab = ResonaTab.OTTER,
-                species = CompanionSpecies.OTTER,
-                activeOtterVoice = OtterVoice.CROWN_NEPHEW
-            ) {
-                OtterTalkScreen(
-                    otterState = otterState,
-                    hasMicPermission = true,
-                    isMonitoring = true,
-                    onRequestMicPermission = {},
-                    onSetSpecies = {},
-                    onSetAutoListen = {},
-                    onTriggerManualTalk = {},
-                    onSetVoice = {},
-                    onSetPitchScale = {},
-                    onSetChattiness = {},
-                    onSetExcitement = {},
-                    onSetMirrorProsody = {},
-                    onSetCatVoice = {},
-                    onSetCatPitchScale = {},
-                    onSetCatChattiness = {},
-                    onSetCatExcitement = {},
-                    onSetCatPurriness = {},
-                    onSetCatMirrorProsody = {},
-                    onSetCatTailOnlyNap = {}
-                )
-            }
-        }
-        saveDecorScreenshot("03-otter-companion.png")
-    }
-
-    @Test
-    fun captureResonanceMapScreenForReadme() {
-        val live = sampleLiveState()
-        val preset = feminizingPreset()
-        val prefs = CalibrationPrefs()
-        composeRule.mainClock.autoAdvance = false
-        composeRule.setContent {
-            ScreenshotShell(
-                selectedTab = ResonaTab.RESONANCE,
-                species = CompanionSpecies.CAT
-            ) {
+            ScreenshotShell(selectedTab = ResonaTab.RESONANCE) {
                 ResonanceMapScreen(
                     hasMicPermission = true,
                     micPermissionDenied = false,
@@ -479,13 +466,13 @@ class ReadmeScreenshotTest {
                 )
             }
         }
-        saveDecorScreenshot("04-resonance-map.png")
+        saveDecorScreenshot("02-resonance-map.png")
     }
 
     @Test
-    fun captureReferenceDroneScreenForReadme() {
+    fun captureReferenceDroneScreen() {
         val live = sampleLiveState()
-        val preset = feminizingPreset()
+        val preset = builtInPresets().first()
         val prefs = CalibrationPrefs()
         val drone = DroneUiState(
             isPlaying = true,
@@ -494,12 +481,10 @@ class ReadmeScreenshotTest {
             timbre = DroneTimbre.WARM_HUM,
             volume = 0.64f
         )
+
         composeRule.mainClock.autoAdvance = false
         composeRule.setContent {
-            ScreenshotShell(
-                selectedTab = ResonaTab.DRONE,
-                species = CompanionSpecies.CAT
-            ) {
+            ScreenshotShell(selectedTab = ResonaTab.DRONE) {
                 DroneScreen(
                     droneState = drone,
                     liveState = live,
@@ -518,6 +503,80 @@ class ReadmeScreenshotTest {
                 )
             }
         }
-        saveDecorScreenshot("05-reference-drone.png")
+        saveDecorScreenshot("03-reference-drone.png")
+    }
+
+    @Test
+    fun capturePracticeClipsListScreen() {
+        val live = sampleLiveState()
+        val preset = builtInPresets().first()
+        val clips = samplePracticeClips()
+        val playback = PlaybackState(
+            activeClipId = 101L,
+            isPlaying = true,
+            positionMs = 7_600L,
+            durationMs = 18_400L
+        )
+
+        composeRule.mainClock.autoAdvance = false
+        composeRule.setContent {
+            ScreenshotShell(selectedTab = ResonaTab.CLIPS) {
+                ClipsListScreen(
+                    clips = clips,
+                    liveState = live,
+                    playbackState = playback,
+                    activePreset = preset,
+                    hasMicPermission = true,
+                    onRequestMicPermission = {},
+                    onToggleQuickRecord = {},
+                    onTogglePlayClip = {},
+                    onSeekClip = { _, _ -> },
+                    onOpenClipSpec = {},
+                    onOpenPresets = {}
+                )
+            }
+        }
+        saveDecorScreenshot("04-practice-clips.png")
+    }
+
+    @Test
+    fun captureVoiceSpecDetailScreen() {
+        val presets = builtInPresets()
+        val activePreset = presets.first()
+        val clip = samplePracticeClips().first()
+        val prefs = CalibrationPrefs()
+        val playback = PlaybackState(
+            activeClipId = clip.id,
+            isPlaying = false,
+            positionMs = 8_100L,
+            durationMs = clip.durationMs
+        )
+
+        composeRule.mainClock.autoAdvance = false
+        composeRule.setContent {
+            ScreenshotShell(
+                selectedTab = ResonaTab.CLIPS,
+                showTopAppBar = false
+            ) {
+                VoiceSpecDetailScreen(
+                    clip = clip,
+                    presets = presets,
+                    activePreset = activePreset,
+                    calibrationPrefs = prefs,
+                    playbackState = playback,
+                    onBack = {},
+                    onTogglePlay = {},
+                    onSeek = { _, _ -> },
+                    onRewind5s = {},
+                    onSelectPreset = {},
+                    onSetShowResonanceOverlay = {},
+                    onUpdateMetadata = { _, _, _ -> },
+                    onDeleteClip = {},
+                    onOpenPresets = {},
+                    onOpenCalibration = {}
+                )
+            }
+        }
+        saveDecorScreenshot("05-voice-spec-detail.png")
     }
 }

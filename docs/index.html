@@ -3,12 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Grab — Offline Voice Resonance Studio &amp; Bioacoustic Companion</title>
-  <meta name="description" content="Grab v14.0 for Android: 100% offline voice pitch &amp; formant resonance studio with a single-syllable Mrrow (咕喵) bioacoustic cat synthesizer, 24-segment sleeping cat tail rig, and otter companion." />
-  <meta property="og:title" content="Grab — Offline Voice Resonance Studio &amp; Bioacoustic Companion" />
-  <meta property="og:description" content="100% offline Android voice pitch &amp; resonance studio with single-syllable Mrrow (咕喵) cat bioacoustics. Zero INTERNET permission. Vibe-coded project provided AS IS." />
+  <title>Grab — Offline Voice Pitch &amp; Resonance Training Studio</title>
+  <meta name="description" content="Grab v14.0 for Android: 100% offline voice pitch, formant resonance (F1/F2/F3), apparent vocal tract length (VTL), and glottal vocal weight (H1-H2) training studio." />
+  <meta property="og:title" content="Grab — Offline Voice Pitch &amp; Resonance Training Studio" />
+  <meta property="og:description" content="Real-time YIN pitch contour, 16th-order LPC 2D vowel resonance map, apparent VTL, glottal weight (H1-H2), reference pitch drone, and multi-factor acoustic coaching. 100% offline, zero INTERNET permission." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://cchikachika.github.io/Grab/" />
   <meta property="og:image" content="screenshots/01-live-monitor.png" />
+  <meta name="release-revision" content="v14.0-voice-studio" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <style>
     :root {
@@ -35,7 +37,6 @@
       --warn-ink: #8f1919;
       --radius-lg: 24px;
       --radius-md: 16px;
-      --radius-sm: 11px;
       --shadow-soft: 0 12px 32px rgba(17, 19, 23, 0.06);
       --shadow-device: 0 26px 60px rgba(17, 19, 23, 0.16);
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
@@ -48,8 +49,8 @@
       margin: 0;
       font-family: var(--sans);
       background:
-        radial-gradient(960px 420px at 12% -6%, rgba(230, 180, 34, 0.11), transparent 60%),
-        radial-gradient(840px 400px at 88% 0%, rgba(21, 128, 61, 0.07), transparent 58%),
+        radial-gradient(960px 420px at 12% -6%, rgba(21, 128, 61, 0.08), transparent 60%),
+        radial-gradient(840px 400px at 88% 0%, rgba(230, 180, 34, 0.10), transparent 58%),
         var(--bg);
       color: var(--ink);
       line-height: 1.62;
@@ -64,7 +65,7 @@
       padding: 0 22px;
     }
 
-    /* Top Sticky Navigation */
+    /* Sticky Top Navigation */
     .topbar {
       position: sticky;
       top: 0;
@@ -426,7 +427,7 @@
     }
     .stat-value {
       font-family: var(--mono);
-      font-size: 1.42rem;
+      font-size: 1.36rem;
       font-weight: 800;
       letter-spacing: -0.03em;
       color: var(--ink);
@@ -443,7 +444,7 @@
       padding: 28px 0 44px;
     }
     .section-head {
-      max-width: 720px;
+      max-width: 740px;
       margin-bottom: 26px;
     }
     .section-kicker {
@@ -452,7 +453,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--amber);
+      color: var(--signal);
       margin-bottom: 6px;
     }
     .section-title {
@@ -484,8 +485,8 @@
       gap: 12px;
     }
     .feature-card.featured {
-      background: linear-gradient(180deg, #fffdf7 0%, #ffffff 100%);
-      border-color: var(--amber-border);
+      background: linear-gradient(180deg, #f5fbf7 0%, #ffffff 100%);
+      border-color: var(--signal-border);
     }
     .feature-icon {
       width: 42px;
@@ -498,8 +499,8 @@
       color: var(--ink);
     }
     .feature-card.featured .feature-icon {
-      background: var(--amber-soft);
-      color: #7c5800;
+      background: var(--signal-soft);
+      color: var(--signal);
     }
     .feature-card h3 {
       margin: 0;
@@ -779,7 +780,7 @@
   </script>
 </head>
 <body>
-  <!-- Top Sticky Navbar -->
+  <!-- Sticky Top Navbar -->
   <nav class="topbar">
     <div class="container topbar-inner">
       <a class="brand-link" href="#">
@@ -796,14 +797,14 @@
       <div class="nav-controls">
         <div class="nav-links">
           <a href="#features">
-            <span data-i18n="en">Features</span>
-            <span data-i18n="jp">機能</span>
-            <span data-i18n="hk">核心功能</span>
+            <span data-i18n="en">Studio Modules</span>
+            <span data-i18n="jp">音響モジュール</span>
+            <span data-i18n="hk">聲學模組</span>
           </a>
           <a href="#dsp">
             <span data-i18n="en">DSP Pipeline</span>
-            <span data-i18n="jp">音響エンジン</span>
-            <span data-i18n="hk">聲學引擎</span>
+            <span data-i18n="jp">DSP エンジン</span>
+            <span data-i18n="hk">DSP 引擎</span>
           </a>
           <a href="#screens">
             <span data-i18n="en">Screens</span>
@@ -823,7 +824,7 @@
           <button class="lang-btn" type="button" data-lang-btn="hk" onclick="setGrabLang('hk')">香港繁中</button>
         </div>
 
-        <a class="gh-nav-btn" href="https://github.com/cchikachika/Grab-VoiceTrain" target="_blank" rel="noopener noreferrer">
+        <a class="gh-nav-btn" href="https://github.com/cchikachika/Grab" target="_blank" rel="noopener noreferrer">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
           </svg>
@@ -868,20 +869,20 @@
         </div>
 
         <h1>
-          <span data-i18n="en">Offline Voice Resonance Studio &amp; Single-Syllable Cat Bioacoustics.</span>
-          <span data-i18n="jp">オフライン音声共鳴スタジオ＆単音節「咕喵」生物音響コンパニオン。</span>
-          <span data-i18n="hk">離線聲音共鳴訓練室，與單音節「咕喵」高擬真貓咪聲學伴侶。</span>
+          <span data-i18n="en">Precision Offline Voice Pitch &amp; Resonance Training Studio.</span>
+          <span data-i18n="jp">完全オフラインの精密音声ピッチ＆声道共鳴トレーニングスタジオ。</span>
+          <span data-i18n="hk">全離線精準聲音音高與聲道共鳴訓練工作室。</span>
         </h1>
 
         <p class="hero-lead">
           <span data-i18n="en">
-            Real-time YIN pitch tracking, 16th-order LPC vowel formant mapping (F1/F2/F3), apparent vocal tract length telemetry, and a physical laryngeal-trill cat vocalizer strictly tuned to a lifelike 1-syllable Mrrow (咕喵) with a 24-segment sleeping cat tail stage.
+            Train fundamental pitch (F0), vocal tract resonance (F1/F2/F3 &amp; apparent VTL in cm), and glottal vocal weight (H1-H2 dB) together in real time—backed by a 2D vowel formant map, goal-synced harmonic drone, and multi-factor acoustic coaching replay. Zero cloud calls, zero telemetry, zero ads.
           </span>
           <span data-i18n="jp">
-            リアルタイム YIN 基本周波数追跡、16次 LPC 母音フォルマント解析（F1/F2/F3）、推定声道長モニターに加え、本物の猫に最も近い1音節の喉鳴り「咕喵（Mrrow）」のみを物理合成する猫コンパニオンと24節尾椎の丸寝猫ステージを搭載。
+            基本周波数（F0）、声道共鳴（F1/F2/F3・推定声道長 VTL cm）、声門ウェイト（H1-H2 dB）を同時にリアルタイム可視化。2D母音フォルマントマップ、目標連動リファレンス基準音、多角的音響プロファイル分析をすべて端末内オフラインで実行します。
           </span>
           <span data-i18n="hk">
-            結合即時 YIN 基頻追蹤、16 階 LPC 母音共振峰地圖（F1/F2/F3）與估算聲道長度分析，並內置嚴格鎖定單音節高擬真喉顫音「咕喵（Mrrow）」的貓咪聲道合成器、24 節尾椎熟睡搖尾舞台與水獺家族對話伴侶。
+            即時同步監測基頻音高（F0）、聲道共鳴（F1/F2/F3 與估算聲道長度 VTL cm）及聲門重量（H1-H2 dB），結合 2D 母音共鳴四邊形地圖、目標同步參考音及多維度錄音達標分析。零雲端連線、零追蹤、零廣告。
           </span>
         </p>
 
@@ -897,7 +898,7 @@
             <span data-i18n="hk">直接下載 APK v14.0 (1.6 MB)</span>
           </a>
 
-          <a class="btn btn-secondary" href="https://github.com/cchikachika/Grab-VoiceTrain/releases/latest" target="_blank" rel="noopener noreferrer">
+          <a class="btn btn-secondary" href="https://github.com/cchikachika/Grab/releases/latest" target="_blank" rel="noopener noreferrer">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82Z"/>
               <circle cx="7" cy="7" r="1.5" fill="currentColor"/>
@@ -929,40 +930,40 @@
         <div class="phone-shell">
           <div class="phone-notch"></div>
           <div class="phone-screen-wrap">
-            <img id="heroScreenImg" src="screenshots/01-live-monitor.png" alt="Grab Android Studio Screen Preview" />
+            <img id="heroScreenImg" src="screenshots/01-live-monitor.png" alt="Grab Voice Resonance Studio Preview" />
           </div>
         </div>
 
         <div class="stage-tabs" role="tablist" aria-label="Screen Preview Switcher">
           <button class="stage-tab active" type="button" onclick="selectScreen(0)">
-            <span data-i18n="en">Live</span>
-            <span data-i18n="jp">Live</span>
-            <span data-i18n="hk">即時</span>
+            <span data-i18n="en">Live HUD</span>
+            <span data-i18n="jp">Live モニター</span>
+            <span data-i18n="hk">即時監測</span>
           </button>
           <button class="stage-tab" type="button" onclick="selectScreen(1)">
-            <span data-i18n="en">Cat (咕喵)</span>
-            <span data-i18n="jp">猫 (咕喵)</span>
-            <span data-i18n="hk">貓咪 (咕喵)</span>
-          </button>
-          <button class="stage-tab" type="button" onclick="selectScreen(2)">
-            <span data-i18n="en">Otter</span>
-            <span data-i18n="jp">カワウソ</span>
-            <span data-i18n="hk">水獺</span>
-          </button>
-          <button class="stage-tab" type="button" onclick="selectScreen(3)">
-            <span data-i18n="en">2D Map</span>
-            <span data-i18n="jp">母音マップ</span>
+            <span data-i18n="en">2D Vowel Map</span>
+            <span data-i18n="jp">2D 母音マップ</span>
             <span data-i18n="hk">共鳴地圖</span>
           </button>
-          <button class="stage-tab" type="button" onclick="selectScreen(4)">
-            <span data-i18n="en">Drone</span>
-            <span data-i18n="jp">基準音</span>
+          <button class="stage-tab" type="button" onclick="selectScreen(2)">
+            <span data-i18n="en">Pitch Drone</span>
+            <span data-i18n="jp">基準ドローン</span>
             <span data-i18n="hk">參考音</span>
+          </button>
+          <button class="stage-tab" type="button" onclick="selectScreen(3)">
+            <span data-i18n="en">Clips Vault</span>
+            <span data-i18n="jp">録音クリップ</span>
+            <span data-i18n="hk">練習片段</span>
+          </button>
+          <button class="stage-tab" type="button" onclick="selectScreen(4)">
+            <span data-i18n="en">Voice Spec</span>
+            <span data-i18n="jp">音響スペック</span>
+            <span data-i18n="hk">聲學分析</span>
           </button>
         </div>
 
         <div class="stage-caption" id="heroScreenCaption">
-          Real-time YIN F0 pitch contour, Apparent VTL (cm), and H1-H2 vocal weight telemetry
+          Live Monitor — Real-time YIN F0 pitch contour, Apparent VTL (cm), and H1-H2 vocal weight
         </div>
       </div>
     </section>
@@ -970,27 +971,27 @@
     <!-- Telemetry & Privacy Stats -->
     <section class="stats-grid" aria-label="Technical Highlights">
       <div class="stat-card">
+        <div class="stat-value">F0 + VTL + H1-H2</div>
+        <div class="stat-label">
+          <span data-i18n="en">Simultaneous pitch, vocal tract length (cm), and glottal weight tracking</span>
+          <span data-i18n="jp">ピッチ・推定声道長（cm）・声帯ウェイトの3指標を同時計測</span>
+          <span data-i18n="hk">同步追蹤基頻音高、估算聲道長度（cm）與聲帶重量三大指標</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">16th-Order LPC</div>
+        <div class="stat-label">
+          <span data-i18n="en">Levinson-Durbin formant root solver mapping F1, F2, F3 &amp; Delta-F</span>
+          <span data-i18n="jp">Levinson-Durbin 線形予測法による F1・F2・F3・Delta-F 推定</span>
+          <span data-i18n="hk">Levinson-Durbin 線性預測編碼即時解析 F1、F2、F3 與 Delta-F</span>
+        </div>
+      </div>
+      <div class="stat-card">
         <div class="stat-value">0 Bytes</div>
         <div class="stat-label">
-          <span data-i18n="en">Cloud traffic — INTERNET permission omitted from AndroidManifest</span>
+          <span data-i18n="en">Network traffic — INTERNET permission omitted from AndroidManifest</span>
           <span data-i18n="jp">外部通信ゼロ — AndroidManifest から INTERNET 権限を完全除外</span>
-          <span data-i18n="hk">外部流量為零 — AndroidManifest 完全不申請 INTERNET 權限</span>
-        </div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-value">1 Syllable</div>
-        <div class="stat-label">
-          <span data-i18n="en">Hi-fi rolled laryngeal-trill Mrrow (咕喵) cat vocalization engine</span>
-          <span data-i18n="jp">本物の猫に近い1音節の喉鳴り「咕喵（Mrrow）」限定シンセ</span>
-          <span data-i18n="hk">鎖定最高擬真度單音節喉部顫音「咕喵（Mrrow）」物理合成</span>
-        </div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-value">16th-Order</div>
-        <div class="stat-label">
-          <span data-i18n="en">Levinson-Durbin LPC formant tracking (F1, F2, F3) + YIN F0</span>
-          <span data-i18n="jp">Levinson-Durbin LPC フォルマント追跡（F1/F2/F3）＋ YIN F0</span>
-          <span data-i18n="hk">Levinson-Durbin LPC 共振峰追蹤（F1/F2/F3）配合 YIN 基頻</span>
+          <span data-i18n="hk">零外部網絡流量 — AndroidManifest 完全不申請 INTERNET 權限</span>
         </div>
       </div>
       <div class="stat-card">
@@ -1003,19 +1004,19 @@
       </div>
     </section>
 
-    <!-- Features Bento Grid -->
+    <!-- Features Bento Grid (100% Voice Training Modules) -->
     <section class="section" id="features">
       <div class="section-head">
-        <div class="section-kicker">STUDIO MODULES</div>
+        <div class="section-kicker">VOICE TRAINING MODULES</div>
         <h2 class="section-title">
-          <span data-i18n="en">Six Acoustic Instruments, Synchronized Across Every Tab</span>
-          <span data-i18n="jp">全タブ間で一貫して同期される 6 つの音響スタジオモジュール</span>
-          <span data-i18n="hk">六大聲學模組，跨分頁設定與目標預設即時一致同步</span>
+          <span data-i18n="en">Six Acoustic Training Modules, Synchronized Across Every View</span>
+          <span data-i18n="jp">全セクション間で一貫して同期される 6 つの音響トレーニングモジュール</span>
+          <span data-i18n="hk">六大聲音訓練模組，跨分頁設定與目標預設即時一致同步</span>
         </h2>
         <p class="section-sub">
-          <span data-i18n="en">Goal presets, noise floor thresholds, smoothing, resonance overlays, and microphone pause state remain unified wherever you practice.</span>
-          <span data-i18n="jp">目標プリセット、ノイズゲート閾値、スムージング、共鳴オーバーレイ、マイク一時停止状態はすべてのセクション間で自動的に統一・保持されます。</span>
-          <span data-i18n="hk">無論切換至哪一個練習分頁，目標預設範圍、雜訊閘門、平滑度、共鳴疊加線與咪高峰暫停狀態均保持一致。</span>
+          <span data-i18n="en">Goal presets (Feminizing, Androgynous, Masculinizing, or Custom Hz), noise gate thresholds, smoothing, and resonance overlays stay consistent across Live, Resonance, Drone, and Clips.</span>
+          <span data-i18n="jp">目標プリセット（Feminizing / Androgynous / Masculinizing / カスタム Hz）、ノイズゲート閾値、スムージング、共鳴オーバーレイは全タブ間で自動的に同期・保存されます。</span>
+          <span data-i18n="hk">目標預設範圍（Feminizing、Androgynous、Masculinizing 或自訂 Hz）、雜訊閘門、平滑度與共鳴疊加線在所有訓練分頁之間完全一致保存。</span>
         </p>
       </div>
 
@@ -1023,61 +1024,63 @@
         <article class="feature-card featured">
           <div class="feature-icon">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 19c4.4 0 8-3.1 8-7V5l-3.2 2.4A8.6 8.6 0 0 0 12 6c-1.8 0-3.4.5-4.8 1.4L4 5v7c0 3.9 3.6 7 8 7Z"/>
-              <circle cx="9.5" cy="12" r="1" fill="currentColor"/>
-              <circle cx="14.5" cy="12" r="1" fill="currentColor"/>
-            </svg>
-          </div>
-          <h3>
-            <span data-i18n="en">Single-Syllable Mrrow (咕喵) Cat Synthesizer</span>
-            <span data-i18n="jp">単音節「咕喵（Mrrow）」ハイファイ猫ボイス</span>
-            <span data-i18n="hk">單音節「咕喵（Mrrow）」高擬真貓咪合成器</span>
-          </h3>
-          <p>
-            <span data-i18n="en">Restricted strictly to 1 syllable using the rolled laryngeal-trill Mrrow vocal-tract contour. Fine-tune single-syllable drawl length, pitch register, excitement, purr trill depth, and rising question inflection.</span>
-            <span data-i18n="jp">本物の猫の鳴き声に最も近い 1 音節の喉頭トリル「咕喵（Mrrow）」のみを発声。単音節の伸び（長さ）、ピッチ、興奮度、ゴロゴロ濃度、疑問イントネーション追従を自在に調整できます。</span>
-            <span data-i18n="hk">嚴格限制所有貓咪回應為 1 個音節，只播放最高擬真度的喉部顫音「咕喵（Mrrow）」。提供滑桿微調單音節拖音長度、音調高低、興奮度、呼嚕顫音濃度及尾音上揚呼應。</span>
-          </p>
-          <div class="feature-tag">CatSyllableKind.MRROW  |  1-Syllable Lock</div>
-        </article>
-
-        <article class="feature-card">
-          <div class="feature-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 16c2.5-6 6.5-8 10-5s5 1 6-5"/>
-              <circle cx="20" cy="6" r="2"/>
-            </svg>
-          </div>
-          <h3>
-            <span data-i18n="en">24-Segment Sleeping Cat Tail Rig</span>
-            <span data-i18n="jp">24セグメント骨格の丸寝猫テール応答</span>
-            <span data-i18n="hk">24 節尾椎骨骼熟睡搖尾互動舞台</span>
-          </h3>
-          <p>
-            <span data-i18n="en">Call your curled sleeping cat's custom name or make pspsps sibilant calls to trigger broad, organic caudal-spine tail sweeps—with optional silent Tail-Only deep-nap mode.</span>
-            <span data-i18n="jp">丸くなって眠る愛猫の名前を呼ぶか「pspsps」と呼びかけると、24節の尾椎リグが滑らかにしなって応答。無音で尻尾だけを振る熟睡モードにも対応。</span>
-            <span data-i18n="hk">對咪高峰呼喚愛貓自訂名字或發出 pspsps，蜷縮熟睡的貓咪即會以 24 節尾椎骨骼擺動尾巴回應，支援有聲呼嚕及靜音「只搖尾巴」模式。</span>
-          </p>
-          <div class="feature-tag">24-Joint Caudal Kinematics  |  Sibilant Trigger</div>
-        </article>
-
-        <article class="feature-card">
-          <div class="feature-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polyline points="2 12 6 12 9 4 13 20 17 9 20 12 22 12"/>
             </svg>
           </div>
           <h3>
-            <span data-i18n="en">Real-Time Pitch, VTL &amp; Vocal Weight</span>
-            <span data-i18n="jp">リアルタイム音高・声道長・声帯ウェイト</span>
-            <span data-i18n="hk">即時基頻音高、聲道長度與聲帶重量</span>
+            <span data-i18n="en">Real-Time F0 Pitch &amp; Target Zone Contour</span>
+            <span data-i18n="jp">リアルタイム F0 ピッチ＆目標帯域コンター</span>
+            <span data-i18n="hk">即時基頻音高（F0）與目標區間軌跡圖</span>
           </h3>
           <p>
-            <span data-i18n="en">Tracks fundamental frequency (Hz &amp; musical note), vowel-invariant formant spacing (Delta-F), apparent vocal tract length (cm), and glottal H1-H2 spectral tilt on a scrolling canvas.</span>
-            <span data-i18n="jp">基本周波数（Hz・音名）、母音非依存フォルマント間隔（Delta-F）、見かけの声道長（VTL cm）、声門ウェイト（H1-H2 dB）をスクロール波形上にリアルタイム描画。</span>
-            <span data-i18n="hk">即時追蹤基頻（Hz 與音名）、跨母音平均共振峰間距（Delta-F）、估算聲道長度（VTL cm）及 H1-H2 聲門重量，並繪製滾動軌跡圖。</span>
+            <span data-i18n="en">Parabolic-interpolated YIN pitch detection plots your live voice against shaded target Hz bands and musical note lines with configurable smoothing and instant in-zone lock feedback.</span>
+            <span data-i18n="jp">放物線補間付き YIN 基本周波数検出により、目標 Hz 帯域と音名グリッド上に発声ピッチ軌跡をリアルタイム描画。帯域内維持を視覚的にフィードバックします。</span>
+            <span data-i18n="hk">採用拋物線插值 YIN 基頻演算法，於目標 Hz 色帶與音名格線上即時描繪音高曲線，直觀呈現發聲穩定度與達標比例。</span>
           </p>
-          <div class="feature-tag">YIN F0  |  Delta-F VTL  |  H1-H2 dB</div>
+          <div class="feature-tag">YIN Autocorrelation  |  Hz &amp; Note HUD</div>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19V5"/>
+              <path d="M20 19V5"/>
+              <path d="M7 12h10"/>
+              <path d="m14 9 3 3-3 3"/>
+              <path d="m10 9-3 3 3 3"/>
+            </svg>
+          </div>
+          <h3>
+            <span data-i18n="en">Vowel-Invariant Vocal Tract Length (VTL)</span>
+            <span data-i18n="jp">母音に左右されない推定声道長（VTL &amp; Delta-F）</span>
+            <span data-i18n="hk">跨母音穩定估算聲道長度（VTL 與 Delta-F）</span>
+          </h3>
+          <p>
+            <span data-i18n="en">Computes average formant spacing (Delta-F in Hz) across F1, F2, and F3 to estimate apparent vocal tract length in centimeters—separating pharyngeal resonance size from vowel choice.</span>
+            <span data-i18n="jp">F1・F2・F3 の平均フォルマント間隔（Delta-F Hz）から見かけの声道長（cm）を算出し、発音している母音の違いに影響されにくい共鳴サイズを計測します。</span>
+            <span data-i18n="hk">綜合 F1、F2、F3 計算平均共振峰間距（Delta-F Hz）並換算為等效聲道長度（cm），不受當前發音母音影響，準確反映咽腔與口腔空間大小。</span>
+          </p>
+          <div class="feature-tag">Apparent VTL (cm)  |  Delta-F Spacing</div>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 7v5l3 3"/>
+            </svg>
+          </div>
+          <h3>
+            <span data-i18n="en">Glottal Vocal Weight &amp; Tilt (H1 - H2)</span>
+            <span data-i18n="jp">声帯ウェイト＆スペクトル傾斜（H1 - H2）</span>
+            <span data-i18n="hk">聲門閉合重量與諧波斜率（H1 - H2 dB）</span>
+          </h3>
+          <p>
+            <span data-i18n="en">Measures first-to-second harmonic amplitude difference (H1-H2 in dB) and spectral tilt to help balance pressed/heavy vs. light/airy vocal fold closure without straining pitch.</span>
+            <span data-i18n="jp">第1倍音と第2倍音の振幅差（H1-H2 dB）とスペクトル傾斜から声帯閉鎖の重さ／軽さを定量化。無理な高音発声を避け、共鳴と声質のバランスを整えます。</span>
+            <span data-i18n="hk">即時量度第一與第二諧波振幅差（H1-H2 dB）及頻譜斜率，量化聲帶閉合厚重感與輕盈氣音比例，避免盲目拉高音高造成喉部緊繃。</span>
+          </p>
+          <div class="feature-tag">H1-H2 Harmonic Balance  |  Target Ring Gauge</div>
         </article>
 
         <article class="feature-card">
@@ -1088,37 +1091,16 @@
             </svg>
           </div>
           <h3>
-            <span data-i18n="en">2D F1 / F2 Vowel Resonance Map</span>
-            <span data-i18n="jp">2D F1 / F2 母音フォルマント共鳴マップ</span>
-            <span data-i18n="hk">2D F1 / F2 母音共鳴四邊形地圖</span>
+            <span data-i18n="en">2D F1 / F2 Vowel Resonance Map &amp; Drills</span>
+            <span data-i18n="jp">2D F1 / F2 母音共鳴マップ＆ガイド練習</span>
+            <span data-i18n="hk">2D F1 / F2 母音共鳴四邊形與塑形練習</span>
           </h3>
           <p>
-            <span data-i18n="en">Plots jaw openness (F1) against oral brightness (F2) inside an interactive vowel quadrilateral (/i/, /e/, /ae/, /a/, /u/) with live glowing trails and guided resonance drills.</span>
-            <span data-i18n="jp">開口度（F1）と口腔の明るさ（F2）を母音四辺形（/i/・/e/・/ae/・/a/・/u/）上にリアルタイムプロット。ガイド付き共鳴シェイピング練習を収録。</span>
-            <span data-i18n="hk">將開口度（F1）與口腔明亮度（F2）即時投射至母音四邊形（/i/、/e/、/ae/、/a/、/u/），附設動態軌跡與共鳴塑形練習指引。</span>
+            <span data-i18n="en">Projects jaw openness (F1) against oral forwardness (F2) inside an interactive vowel quadrilateral (/i/, /e/, /ae/, /a/, /u/) with live glowing formant trails and guided resonance drills.</span>
+            <span data-i18n="jp">開口度（F1）と口腔の前方明亮度（F2）を母音四辺形（/i/・/e/・/ae/・/a/・/u/）上にプロット。軌跡表示とステップ式の共鳴シェイピング練習を備えています。</span>
+            <span data-i18n="hk">將下顎開口度（F1）與口腔前移明亮度（F2）投射至互動母音四邊形（/i/、/e/、/ae/、/a/、/u/），附設動態軌跡與循序漸進的共鳴塑形訓練。</span>
           </p>
-          <div class="feature-tag">16th-Order LPC  |  Cardinal Landmarks</div>
-        </article>
-
-        <article class="feature-card">
-          <div class="feature-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="8"/>
-              <path d="M9 10h.01M15 10h.01"/>
-              <path d="M9.5 14.5c1.5 1.2 3.5 1.2 5 0"/>
-            </svg>
-          </div>
-          <h3>
-            <span data-i18n="en">7-Persona Otter Family Companion</span>
-            <span data-i18n="jp">7キャラクターのカワウソ対話モード</span>
-            <span data-i18n="hk">7 角色水獺家族互動對話伴侶</span>
-          </h3>
-          <p>
-            <span data-i18n="en">Switch among Classic, Big Bro, Lil Sis, Cousin, PhD Cousin, Crown Nephew, and Happy Nephew otter personas that answer your phrasing with expressive multi-syllable chatter trills.</span>
-            <span data-i18n="jp">7種類の個性豊かなカワウソ声色ペルソナを切り替え可能。発話の長さや疑問調イントネーションに反応して表情豊かなチャターで返答します。</span>
-            <span data-i18n="hk">內置經典、哥哥、妹妹、表親、博士表親、皇冠外甥及開心姪仔 7 款水獺聲線，依你的語句長度與語氣即時合成多音節叫聲回應。</span>
-          </p>
-          <div class="feature-tag">7 Acoustic Personas  |  Prosody Mirroring</div>
+          <div class="feature-tag">16th-Order LPC  |  Guided Resonance Drills</div>
         </article>
 
         <article class="feature-card">
@@ -1130,16 +1112,36 @@
             </svg>
           </div>
           <h3>
-            <span data-i18n="en">Goal-Synced Drone &amp; Local Practice Clips</span>
-            <span data-i18n="jp">目標連動ドローン基準音＆ローカル録音分析</span>
-            <span data-i18n="hk">目標同步參考音與本機錄音規格分析</span>
+            <span data-i18n="en">Goal-Synced Harmonic Reference Drone</span>
+            <span data-i18n="jp">目標プリセット連動リファレンス・ドローン</span>
+            <span data-i18n="hk">目標預設自動同步諧波參考音</span>
           </h3>
           <p>
-            <span data-i18n="en">Phase-continuous Pure Sine, Warm Hum, and Soft Harmonics reference drone synced to your active target preset, paired with on-device SQLite clip history and target-fit scoring.</span>
-            <span data-i18n="jp">選択中の目標プリセットに自動追従する倍音ドローン基準音（Pure Sine / Warm Hum / Soft Harmonics）と、端末内 SQLite 完結の録音クリップ分析を搭載。</span>
-            <span data-i18n="hk">支援自動對齊目標預設中心頻率之連續相位參考音（Pure Sine / Warm Hum / Soft Harmonics），以及 100% 儲存在本機 SQLite 的錄音回放與達標分析。</span>
+            <span data-i18n="en">Phase-continuous Pure Sine, Warm Hum, and Soft Harmonics pitch generator that automatically follows your active preset center Hz or locks to manual semitone/Hz steps during warmups.</span>
+            <span data-i18n="jp">選択中の目標プリセット中心周波数へ自動追従する連続位相ジェネレーター（Pure Sine / Warm Hum / Soft Harmonics）。半音・Hz 単位の手動ロックにも対応。</span>
+            <span data-i18n="hk">提供 Pure Sine、Warm Hum 及 Soft Harmonics 三款連續相位音色，可自動鎖定當前目標預設中心頻率，或於發聲熱身時手動微調半音與 Hz。</span>
           </p>
-          <div class="feature-tag">Phase-Continuous Oscillator  |  Room SQLite</div>
+          <div class="feature-tag">Pure Sine / Warm Hum / Soft Harmonics</div>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="3"/>
+              <path d="M7 14l3-3 3 2 4-5"/>
+            </svg>
+          </div>
+          <h3>
+            <span data-i18n="en">Multi-Factor Voice Spec &amp; Coaching Replay</span>
+            <span data-i18n="jp">多角的音響スペック分析＆リプレイ比較</span>
+            <span data-i18n="hk">多維度聲學規格報告與跨預設回放比對</span>
+          </h3>
+          <p>
+            <span data-i18n="en">Record private on-device practice clips, scrub synchronized pitch &amp; resonance contours, re-score any recording against different goal presets, and read automated multi-factor coaching notes.</span>
+            <span data-i18n="jp">端末内保存の練習クリップを録音し、ピッチ＆共鳴軌跡と同期再生。任意の目標プリセットとの適合スコア再計算や、研究指標に基づくコーチング診断を確認できます。</span>
+            <span data-i18n="hk">於本機私密錄製練習片段，支援時間軸同步回放音高與共鳴曲線、切換不同目標預設即時重算契合度評分（% fit），並生成多維度聲學調整建議。</span>
+          </p>
+          <div class="feature-tag">Goal Fit Score (%)  |  Local Room SQLite</div>
         </article>
       </div>
     </section>
@@ -1148,14 +1150,14 @@
     <section class="dsp-band" id="dsp">
       <div class="section-kicker">AIR-GAPPED AUDIO ARCHITECTURE</div>
       <h2 class="section-title">
-        <span data-i18n="en">Zero Cloud Calls. Every Sample Stays in RAM or Local App Storage.</span>
-        <span data-i18n="jp">クラウド通信ゼロ。すべての音声サンプルは端末メモリとローカル領域内で完結。</span>
-        <span data-i18n="hk">零雲端連線。每一幀音訊樣本均只留存於本機記憶體或應用專屬儲存空間。</span>
+        <span data-i18n="en">Zero Cloud Calls. Your Voice Never Leaves Your Device.</span>
+        <span data-i18n="jp">クラウド通信ゼロ。あなたの声は端末の外へ一切出ません。</span>
+        <span data-i18n="hk">零雲端連線。你的聲音數據絕不離開自己的手機。</span>
       </h2>
       <p class="section-sub">
         <span data-i18n="en">Grab declares only a single Android permission — android.permission.RECORD_AUDIO — making external network transmission impossible at the OS sandbox level.</span>
         <span data-i18n="jp">Grab が要求する Android 権限は android.permission.RECORD_AUDIO の1つのみ。OS サンドボックスレベルで外部通信が物理的に不可能な設計です。</span>
-        <span data-i18n="hk">Grab 於系統層面僅聲明 android.permission.RECORD_AUDIO 一項權限，從 OS 沙盒根源杜絕任何網絡連線與數據外洩可能。</span>
+        <span data-i18n="hk">Grab 於系統層面僅聲明 android.permission.RECORD_AUDIO 一項權限，從 OS 沙盒根源杜絕任何網絡連線與語音外洩可能。</span>
       </p>
 
       <div class="pipeline-grid">
@@ -1163,54 +1165,54 @@
           <div class="pipe-num">01 / CAPTURE</div>
           <h4>16 kHz Mono PCM16</h4>
           <p>
-            <span data-i18n="en">Low-latency AudioRecord ring buffer with configurable RMS noise gate and high-frequency sibilant energy detector.</span>
-            <span data-i18n="jp">調整可能な RMS ノイズゲートと高域シビラント（pspsps）検出器を備えた低遅延 AudioRecord リングバッファ。</span>
-            <span data-i18n="hk">低延遲 AudioRecord 環形緩衝區，具備可調式 RMS 雜訊閘門與高頻呼喚聲（pspsps）能量偵測。</span>
+            <span data-i18n="en">Low-latency AudioRecord ring buffer with user-calibratable RMS noise gate and input sensitivity floor.</span>
+            <span data-i18n="jp">キャリブレーション可能な RMS ノイズゲートと入力感度フロアを備えた低遅延 AudioRecord リングバッファ。</span>
+            <span data-i18n="hk">低延遲 AudioRecord 環形音訊緩衝區，配備可自由校準之環境雜訊閘門與靈敏度門檻。</span>
           </p>
         </div>
         <div class="pipe-step">
-          <div class="pipe-num">02 / ESTIMATE</div>
-          <h4>YIN F0 + 16th-Order LPC</h4>
+          <div class="pipe-num">02 / PITCH &amp; WEIGHT</div>
+          <h4>YIN F0 + Harmonic FFT</h4>
           <p>
-            <span data-i18n="en">Parabolic-interpolated YIN pitch estimator paired with pre-emphasized Hamming-windowed Levinson-Durbin formant root solving.</span>
-            <span data-i18n="jp">放物線補間付き YIN 基本周波数推定と、プリエンファシス＋ハミング窓 16次 Levinson-Durbin LPC 共鳴ピーク解析。</span>
-            <span data-i18n="hk">拋物線插值 YIN 基頻估算，結合預加重 Hamming 視窗 16 階 Levinson-Durbin LPC 共振峰求解。</span>
+            <span data-i18n="en">Parabolic-interpolated YIN fundamental frequency estimator paired with H1-H2 glottal harmonic amplitude and spectral centroid analysis.</span>
+            <span data-i18n="jp">放物線補間付き YIN 基本周波数推定に加え、H1-H2 声門倍音バランスおよびスペクトル重心を同時解析。</span>
+            <span data-i18n="hk">拋物線插值 YIN 基頻追蹤，同步運算 H1-H2 聲門諧波振幅差與頻譜質心明亮度。</span>
           </p>
         </div>
         <div class="pipe-step">
-          <div class="pipe-num">03 / SYNTHESIZE</div>
-          <h4>24 kHz Bioacoustic Engine</h4>
+          <div class="pipe-num">03 / FORMANTS &amp; VTL</div>
+          <h4>16th-Order LPC Solver</h4>
           <p>
-            <span data-i18n="en">Dual-regime glottal source + time-varying biquad vocal-tract resonators generating 1-syllable Mrrow (咕喵) trills and otter chatter.</span>
-            <span data-i18n="jp">二段階声門音源と時変バイクアッド声道フィルタにより、単音節「咕喵（Mrrow）」喉鳴り音とカワウソ音声を物理合成。</span>
-            <span data-i18n="hk">雙聲區聲門激勵源配合時變雙二階聲道濾波器，即時物理合成單音節「咕喵（Mrrow）」與水獺叫聲。</span>
+            <span data-i18n="en">Pre-emphasized Hamming-windowed Levinson-Durbin autocorrelation extracting F1, F2, F3, Delta-F spacing, and apparent VTL (cm).</span>
+            <span data-i18n="jp">プリエンファシス＋ハミング窓 16次 Levinson-Durbin 線形予測により F1・F2・F3・Delta-F・推定声道長（cm）を抽出。</span>
+            <span data-i18n="hk">預加重 Hamming 視窗 16 階 Levinson-Durbin 線性預測，即時解算 F1、F2、F3、Delta-F 及等效聲道長度。</span>
           </p>
         </div>
         <div class="pipe-step">
-          <div class="pipe-num">04 / PERSIST</div>
+          <div class="pipe-num">04 / LOCAL VAULT</div>
           <h4>DataStore &amp; Room SQLite</h4>
           <p>
-            <span data-i18n="en">Cross-tab presets, custom cat names, and recorded WAV clips persist exclusively inside device-private storage.</span>
-            <span data-i18n="jp">全タブ共通プリセット、愛猫の名前、録音クリップは端末内のアプリ専用領域（DataStore / Room）のみに保存。</span>
-            <span data-i18n="hk">跨分頁目標預設、自訂愛貓名字及練習錄音片段，全數僅保存於本機私有 DataStore 與 Room 資料庫。</span>
+            <span data-i18n="en">Custom goal presets, calibration settings, and recorded WAV practice clips persist exclusively inside app-private device storage.</span>
+            <span data-i18n="jp">カスタム目標プリセット、キャリブレーション設定、録音 WAV クリップはすべて端末内のアプリ専用領域のみに保存。</span>
+            <span data-i18n="hk">自訂目標預設、校準參數及練習錄音 WAV 檔案，全數僅保存於本機應用私有儲存空間。</span>
           </p>
         </div>
       </div>
     </section>
 
-    <!-- Synthetic Screen Captures Gallery -->
+    <!-- Synthetic Screen Captures Gallery (5 Voice Training Studio Screens) -->
     <section class="section" id="screens">
       <div class="section-head">
         <div class="section-kicker">SYNTHETIC COMPOSE UI GALLERY</div>
         <h2 class="section-title">
-          <span data-i18n="en">Code-Rendered Interface Previews</span>
-          <span data-i18n="jp">コードから直接描画した合成UIスクリーン</span>
-          <span data-i18n="hk">由 Jetpack Compose 程式碼直接渲染之介面預覽</span>
+          <span data-i18n="en">Voice Studio Interface Previews</span>
+          <span data-i18n="jp">音声トレーニング画面プレビュー</span>
+          <span data-i18n="hk">聲音訓練工作室介面預覽</span>
         </h2>
         <p class="section-sub">
-          <span data-i18n="en">Click any screen below to load it into the interactive phone frame above. All captures are rendered from Compose code using synthetic telemetry.</span>
-          <span data-i18n="jp">各カードをクリックすると上部のスマートフォンフレームに拡大表示されます（すべて合成テストデータから描画、個人画像ゼロ）。</span>
-          <span data-i18n="hk">點擊下方任何畫面即可切換至上方手機預覽框（所有圖片均由模擬測試數據渲染，絕無任何個人截圖或相片）。</span>
+          <span data-i18n="en">Click any screen below to inspect it inside the interactive phone frame above. All captures are rendered directly from Jetpack Compose code using synthetic acoustic data.</span>
+          <span data-i18n="jp">各カードをクリックすると上部のスマートフォンフレームに拡大表示されます（すべて Jetpack Compose コードから合成音響データで描画）。</span>
+          <span data-i18n="hk">點擊下方任何畫面即可載入至上方手機預覽框（所有畫面均由 Jetpack Compose 程式碼配合模擬聲學數據直接渲染）。</span>
         </p>
       </div>
 
@@ -1221,24 +1223,24 @@
           <div class="shot-sub">F0  |  VTL  |  H1-H2</div>
         </div>
         <div class="shot-card" onclick="selectScreen(1, true)">
-          <img src="screenshots/02-cat-companion-hk.png" alt="Single-Syllable Mrrow Cat Companion" loading="lazy" />
-          <div class="shot-title">Cat (1-Syllable 咕喵)</div>
-          <div class="shot-sub">Mrrow  |  24-Joint Tail</div>
-        </div>
-        <div class="shot-card" onclick="selectScreen(2, true)">
-          <img src="screenshots/03-otter-companion.png" alt="Otter Family Companion" loading="lazy" />
-          <div class="shot-title">Otter Family</div>
-          <div class="shot-sub">7 Vocal Personas</div>
-        </div>
-        <div class="shot-card" onclick="selectScreen(3, true)">
-          <img src="screenshots/04-resonance-map.png" alt="2D F1 F2 Vowel Resonance Map" loading="lazy" />
+          <img src="screenshots/02-resonance-map.png" alt="2D F1 F2 Vowel Resonance Map" loading="lazy" />
           <div class="shot-title">2D Vowel Map</div>
           <div class="shot-sub">F1 vs F2 LPC Space</div>
         </div>
-        <div class="shot-card" onclick="selectScreen(4, true)">
-          <img src="screenshots/05-reference-drone.png" alt="Goal-Synced Reference Pitch Drone" loading="lazy" />
+        <div class="shot-card" onclick="selectScreen(2, true)">
+          <img src="screenshots/03-reference-drone.png" alt="Goal-Synced Reference Pitch Drone" loading="lazy" />
           <div class="shot-title">Reference Drone</div>
           <div class="shot-sub">Goal-Synced Harmonics</div>
+        </div>
+        <div class="shot-card" onclick="selectScreen(3, true)">
+          <img src="screenshots/04-practice-clips.png" alt="Offline Practice Clips Vault" loading="lazy" />
+          <div class="shot-title">Practice Clips</div>
+          <div class="shot-sub">Hz  |  cm  |  Target %</div>
+        </div>
+        <div class="shot-card" onclick="selectScreen(4, true)">
+          <img src="screenshots/05-voice-spec-detail.png" alt="Multi-Factor Voice Spec Profile" loading="lazy" />
+          <div class="shot-title">Voice Spec Profile</div>
+          <div class="shot-sub">98% Fit &amp; Coaching</div>
         </div>
       </div>
     </section>
@@ -1262,7 +1264,7 @@
               <span data-i18n="jp">Grab-v14.0-release.apk を入手</span>
               <span data-i18n="hk">下載 Grab-v14.0-release.apk</span>
             </a>
-            <a class="btn btn-secondary" href="https://github.com/cchikachika/Grab-VoiceTrain/releases/tag/v14.0" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn-secondary" href="https://github.com/cchikachika/Grab/releases/tag/v14.0" target="_blank" rel="noopener noreferrer">
               <span>GitHub Release v14.0</span>
             </a>
           </div>
@@ -1315,9 +1317,9 @@
               <span data-i18n="hk">於 Android 7.0+ 裝置開啟 APK，如系統提示請允許瀏覽器或檔案管理員安裝應用程式。</span>
             </li>
             <li>
-              <span data-i18n="en">Grant microphone permission when starting live voice monitoring or calling your cat.</span>
-              <span data-i18n="jp">起動後、リアルタイム音声モニターや猫への呼びかけを行う際にマイク権限を許可してください。</span>
-              <span data-i18n="hk">啟動後於開始即時監測或呼喚貓咪時授權咪高峰權限即可離線使用。</span>
+              <span data-i18n="en">Grant microphone permission when starting live pitch and resonance monitoring.</span>
+              <span data-i18n="jp">起動後、リアルタイム音高・共鳴モニターを開始する際にマイク権限を許可してください。</span>
+              <span data-i18n="hk">啟動後於開始即時音高與共鳴監測時授權咪高峰權限即可離線使用。</span>
             </li>
           </ol>
 
@@ -1332,13 +1334,13 @@
   <footer>
     <div class="container">
       <div class="footer-row">
-        <div><strong>Grab v14.0</strong> — Offline Voice Resonance Studio &amp; Bioacoustic Companion</div>
+        <div><strong>Grab v14.0</strong> — Offline Voice Pitch &amp; Resonance Training Studio</div>
         <div class="footer-links">
-          <a href="https://github.com/cchikachika/Grab-VoiceTrain" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
-          <a href="https://github.com/cchikachika/Grab-VoiceTrain/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>
-          <a href="https://github.com/cchikachika/Grab-VoiceTrain/blob/main/README.md" target="_blank" rel="noopener noreferrer">README (EN)</a>
-          <a href="https://github.com/cchikachika/Grab-VoiceTrain/blob/main/README.ja.md" target="_blank" rel="noopener noreferrer">README (JP)</a>
-          <a href="https://github.com/cchikachika/Grab-VoiceTrain/blob/main/README.zh-HK.md" target="_blank" rel="noopener noreferrer">README (HK)</a>
+          <a href="https://github.com/cchikachika/Grab" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+          <a href="https://github.com/cchikachika/Grab/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>
+          <a href="https://github.com/cchikachika/Grab/blob/main/README.md" target="_blank" rel="noopener noreferrer">README (EN)</a>
+          <a href="https://github.com/cchikachika/Grab/blob/main/README.ja.md" target="_blank" rel="noopener noreferrer">README (JP)</a>
+          <a href="https://github.com/cchikachika/Grab/blob/main/README.zh-HK.md" target="_blank" rel="noopener noreferrer">README (HK)</a>
         </div>
       </div>
 
@@ -1365,28 +1367,28 @@
         hk: '即時監測 — YIN 基頻音高軌跡、估算聲道長度（VTL cm）與 H1-H2 聲帶重量'
       },
       {
-        src: 'screenshots/02-cat-companion-hk.png',
-        en: 'Cat Companion — Strictly 1-syllable hi-fi Mrrow (咕喵) vocalizer & 24-segment sleeping cat tail rig',
-        jp: '猫コンパニオン — 単音節「咕喵（Mrrow）」限定ハイファイ声道合成＆24節尾椎の丸寝猫ステージ',
-        hk: '貓咪伴侶 — 單音節高擬真「咕喵（Mrrow）」喉顫音合成器與 24 節尾椎熟睡搖尾舞台'
+        src: 'screenshots/02-resonance-map.png',
+        en: '2D Vowel Resonance Map — Live 16th-order LPC F1 (openness) vs F2 (oral brightness) & guided drills',
+        jp: '2D 母音共鳴マップ — 16次 LPC による開口度（F1）× 口腔明亮度（F2）と共鳴シェイピング練習',
+        hk: '2D 母音共鳴地圖 — 16 階 LPC 即時追蹤開口度（F1）與口腔明亮度（F2）及共鳴塑形練習'
       },
       {
-        src: 'screenshots/03-otter-companion.png',
-        en: 'Otter Companion — 7 family vocal personas responding with prosody-mirrored chatter trills',
-        jp: 'カワウソ対話 — 発話の抑揚に反応して多音節チャターを返す7種類のカワウソ家族ペルソナ',
-        hk: '水獺家族 — 7 款水獺家族聲線角色，依語氣與句長即時合成多音節叫聲回應'
-      },
-      {
-        src: 'screenshots/04-resonance-map.png',
-        en: '2D Vowel Resonance Map — Live 16th-order LPC F1 (openness) vs F2 (oral brightness) tracking',
-        jp: '2D 母音共鳴マップ — 16次 LPC による開口度（F1）× 口腔明亮度（F2）のリアルタイム軌跡',
-        hk: '2D 母音共鳴地圖 — 16 階 LPC 即時追蹤開口度（F1）與口腔明亮度（F2）軌跡'
-      },
-      {
-        src: 'screenshots/05-reference-drone.png',
+        src: 'screenshots/03-reference-drone.png',
         en: 'Reference Pitch Drone — Goal-synced Pure Sine, Warm Hum, and Soft Harmonics generator',
         jp: 'リファレンス基準音 — 目標プリセットに連動する Pure Sine / Warm Hum / Soft Harmonics',
         hk: '目標同步參考音 — 自動對齊目標預設中心頻率之 Pure Sine / Warm Hum / Soft Harmonics'
+      },
+      {
+        src: 'screenshots/04-practice-clips.png',
+        en: 'Practice Clips Vault — Private on-device recordings tagged with median Hz, VTL (cm), and target %',
+        jp: '練習クリップ管理 — 中央値 Hz・推定声道長（cm）・目標達成率付きの端末内プライベート録音',
+        hk: '本機練習錄音庫 — 自動標記中位數 Hz、估算聲道長度（cm）與目標達成率之私密錄音'
+      },
+      {
+        src: 'screenshots/05-voice-spec-detail.png',
+        en: 'Multi-Factor Voice Spec — Synchronized contour replay, cross-preset comparison, and 98% fit coaching',
+        jp: '多角的音響スペック分析 — 同期コンター再生・プリセット間比較・適合度スコアとコーチング診断',
+        hk: '多維度聲學分析報告 — 時間軸同步軌跡回放、跨預設比對、98% 契合度評分與發聲建議'
       }
     ];
 
@@ -1436,9 +1438,11 @@
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(sha).then(function () {
           if (btn) {
-            var prev = btn.textContent;
             btn.textContent = 'Copied';
-            setTimeout(function () { syncLangButtons(); btn.innerHTML = '<span data-i18n="en">Copy Hash</span><span data-i18n="jp">コピー</span><span data-i18n="hk">複製校驗碼</span>'; }, 1600);
+            setTimeout(function () {
+              btn.innerHTML = '<span data-i18n="en">Copy Hash</span><span data-i18n="jp">コピー</span><span data-i18n="hk">複製校驗碼</span>';
+              syncLangButtons();
+            }, 1600);
           }
         });
       }

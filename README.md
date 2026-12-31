@@ -1,8 +1,8 @@
-# Grab — Offline Voice Resonance Studio & Bioacoustic Companion
+# Grab — Offline Voice Pitch & Resonance Training Studio
 
 **Languages:** [English](#english) | [日本語 (Japanese)](#日本語-japanese) ([README.ja.md](README.ja.md)) | [繁體中文（香港）](#繁體中文香港) ([README.zh-HK.md](README.zh-HK.md))
 
-**Official Website (`github.io`) & Release APK:** [Live Landing Page (`cchikachika.github.io/Grab-VoiceTrain`)](https://cchikachika.github.io/Grab-VoiceTrain/) | [GitHub Releases (`v14.0`)](https://github.com/cchikachika/Grab-VoiceTrain/releases/latest) | [Direct APK (`releases/Grab-v14.0-release.apk`)](releases/Grab-v14.0-release.apk) | [Landing Page Source (`docs/index.html`)](docs/index.html)
+**Official Website (`github.io`) & Release APK:** [Live Landing Page (`cchikachika.github.io/Grab`)](https://cchikachika.github.io/Grab/) | [GitHub Releases (`v14.0`)](https://github.com/cchikachika/Grab/releases/latest) | [Direct APK (`releases/Grab-v14.0-release.apk`)](releases/Grab-v14.0-release.apk) | [Landing Page Source (`docs/index.html`)](docs/index.html)
 
 ---
 
@@ -16,30 +16,28 @@
 
 ## Screen Captures (Synthetic UI Renders)
 
-All screen captures below are rendered directly from Jetpack Compose code using synthetic test telemetry (zero personal device screenshots or user recordings).
+All screen captures below are rendered directly from Jetpack Compose code using synthetic acoustic telemetry (zero personal device screenshots or user recordings).
 
-| Live Pitch & Resonance | Cat Companion (`咕喵` / HK) | Otter Family Companion |
+| Live Pitch & Resonance Monitor | 2D F1 / F2 Vowel Resonance Map | Goal-Synced Reference Drone |
 | :---: | :---: | :---: |
-| ![Live Monitor](docs/screenshots/01-live-monitor.png) | ![Cat Companion HK](docs/screenshots/02-cat-companion-hk.png) | ![Otter Companion](docs/screenshots/03-otter-companion.png) |
-| **Real-Time F0, VTL & Vocal Weight** | **1-Syllable `咕喵` & Nap Tail Rig** | **7-Persona Multi-Syllable Chatter** |
+| ![Live Monitor](docs/screenshots/01-live-monitor.png) | ![Resonance Map](docs/screenshots/02-resonance-map.png) | ![Reference Drone](docs/screenshots/03-reference-drone.png) |
+| **Real-Time F0, VTL (cm) & H1-H2 Weight** | **16th-Order LPC Vowel Quadrilateral** | **Pure Sine / Warm Hum / Soft Harmonics** |
 
-| 2D F1 / F2 Vowel Resonance Map | Goal-Synced Reference Pitch Drone |
+| Offline Practice Clips Vault | Multi-Factor Voice Spec & Coaching |
 | :---: | :---: |
-| ![Resonance Map](docs/screenshots/04-resonance-map.png) | ![Reference Drone](docs/screenshots/05-reference-drone.png) |
-| **Live LPC Formant Tracking (`/i/` to `/u/`)** | **Harmonic Reference Tone (`Pure Sine` / `Warm Hum`)** |
+| ![Practice Clips](docs/screenshots/04-practice-clips.png) | ![Voice Spec Detail](docs/screenshots/05-voice-spec-detail.png) |
+| **Private Recordings Tagged with Hz, VTL & Target %** | **Synchronized Contour Replay & Goal Fit Score** |
 
 ---
 
-## Compiled Release APK & Release Page
+## Compiled Release APK & Official Website
 
-- **Dedicated Repository Release Page:** [`releases/README.md`](releases/README.md) (plus GitHub Pages web release page at [`docs/index.html`](docs/index.html) with [`docs/apk/Grab-v14.0-release.apk`](docs/apk/Grab-v14.0-release.apk))
-- **Pre-Compiled Universal Release APK:**
+- **Live `github.io` Landing Page:** [`https://cchikachika.github.io/Grab/`](https://cchikachika.github.io/Grab/) (source in [`docs/index.html`](docs/index.html))
+- **Official GitHub Releases Page (`v14.0`):** [`https://github.com/cchikachika/Grab/releases/latest`](https://github.com/cchikachika/Grab/releases/latest)
+- **Repository Release Folder:** [`releases/README.md`](releases/README.md)
   - APK: [`releases/Grab-v14.0-release.apk`](releases/Grab-v14.0-release.apk) (`v14.0`, `versionCode 14`, R8-minified & resource-shrunk, APK Signature Scheme v2 verified, ~1.6 MB, Android 7.0+ / `minSdk 24`)
   - SHA-256 Checksum (`69412e747f025e5ce01d190c937509edfc2d5a39cf1d1dc60ed37af9211ee9a0`): [`releases/Grab-v14.0-release.apk.sha256`](releases/Grab-v14.0-release.apk.sha256)
   - Release Notes: [`releases/RELEASE_NOTES_v14.0.md`](releases/RELEASE_NOTES_v14.0.md)
-- **Automated GitHub Releases Page Publishing:**
-  - Workflow: [`.github/workflows/release-apk.yml`](.github/workflows/release-apk.yml)
-  - Automatically publishes the official **GitHub Release (`v14.0`)** with [`releases/RELEASE_NOTES_v14.0.md`](releases/RELEASE_NOTES_v14.0.md) and attaches `Grab-v14.0-release.apk` + `.sha256` whenever you push to `main` / `master`, push a `v*` tag, or click **Run workflow** in GitHub Actions.
 
 ---
 
@@ -47,27 +45,21 @@ All screen captures below are rendered directly from Jetpack Compose code using 
 
 ### Overview
 
-**Grab** is a 100% offline, privacy-first Android voice training studio and bioacoustic animal companion built with Kotlin, Jetpack Compose, and Material 3. All digital signal processing (DSP), formant estimation, waveform synthesis, and SQLite storage execute locally on your device with zero cloud calls, zero analytics, and zero ads.
+**Grab** is a 100% offline, privacy-first Android voice pitch and formant resonance training studio built with Kotlin, Jetpack Compose, and Material 3. All digital signal processing (DSP), formant estimation, reference tone generation, and SQLite practice history execute locally on your device with zero cloud calls, zero analytics, and zero ads.
 
-### Key Features
+### Core Voice Training Modules
 
 1. **Real-Time Pitch & Resonance Monitor (`Live`)**
-   - Low-latency 16 kHz mono PCM16 analysis powered by YIN fundamental frequency (`F0`) tracking.
+   - Low-latency 16 kHz mono PCM16 analysis powered by parabolic-interpolated YIN fundamental frequency (`F0`) tracking.
    - Vowel-invariant formant spacing (`Delta-F`), estimated Apparent Vocal Tract Length (`VTL` in cm), and glottal vocal weight (`H1 - H2` in dB + spectral tilt).
-   - Scrolling pitch & resonance contour canvas with customizable target bands (`Feminizing`, `Androgynous`, `Masculinizing`, or custom user presets).
-2. **2D Vowel Resonance Map (`Resonance`)**
+   - Scrolling pitch & resonance contour canvas with customizable target bands (`Feminizing`, `Androgynous`, `Masculinizing`, or custom user presets) synchronized consistently across every tab.
+2. **2D Vowel Resonance Map & Guided Drills (`Resonance`)**
    - Real-time 16th-order Levinson-Durbin LPC vocal-tract peak tracking (`F1`, `F2`, `F3`).
    - Interactive `F1` (jaw openness) vs. `F2` (oral brightness) vowel quadrilateral with cardinal vowel landmarks (`/i/`, `/e/`, `/ae/`, `/a/`, `/u/`) and guided resonance shaping drills.
 3. **Goal-Synced Reference Pitch Drone (`Drone`)**
-   - Continuous phase-coherent reference tone (`Pure Sine`, `Warm Hum`, `Soft Harmonics`) that automatically tracks your active Goal Preset center frequency or locks to a custom Hz target.
-4. **Bioacoustic Cat Companion (`Cat`)**
-   - Ground-truth physical vocal-tract synthesizer calibrated to domestic cat (`Felis catus`) acoustic spectrograms.
-   - Strictly restricted to realistic **single-syllable rolled `Mrrow` (`咕喵`)** vocalizations shaped by pitch, drawl length, excitement, purr-trill richness, and rising-question prosody mirroring.
-   - Interactive **Curled Nap Cat (`My Cat`)** stage with a 24-segment caudal-spine tail rig that sweeps and flicks in response to calling her name or `pspsps` sibilants, supporting both `Tail + Soft Purr` and silent `Tail Only (Deep Nap)` modes.
-5. **Bioacoustic Otter Family Companion (`Otter`)**
-   - Turn-taking conversational synthesizer across 7 otter personas (`Classic`, `Brother`, `Sister`, `Cousin`, `Scholar`, `Nephew`, `Lil Nephew`) rendering expressive multi-syllable `Coo`, `Chirp`, `Trill`, `Squeak`, and `Whistle` replies.
-6. **Local Voice Clips & Acoustic Spec Sheet (`Clips`)**
-   - Record practice clips locally, inspect pitch/brightness/voiced-ratio fit scores against any preset, scrub playback, and tag notes completely offline.
+   - Continuous phase-coherent reference tone (`Pure Sine`, `Warm Hum`, `Soft Harmonics`) that automatically tracks your active Goal Preset center frequency or locks to a custom Hz target while you monitor your live voice.
+4. **Offline Practice Clips & Multi-Factor Voice Spec (`Clips`)**
+   - Record private practice clips locally, scrub synchronized pitch and resonance contours, re-score any clip against different saved goal presets, and review research-backed multi-factor coaching feedback (`F0` pitch zone, `VTL`/`Delta-F` tract size, `H1-H2` glottal weight, and intonation range in semitones).
 
 ### Privacy & Permissions
 
@@ -100,19 +92,13 @@ This project was built through **vibe coding** as a personal/experimental creati
 
 ### 概要と主な機能
 
-**Grab** は、Kotlin・Jetpack Compose・Material 3 で構築された **完全オフライン・プライバシー重視** の Android 向け音声共鳴トレーニング＆バイオアコースティック（生物音響）コンパニオンアプリです。
+**Grab** は、Kotlin・Jetpack Compose・Material 3 で構築された **完全オフライン・プライバシー重視** の Android 向け音声ピッチ＆声道共鳴トレーニングスタジオです。
 
-- **リアルタイム・ピッチ＆共鳴モニター（Live）:** YIN アルゴリズムによる基本周波数（`F0` / Hz・音名）、フォルマント間隔（`Delta-F`）、推定声道長（`VTL` cm）、声帯ウェイト（`H1 - H2` dB）をリアルタイム描画。
-- **2D 母音フォルマント共鳴マップ（Resonance）:** 16次 LPC（Levinson-Durbin 法）により `F1`（口の開き）と `F2`（口腔の明るさ）を母音四辺形上にリアルタイムプロット。
-- **目標プリセット連動リファレンス・ドローン（Drone）:** 選択中の目標プリセットの中心周波数に自動追従（または手動 Hz 固定）する基準音シンセサイザー（`Pure Sine` / `Warm Hum` / `Soft Harmonics`）。
-- **単音節「咕喵（Mrrow）」猫バイオアコースティック対話＆尻尾アニメーション（Cat）:** 本物の飼い猫のスペクトログラムに基づき、最も自然でハイファイな **1音節の「咕喵（Mrrow）」** のみを物理モデル合成。丸くなって眠る愛猫モードでは、名前を呼ぶと24セグメント骨格の尻尾が大きく揺れて応えます（声なし「尻尾のみ」モード対応）。
-- **カワウソファミリー対話シンセサイザー（Otter）:** 7匹の個性豊かなカワウソキャラクターが、話しかけた長さや疑問文のイントネーションに呼応して多音節の鳴き声で返事します。
+- **リアルタイム・ピッチ＆共鳴モニター（Live）:** YIN アルゴリズムによる基本周波数（`F0` / Hz・音名）、母音非依存フォルマント間隔（`Delta-F`）、推定声道長（`VTL` cm）、声帯ウェイト（`H1 - H2` dB）をリアルタイム描画。目標プリセットと各種表示設定はすべての画面間で一貫して同期されます。
+- **2D 母音フォルマント共鳴マップ（Resonance）:** 16次 LPC（Levinson-Durbin 法）により `F1`（開口度）と `F2`（口腔の明るさ）を母音四辺形上にリアルタイムプロットし、ガイド付き共鳴シェイピング練習を収録。
+- **目標プリセット連動リファレンス・ドローン（Drone）:** 選択中の目標プリセットの中心周波数に自動追従（または手動 Hz 固定）する基準音ジェネレーター（`Pure Sine` / `Warm Hum` / `Soft Harmonics`）。
+- **練習クリップ＆多角的音響スペック分析（Clips）:** 端末内のみで練習音声を録音し、ピッチ＆共鳴軌跡と同期再生。プリセット別の適合スコア（`% fit`）再計算や多角的な音響コーチング診断を確認できます。
 - **完全オフライン設計:** 権限は `RECORD_AUDIO`（マイク）のみ。`INTERNET` 権限を持たないため、音声データが外部送信されることは一切ありません。
-
-### APK のインストールとリリース公開
-
-- リポジトリ同梱のコンパイル済み Release APK: [`releases/Grab-v14.0-release.apk`](releases/Grab-v14.0-release.apk)（Android 7.0 以上対応、V2 署名検証済み）。
-- GitHub Actions ワークフロー（[`.github/workflows/release-apk.yml`](.github/workflows/release-apk.yml)）により、`v*` タグのプッシュまたは Actions タブからの手動実行で **GitHub Releases** へ自動的にコンパイル済み APK が公開されます。
 
 ---
 
@@ -126,17 +112,10 @@ This project was built through **vibe coding** as a personal/experimental creati
 
 ### 項目簡介與核心功能
 
-**Grab** 是一款以 Kotlin、Jetpack Compose 及 Material 3 打造的 **100% 離線、私隱優先** Android 聲音共鳴訓練室及生物聲學寵物互動伴侶。所有音訊分析、物理聲道合成與錄音儲存均只在本機執行，絕無雲端連線、無追蹤分析、無廣告。
+**Grab** 是一款以 Kotlin、Jetpack Compose 及 Material 3 打造的 **100% 離線、私隱優先** Android 聲音音高與聲道共鳴訓練工作室。所有音訊 DSP 分析、參考音合成與練習錄音儲存均只在本機執行，絕無雲端連線、無追蹤分析、無廣告。
 
-- **即時音高與共鳴監測（即時 / Live）：** 採用 YIN 基頻追蹤演算法即時顯示 `Hz` 與音名，並同時估算跨母音共振峰間距（`Delta-F`）、等效聲道長度（`VTL` cm）及聲帶重量（`H1 - H2` dB），支援多組目標預設並跨頁面同步設定。
-- **2D 母音共鳴地圖（共鳴 / Resonance）：** 以 16 階 LPC 線性預測編碼即時追蹤 `F1`（口腔開合度）與 `F2`（口腔明亮度），在母音四邊形上繪製發聲軌跡並提供共鳴引導練習。
-- **目標同步參考音產生器（參考音 / Drone）：** 提供 `Pure Sine`、`Warm Hum`、`Soft Harmonics` 三種柔和音色，可自動跟隨目標預設中心頻率或手動鎖定自訂 `Hz`。
-- **單音節「咕喵」高擬真貓咪合成器與熟睡搖尾互動（貓咪 / Cat）：** 根據真實家貓聲譜校準物理聲道與喉部顫音模型，嚴格限制為 **單音節高擬真「咕喵（Mrrow）」** 回應，可微調音調、單音節拖音長度、興奮度及呼嚕顫音濃度。「愛貓」蜷縮熟睡模式配備 24 節尾椎骨骼動畫，呼喚名字或發出 `pspsps` 即可觸發大幅度搖尾回應（支援「搖尾 + 輕柔呼嚕」或靜音「只搖尾巴（熟睡）」）。
-- **水獺家族多音節對話合成器（水獺 / Otter）：** 內置 7 位水獺家族角色，會因應你的句長與上揚疑問語氣隨機合成多音節叫聲回應。
-- **本機錄音片段與聲學分析報告（片段 / Clips）：** 離線錄製練習片段、檢視達標率與契合度評分，並隨時重播比對。
+- **即時音高與共鳴監測（即時 / Live）：** 採用 YIN 基頻追蹤演算法即時顯示 `Hz` 與音名，並同時估算跨母音共振峰間距（`Delta-F`）、等效聲道長度（`VTL` cm）及聲門閉合重量（`H1 - H2` dB），支援多組目標預設並跨分頁一致同步設定。
+- **2D 母音共鳴地圖（共鳴 / Resonance）：** 以 16 階 LPC 線性預測編碼即時追蹤 `F1`（下顎開口度）與 `F2`（口腔明亮度），在母音四邊形上繪製發聲軌跡並提供循序漸進的共鳴塑形練習。
+- **目標同步參考音產生器（參考音 / Drone）：** 提供 `Pure Sine`、`Warm Hum`、`Soft Harmonics` 三種連續相位音色，可自動跟隨目標預設中心頻率或手動鎖定自訂 `Hz`。
+- **本機錄音片段與多維度聲學分析報告（片段 / Clips）：** 離線錄製練習片段、同步回放音高與共鳴曲線、切換不同目標預設即時重算契合度評分（`% fit`），並提供多維度發聲調整建議。
 - **極致私隱保障：** 僅申請 `android.permission.RECORD_AUDIO` 咪高峰權限，**完全不申請 `INTERNET` 網絡權限**，從系統底層確保聲音永不外傳。
-
-### 下載編譯版 APK 與 GitHub Releases 發佈
-
-- 直接下載儲存庫內已編譯及通過 V2 簽章驗證的 Release APK：[`releases/Grab-v14.0-release.apk`](releases/Grab-v14.0-release.apk)（支援 Android 7.0+ / API 24–37，約 1.6 MB）。
-- 儲存庫已配置自動化發佈流程 [`.github/workflows/release-apk.yml`](.github/workflows/release-apk.yml)：推送 `v*` 標籤（例如 `v14.0`）或於 GitHub **Actions** 頁面手動點擊 **Run workflow**，即可自動編譯並發佈 APK 至 **GitHub Releases**。
