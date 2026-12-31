@@ -1,0 +1,46 @@
+name: Purge Private Chat Uploads from Git History
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "Type PURGE to permanently rewrite Git history and erase public/assets/aistudio uploads from all past commits"
+        required: true
+        default: "PURGE"
+
+permissions:
+  contents: write
+
+jobs:
+  purge-history:
+    name: Permanently Rewrite Git History Without Private Uploads
+    runs-on: ubuntu-latest
+    if: ${{ inputs.confirm == 'PURGE' }}
+
+    steps:
+      - name: Check out full repository history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install git-filter-repo
+        run: pip install git-filter-repo
+
+      - name: Rewrite all commits to strip public/ and private media attachments
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          REMOTE_URL="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+
+          git filter-repo \
+            --path public \
+            --path .aistudio \
+            --path-glob 'Screenshot_*' \
+            --path-glob '*.MOV' \
+            --path-glob '*.mov' \
+            --invert-paths \
+            --force
+
+          git remote add origin "${REMOTE_URL}"
+          git push origin --force --all
+          git push origin --force --tags

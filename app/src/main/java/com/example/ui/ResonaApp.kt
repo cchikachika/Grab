@@ -109,7 +109,7 @@ private val NavOtterIconSize = 48.dp
 private const val HaloSampleCount = 12
 
 @Composable
-private fun tabDisplayLabelRes(tab: ResonaTab, companionSpecies: CompanionSpecies): Int {
+internal fun tabDisplayLabelRes(tab: ResonaTab, companionSpecies: CompanionSpecies): Int {
     return if (tab == ResonaTab.OTTER && companionSpecies == CompanionSpecies.CAT) {
         R.string.nav_cat
     } else {
@@ -220,7 +220,7 @@ private fun ResonaTabIcon(
 }
 
 @Composable
-private fun ResonaBottomNavigationBar(
+internal fun ResonaBottomNavigationBar(
     selectedTab: ResonaTab,
     companionSpecies: CompanionSpecies,
     activeCatVoice: CatVoice,

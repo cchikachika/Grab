@@ -1,0 +1,113 @@
+name: Build and Publish Release APK
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: "Release tag to publish (for example: v14.0)"
+        required: true
+        default: "v14.0"
+
+permissions:
+  contents: write
+
+jobs:
+  publish-apk:
+    name: Compile, Sign, and Publish APK to GitHub Releases
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Prepare Release Signing Keystore
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          SECRET_STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          SECRET_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          KEYSTORE_FILE="${RUNNER_TEMP}/release-upload.jks"
+          if [ -n "${ANDROID_KEYSTORE_BASE64}" ] && [ -n "${SECRET_STORE_PASSWORD}" ] && [ -n "${SECRET_KEY_PASSWORD}" ]; then
+            echo "${ANDROID_KEYSTORE_BASE64}" | base64 --decode > "${KEYSTORE_FILE}"
+            echo "KEYSTORE_PATH=${KEYSTORE_FILE}" >> "${GITHUB_ENV}"
+            echo "STORE_PASSWORD=${SECRET_STORE_PASSWORD}" >> "${GITHUB_ENV}"
+            echo "KEY_PASSWORD=${SECRET_KEY_PASSWORD}" >> "${GITHUB_ENV}"
+          else
+            EPHEMERAL_PASS="$(openssl rand -hex 18)"
+            keytool -genkeypair \
+              -keystore "${KEYSTORE_FILE}" \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -alias upload \
+              -storepass "${EPHEMERAL_PASS}" \
+              -keypass "${EPHEMERAL_PASS}" \
+              -dname "CN=Grab GitHub Release, O=VibeCoded, C=HK"
+            echo "KEYSTORE_PATH=${KEYSTORE_FILE}" >> "${GITHUB_ENV}"
+            echo "STORE_PASSWORD=${EPHEMERAL_PASS}" >> "${GITHUB_ENV}"
+            echo "KEY_PASSWORD=${EPHEMERAL_PASS}" >> "${GITHUB_ENV}"
+          fi
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Run JVM and Robolectric Unit Tests
+        run: ./gradlew :app:testDebugUnitTest
+
+      - name: Assemble Minified Release APK
+        run: ./gradlew :app:assembleRelease
+
+      - name: Package and Verify V2 APK Signature
+        id: package_apk
+        run: |
+          RAW_TAG="${GITHUB_REF_NAME}"
+          if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then
+            RAW_TAG="${{ inputs.tag_name }}"
+          fi
+          SAFE_TAG="${RAW_TAG:-v14.0}"
+          APK_OUT="Grab-${SAFE_TAG}-release.apk"
+
+          cp app/build/outputs/apk/release/app-release.apk "${APK_OUT}"
+
+          APKSIGNER_BIN="$(ls -d "${ANDROID_HOME}"/build-tools/* | tail -n 1)/apksigner"
+          "${APKSIGNER_BIN}" verify --verbose "${APK_OUT}"
+
+          sha256sum "${APK_OUT}" > "${APK_OUT}.sha256"
+
+          echo "release_tag=${SAFE_TAG}" >> "${GITHUB_OUTPUT}"
+          echo "apk_file=${APK_OUT}" >> "${GITHUB_OUTPUT}"
+          echo "sha_file=${APK_OUT}.sha256" >> "${GITHUB_OUTPUT}"
+
+      - name: Publish APK to GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.package_apk.outputs.release_tag }}
+          name: "Grab ${{ steps.package_apk.outputs.release_tag }}"
+          draft: false
+          prerelease: false
+          generate_release_notes: true
+          body: |
+            ## Grab ${{ steps.package_apk.outputs.release_tag }} — Compiled Android Release APK
+
+            **IMPORTANT DISCLAIMER (VIBE-CODED PROJECT / NO WARRANTY):**
+            This is an experimental vibe-coded project shared strictly **"AS IS"**, **WITHOUT WARRANTY OF ANY KIND**, express or implied. It is not a medical, clinical, or certified speech-therapy device. Install and use entirely at your own risk.
+
+            ### Assets
+            - `${{ steps.package_apk.outputs.apk_file }}` — Universal V2-signed Android Release APK (`minSdk 24`, Android 7.0+)
+            - `${{ steps.package_apk.outputs.sha_file }}` — SHA-256 checksum
+          files: |
+            ${{ steps.package_apk.outputs.apk_file }}
+            ${{ steps.package_apk.outputs.sha_file }}
