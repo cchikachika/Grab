@@ -2,6 +2,8 @@
 
 **語言切換:** [English](README.md#english) | [日本語](README.ja.md) | **繁體中文（香港）**
 
+**發佈專頁與 APK 下載:** [發佈專頁 (`releases/README.md`)](releases/README.md) | [編譯版 APK (`releases/Grab-v14.0-release.apk`)](releases/Grab-v14.0-release.apk) | [網頁版發佈頁 (`docs/index.html`)](docs/index.html)
+
 ---
 
 > **重要免責聲明 — VIBE-CODED 實驗項目／概不提供任何保證（NO WARRANTY）**

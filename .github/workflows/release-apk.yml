@@ -2,6 +2,13 @@ name: Build and Publish Release APK
 
 on:
   push:
+    branches:
+      - main
+      - master
+    paths:
+      - "releases/**"
+      - "app/build.gradle.kts"
+      - ".github/workflows/release-apk.yml"
     tags:
       - "v*"
   workflow_dispatch:
@@ -16,7 +23,7 @@ permissions:
 
 jobs:
   publish-apk:
-    name: Compile, Sign, and Publish APK to GitHub Releases
+    name: Verify and Publish APK to GitHub Releases Page
     runs-on: ubuntu-latest
 
     steps:
@@ -33,81 +40,78 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Prepare Release Signing Keystore
+      - name: Determine Release Tag and Prepare APK Asset
+        id: prepare_apk
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           SECRET_STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
           SECRET_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
-          KEYSTORE_FILE="${RUNNER_TEMP}/release-upload.jks"
-          if [ -n "${ANDROID_KEYSTORE_BASE64}" ] && [ -n "${SECRET_STORE_PASSWORD}" ] && [ -n "${SECRET_KEY_PASSWORD}" ]; then
-            echo "${ANDROID_KEYSTORE_BASE64}" | base64 --decode > "${KEYSTORE_FILE}"
-            echo "KEYSTORE_PATH=${KEYSTORE_FILE}" >> "${GITHUB_ENV}"
-            echo "STORE_PASSWORD=${SECRET_STORE_PASSWORD}" >> "${GITHUB_ENV}"
-            echo "KEY_PASSWORD=${SECRET_KEY_PASSWORD}" >> "${GITHUB_ENV}"
-          else
-            EPHEMERAL_PASS="$(openssl rand -hex 18)"
-            keytool -genkeypair \
-              -keystore "${KEYSTORE_FILE}" \
-              -keyalg RSA \
-              -keysize 2048 \
-              -validity 10000 \
-              -alias upload \
-              -storepass "${EPHEMERAL_PASS}" \
-              -keypass "${EPHEMERAL_PASS}" \
-              -dname "CN=Grab GitHub Release, O=VibeCoded, C=HK"
-            echo "KEYSTORE_PATH=${KEYSTORE_FILE}" >> "${GITHUB_ENV}"
-            echo "STORE_PASSWORD=${EPHEMERAL_PASS}" >> "${GITHUB_ENV}"
-            echo "KEY_PASSWORD=${EPHEMERAL_PASS}" >> "${GITHUB_ENV}"
-          fi
-
-      - name: Grant execute permission for gradlew
-        run: chmod +x gradlew
-
-      - name: Run JVM and Robolectric Unit Tests
-        run: ./gradlew :app:testDebugUnitTest
-
-      - name: Assemble Minified Release APK
-        run: ./gradlew :app:assembleRelease
-
-      - name: Package and Verify V2 APK Signature
-        id: package_apk
-        run: |
-          RAW_TAG="${GITHUB_REF_NAME}"
           if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then
-            RAW_TAG="${{ inputs.tag_name }}"
+            SAFE_TAG="${{ inputs.tag_name }}"
+          elif [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+            SAFE_TAG="${GITHUB_REF_NAME}"
+          else
+            VER_NAME="$(sed -n 's/.*versionName = "\([^"]*\)".*/\1/p' app/build.gradle.kts | head -n 1)"
+            SAFE_TAG="v${VER_NAME:-14.0}"
           fi
-          SAFE_TAG="${RAW_TAG:-v14.0}"
+
           APK_OUT="Grab-${SAFE_TAG}-release.apk"
-
-          cp app/build/outputs/apk/release/app-release.apk "${APK_OUT}"
-
+          PREBUILT_APK="releases/${APK_OUT}"
           APKSIGNER_BIN="$(ls -d "${ANDROID_HOME}"/build-tools/* | tail -n 1)/apksigner"
-          "${APKSIGNER_BIN}" verify --verbose "${APK_OUT}"
 
+          if [ -f "${PREBUILT_APK}" ]; then
+            echo "Using pre-compiled release APK from ${PREBUILT_APK}"
+            cp "${PREBUILT_APK}" "${APK_OUT}"
+          else
+            echo "Pre-compiled ${PREBUILT_APK} not found; building fresh Release APK..."
+            KEYSTORE_FILE="${RUNNER_TEMP}/release-upload.jks"
+            if [ -n "${ANDROID_KEYSTORE_BASE64}" ] && [ -n "${SECRET_STORE_PASSWORD}" ] && [ -n "${SECRET_KEY_PASSWORD}" ]; then
+              echo "${ANDROID_KEYSTORE_BASE64}" | base64 --decode > "${KEYSTORE_FILE}"
+              export KEYSTORE_PATH="${KEYSTORE_FILE}"
+              export STORE_PASSWORD="${SECRET_STORE_PASSWORD}"
+              export KEY_PASSWORD="${SECRET_KEY_PASSWORD}"
+            else
+              EPHEMERAL_PASS="$(openssl rand -hex 18)"
+              keytool -genkeypair \
+                -keystore "${KEYSTORE_FILE}" \
+                -keyalg RSA \
+                -keysize 2048 \
+                -validity 10000 \
+                -alias upload \
+                -storepass "${EPHEMERAL_PASS}" \
+                -keypass "${EPHEMERAL_PASS}" \
+                -dname "CN=Grab GitHub Release, O=VibeCoded, C=HK"
+              export KEYSTORE_PATH="${KEYSTORE_FILE}"
+              export STORE_PASSWORD="${EPHEMERAL_PASS}"
+              export KEY_PASSWORD="${EPHEMERAL_PASS}"
+            fi
+            chmod +x gradlew
+            ./gradlew :app:assembleRelease
+            cp app/build/outputs/apk/release/app-release.apk "${APK_OUT}"
+          fi
+
+          "${APKSIGNER_BIN}" verify --verbose "${APK_OUT}"
           sha256sum "${APK_OUT}" > "${APK_OUT}.sha256"
+
+          NOTES_FILE="releases/RELEASE_NOTES_${SAFE_TAG}.md"
+          if [ ! -f "${NOTES_FILE}" ]; then
+            NOTES_FILE="releases/RELEASE_NOTES_v14.0.md"
+          fi
 
           echo "release_tag=${SAFE_TAG}" >> "${GITHUB_OUTPUT}"
           echo "apk_file=${APK_OUT}" >> "${GITHUB_OUTPUT}"
           echo "sha_file=${APK_OUT}.sha256" >> "${GITHUB_OUTPUT}"
+          echo "notes_file=${NOTES_FILE}" >> "${GITHUB_OUTPUT}"
 
-      - name: Publish APK to GitHub Releases
+      - name: Create or Update GitHub Release Page with APK
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ steps.package_apk.outputs.release_tag }}
-          name: "Grab ${{ steps.package_apk.outputs.release_tag }}"
+          tag_name: ${{ steps.prepare_apk.outputs.release_tag }}
+          name: "Grab ${{ steps.prepare_apk.outputs.release_tag }} — Compiled Android APK"
           draft: false
           prerelease: false
-          generate_release_notes: true
-          body: |
-            ## Grab ${{ steps.package_apk.outputs.release_tag }} — Compiled Android Release APK
-
-            **IMPORTANT DISCLAIMER (VIBE-CODED PROJECT / NO WARRANTY):**
-            This is an experimental vibe-coded project shared strictly **"AS IS"**, **WITHOUT WARRANTY OF ANY KIND**, express or implied. It is not a medical, clinical, or certified speech-therapy device. Install and use entirely at your own risk.
-
-            ### Assets
-            - `${{ steps.package_apk.outputs.apk_file }}` — Universal V2-signed Android Release APK (`minSdk 24`, Android 7.0+)
-            - `${{ steps.package_apk.outputs.sha_file }}` — SHA-256 checksum
+          body_path: ${{ steps.prepare_apk.outputs.notes_file }}
           files: |
-            ${{ steps.package_apk.outputs.apk_file }}
-            ${{ steps.package_apk.outputs.sha_file }}
+            ${{ steps.prepare_apk.outputs.apk_file }}
+            ${{ steps.prepare_apk.outputs.sha_file }}

@@ -2,6 +2,8 @@
 
 **Languages:** [English](#english) | [日本語 (Japanese)](#日本語-japanese) ([README.ja.md](README.ja.md)) | [繁體中文（香港）](#繁體中文香港) ([README.zh-HK.md](README.zh-HK.md))
 
+**Release Page & Compiled APK:** [Open Release Page (`releases/README.md`)](releases/README.md) | [Direct APK (`releases/Grab-v14.0-release.apk`)](releases/Grab-v14.0-release.apk) | [Web Release Page (`docs/index.html`)](docs/index.html)
+
 ---
 
 > **IMPORTANT NOTICE — VIBE-CODED PROJECT / NO WARRANTY PROVIDED**
@@ -28,14 +30,16 @@ All screen captures below are rendered directly from Jetpack Compose code using 
 
 ---
 
-## Compiled Release APK & GitHub Releases
+## Compiled Release APK & Release Page
 
-- **Pre-Compiled Universal Release APK (in repository):**
+- **Dedicated Repository Release Page:** [`releases/README.md`](releases/README.md) (plus GitHub Pages web release page at [`docs/index.html`](docs/index.html) with [`docs/apk/Grab-v14.0-release.apk`](docs/apk/Grab-v14.0-release.apk))
+- **Pre-Compiled Universal Release APK:**
   - APK: [`releases/Grab-v14.0-release.apk`](releases/Grab-v14.0-release.apk) (`v14.0`, `versionCode 14`, R8-minified & resource-shrunk, APK Signature Scheme v2 verified, ~1.6 MB, Android 7.0+ / `minSdk 24`)
-  - SHA-256 Checksum: [`releases/Grab-v14.0-release.apk.sha256`](releases/Grab-v14.0-release.apk.sha256)
-- **Automated GitHub Releases Publishing:**
+  - SHA-256 Checksum (`69412e747f025e5ce01d190c937509edfc2d5a39cf1d1dc60ed37af9211ee9a0`): [`releases/Grab-v14.0-release.apk.sha256`](releases/Grab-v14.0-release.apk.sha256)
+  - Release Notes: [`releases/RELEASE_NOTES_v14.0.md`](releases/RELEASE_NOTES_v14.0.md)
+- **Automated GitHub Releases Page Publishing:**
   - Workflow: [`.github/workflows/release-apk.yml`](.github/workflows/release-apk.yml)
-  - Push any version tag matching `v*` (for example `git tag v14.0 && git push origin v14.0`) **or** open the **Actions** tab on GitHub, select **Build and Publish Release APK**, and click **Run workflow** to automatically compile, V2-sign, verify, and publish the APK + SHA-256 checksum to **GitHub Releases**.
+  - Automatically publishes the official **GitHub Release (`v14.0`)** with [`releases/RELEASE_NOTES_v14.0.md`](releases/RELEASE_NOTES_v14.0.md) and attaches `Grab-v14.0-release.apk` + `.sha256` whenever you push to `main` / `master`, push a `v*` tag, or click **Run workflow** in GitHub Actions.
 
 ---
 

@@ -2,6 +2,8 @@
 
 **言語切替:** [English](README.md#english) | **日本語** | [繁體中文（香港）](README.zh-HK.md)
 
+**リリースページ＆APKダウンロード:** [リリースページ (`releases/README.md`)](releases/README.md) | [コンパイル済み APK (`releases/Grab-v14.0-release.apk`)](releases/Grab-v14.0-release.apk) | [Web リリースページ (`docs/index.html`)](docs/index.html)
+
 ---
 
 > **重要なお知らせ — バイブコーディング（Vibe-Coded）プロジェクト／完全無保証（NO WARRANTY）**

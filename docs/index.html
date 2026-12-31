@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grab v14.0 — Official Release &amp; APK Download</title>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --text: #141518;
+      --muted: #5a5f6b;
+      --border: #e3e5ea;
+      --accent: #181a1f;
+      --green: #16803c;
+      --gold-bg: #fff8e6;
+      --gold-border: #e6b422;
+      --warn-bg: #fff5f5;
+      --warn-border: #d94a4a;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans HK", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.75rem;
+      letter-spacing: -0.03em;
+    }
+    .badge {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--gold-bg);
+      border: 1px solid var(--gold-border);
+      color: #6c4f00;
+    }
+    .lang-bar {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      padding: 3px;
+      gap: 3px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .disclaimer {
+      margin-top: 20px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      font-size: 0.92rem;
+    }
+    .disclaimer strong {
+      color: #9e1c1c;
+    }
+    .hero-card {
+      margin-top: 22px;
+      padding: 28px;
+      border-radius: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .hero-title {
+      margin: 0 0 8px;
+      font-size: 1.6rem;
+      letter-spacing: -0.02em;
+    }
+    .hero-sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 24px;
+      border-radius: 14px;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+    .meta-box {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+    .meta-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .meta-val {
+      font-family: var(--mono);
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-top: 2px;
+      word-break: break-all;
+    }
+    .sha-box {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #f2f4f7;
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      overflow-x: auto;
+    }
+    h2.sec-title {
+      margin: 34px 0 14px;
+      font-size: 1.28rem;
+    }
+    .highlights {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 24px;
+    }
+    .highlights ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .highlights li {
+      margin-bottom: 10px;
+    }
+    .shots {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+    }
+    .shot-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px;
+      text-align: center;
+    }
+    .shot-card img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .shot-cap {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 6px;
+      font-weight: 600;
+    }
+    [data-lang] { display: none; }
+    [data-lang].visible { display: block; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <h1>Grab</h1>
+        <span class="badge">v14.0 Release APK</span>
+      </div>
+      <div class="lang-bar" role="tablist" aria-label="Language Switcher">
+        <button class="lang-btn active" type="button" onclick="setLang('en', this)">EN</button>
+        <button class="lang-btn" type="button" onclick="setLang('jp', this)">日本語</button>
+        <button class="lang-btn" type="button" onclick="setLang('hk', this)">繁體中文（香港）</button>
+      </div>
+    </header>
+
+    <!-- ENGLISH -->
+    <section data-lang="en" class="visible">
+      <div class="disclaimer">
+        <strong>VIBE-CODED PROJECT — NO WARRANTY PROVIDED ("AS IS"):</strong>
+        Grab is an experimental vibe-coded project distributed without warranty of any kind, express or implied. It is not a medical, clinical, or certified speech-therapy tool. Download, install, and use entirely at your own risk.
+      </div>
+
+      <div class="hero-card">
+        <div>
+          <h2 class="hero-title">Grab v14.0 for Android</h2>
+          <p class="hero-sub">100% offline voice pitch &amp; resonance training studio with a single-syllable bioacoustic cat vocalizer (Mrrow / 咕喵), 24-segment sleeping cat tail rig, and 7-persona otter companion.</p>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn-primary" href="apk/Grab-v14.0-release.apk" download="Grab-v14.0-release.apk">Download Grab-v14.0-release.apk (1.6 MB)</a>
+          <a class="btn-secondary" href="apk/Grab-v14.0-release.apk.sha256" download="Grab-v14.0-release.apk.sha256">SHA-256 Checksum File</a>
+        </div>
+
+        <div class="meta-grid">
+          <div class="meta-box">
+            <div class="meta-label">Version</div>
+            <div class="meta-val">14.0 (versionCode 14)</div>
+          </div>
+          <div class="meta-box">
+            <div class="meta-label">Android OS</div>
+            <div class="meta-val">Android 7.0+ (API 24–37)</div>
+          </div>
+          <div class="meta-box">
+            <div class="meta-label">APK Signature</div>
+            <div class="meta-val">Scheme v2 Verified</div>
+          </div>
+          <div class="meta-box">
+            <div class="meta-label">Permissions</div>
+            <div class="meta-val">RECORD_AUDIO only (Zero Internet)</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="meta-label" style="margin-bottom:6px;">SHA-256 Digest</div>
+          <div class="sha-box">69412e747f025e5ce01d190c937509edfc2d5a39cf1d1dc60ed37af9211ee9a0  Grab-v14.0-release.apk</div>
+        </div>
+      </div>
+
+      <h2 class="sec-title">What's New in v14.0</h2>
+      <div class="highlights">
+        <ul>
+          <li><strong>Single-Syllable Hi-Fi Cat Vocalizer (Mrrow / 咕喵):</strong> Restricted all cat greetings and replies strictly to 1 syllable using the rolled laryngeal-trill Mrrow model with adjustable single-syllable drawl length and rising-question pitch mirroring.</li>
+          <li><strong>24-Segment Caudal-Spine Nap Tail Rig:</strong> Curled sleeping cat stage flicks and sweeps her tail smoothly when you call her name or make pspsps sibilant calls (supports Tail + Soft Purr and silent Tail Only modes).</li>
+          <li><strong>Unified Cross-Section Settings:</strong> Goal presets, reference pitch drone tracking, resonance overlays, and mic pause states stay synchronized across Live, Resonance, Drone, Cat/Otter, and Clips.</li>
+          <li><strong>Strict Offline Privacy:</strong> Zero INTERNET permission, zero cloud calls, zero telemetry, zero ads.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- JAPANESE -->
+    <section data-lang="jp">
+      <div class="disclaimer">
+        <strong>重要：バイブコーディング（Vibe-Coded）プロジェクト／完全無保証（AS IS）:</strong>
+        本アプリ（Grab）はバイブコーディングで制作された実験的プロジェクトであり、明示・黙示を問わず一切の保証（NO WARRANTY）を提供しません。医療機器や公認の言語聴覚療法ツールではありません。ダウンロードおよび利用はすべて自己責任で行ってください。
+      </div>
+
+      <div class="hero-card">
+        <div>
+          <h2 class="hero-title">Grab v14.0 Android リリース版 APK</h2>
+          <p class="hero-sub">100%オフライン動作のリアルタイム音声ピッチ＆共鳴トレーニングスタジオ。単音節「咕喵（Mrrow）」限定ハイファイ猫シンセサイザー、24セグメント骨格の丸寝猫尻尾アニメーション、カワウソ対話モードを搭載。</p>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn-primary" href="apk/Grab-v14.0-release.apk" download="Grab-v14.0-release.apk">Grab-v14.0-release.apk をダウンロード (1.6 MB)</a>
+          <a class="btn-secondary" href="apk/Grab-v14.0-release.apk.sha256" download="Grab-v14.0-release.apk.sha256">SHA-256 チェックサム</a>
+        </div>
+
+        <div class="meta-grid">
+          <div class="meta-box">
+            <div class="meta-label">バージョン</div>
+            <div class="meta-val">14.0 (versionCode 14)</div>
+          </div>
+          <div class="meta-box">
+            <div class="meta-label">対応 Android</div>
+            <div class="meta-val">Android 7.0 以上 (API 24–37)</div>
+          </div>
+          <div class="meta-box">
+            <div class="meta-label">署名検証</div>
+            <div class="meta-val">APK Signature v2 検証済</div>
+          </div>
+          <div class="meta-box">
+            <div class="meta-label">使用権限</div>
+            <div class="meta-val">RECORD_AUDIO のみ（通信権限なし）</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="meta-label" style="margin-bottom:6px;">SHA-256 ハッシュ値</div>
+          <div class="sha-box">69412e747f025e5ce01d190c937509edfc2d5a39cf1d1dc60ed37af9211ee9a0  Grab-v14.0-release.apk</div>
+        </div>
+      </div>
+
+      <h2 class="sec-title">v14.0 の主な更新内容</h2>
+      <div class="highlights">
+        <ul>
+          <li><strong>単音節「咕喵（Mrrow）」ハイファイ猫ボイス合成:</strong> 本物の猫の鳴き声に近づけるため、すべての猫応答を1音節の喉鳴り「咕喵（Mrrow）」のみに統一し、単音節の伸び・ピッチ・ゴロゴロ濃度を調整可能にしました。</li>
+          <li><strong>24セグメント骨格の丸寝猫テールアニメーション:</strong> 名前を呼ぶと丸くなって眠る愛猫が尻尾を大きく振って応答します（無音の「尻尾のみ」モードにも対応）。</li>
+          <li><strong>全タブ間の設定完全同期:</strong> 目標プリセット、基準音ドローン追従、共鳴オーバーレイ、マイク一時停止状態が全セクション間で一貫して保持されます。</li>
+          <li><strong>完全オフライン＆プライバシー保護:</strong> INTERNET 権限を一切持たず、すべての処理が端末内で完結します。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- HONG KONG TRADITIONAL CHINESE -->
+    <section data-lang="hk">
+      <div class="disclaimer">
+        <strong>重要免責聲明：VIBE-CODED 實驗項目／概不提供任何保證（AS IS）:</strong>
+        Grab 屬透過 Vibe Coding 開發的實驗性質項目，所有編譯版 APK 均按「現狀（AS IS）」提供，概不附帶任何明示或暗示之保證（NO WARRANTY）。本程式並非醫療器材或認證言語治療工具，下載、安裝及使用風險概由用家自行承擔。
+      </div>
+
+      <div class="hero-card">
+        <div>
+          <h2 class="hero-title">Grab v14.0 Android 正式編譯版 APK</h2>
+          <p class="hero-sub">100% 本機離線聲音音高與共鳴訓練室，內置單音節高擬真「咕喵（Mrrow）」貓咪物理聲道合成器、24 節尾椎熟睡搖尾互動及 7 角色水獺家族對話伴侶。</p>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn-primary" href="apk/Grab-v14.0-release.apk" download="Grab-v14.0-release.apk">下載 Grab-v14.0-release.apk (1.6 MB)</a>
+          <a class="btn-secondary" href="apk/Grab-v14.0-release.apk.sha256" download="Grab-v14.0-release.apk.sha256">下載 SHA-256 校驗檔</a>
+        </div>
+
+        <div class="meta-grid">
+          <div class="meta-box">
+            <div class="meta-label">版本編號</div>
+            <div class="meta-val">14.0 (versionCode 14)</div>
+          </div>
+          <div class="meta-box">
+            <div class="meta-label">系統需求</div>
+            <div class="meta-val">Android 7.0+ (API 24–37)</div>
+          </div>
+          <div class="meta-box">
+            <div class="meta-label">APK 簽章</div>
+            <div class="meta-val">APK Signature v2 已驗證</div>
+          </div>
+          <div class="meta-box">
+            <div class="meta-label">系統權限</div>
+            <div class="meta-val">僅 RECORD_AUDIO（零網絡權限）</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="meta-label" style="margin-bottom:6px;">SHA-256 校驗碼</div>
+          <div class="sha-box">69412e747f025e5ce01d190c937509edfc2d5a39cf1d1dc60ed37af9211ee9a0  Grab-v14.0-release.apk</div>
+        </div>
+      </div>
+
+      <h2 class="sec-title">v14.0 版本更新重點</h2>
+      <div class="highlights">
+        <ul>
+          <li><strong>單音節高擬真「咕喵」貓咪發聲合成器：</strong> 嚴格限制所有貓咪回應為 1 個音節，並只播放最高擬真度的喉部顫音「咕喵（Mrrow）」，滑桿可自由調整單音節拖音長度、音調、興奮度與呼嚕濃度。</li>
+          <li><strong>24 節尾椎骨骼熟睡搖尾動畫：</strong> 呼喚愛貓名字或發出 pspsps 即可觸發大幅度自然搖尾回應，支援有聲及靜音熟睡模式。</li>
+          <li><strong>跨分頁設定與預設全面同步：</strong> 即時、共鳴、參考音、貓咪／水獺及片段分頁之間的所有目標預設、參考音跟隨與顯示設定完全一致保存。</li>
+          <li><strong>極致私隱保障：</strong> 完全不申請 INTERNET 網絡權限，聲音數據絕不外傳。</li>
+        </ul>
+      </div>
+    </section>
+
+    <h2 class="sec-title">Synthetic UI Previews</h2>
+    <div class="shots">
+      <div class="shot-card">
+        <img src="screenshots/01-live-monitor.png" alt="Live Pitch and Resonance Monitor" />
+        <div class="shot-cap">Live Monitor</div>
+      </div>
+      <div class="shot-card">
+        <img src="screenshots/02-cat-companion-hk.png" alt="Single-Syllable Mrrow Cat Companion" />
+        <div class="shot-cap">Cat (1-Syllable 咕喵)</div>
+      </div>
+      <div class="shot-card">
+        <img src="screenshots/03-otter-companion.png" alt="Otter Family Companion" />
+        <div class="shot-cap">Otter Companion</div>
+      </div>
+      <div class="shot-card">
+        <img src="screenshots/04-resonance-map.png" alt="2D F1 F2 Vowel Resonance Map" />
+        <div class="shot-cap">2D Vowel Map</div>
+      </div>
+      <div class="shot-card">
+        <img src="screenshots/05-reference-drone.png" alt="Reference Pitch Drone" />
+        <div class="shot-cap">Reference Drone</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function setLang(code, btn) {
+      var sections = document.querySelectorAll('[data-lang]');
+      for (var i = 0; i < sections.length; i++) {
+        sections[i].classList.toggle('visible', sections[i].getAttribute('data-lang') === code);
+      }
+      var buttons = document.querySelectorAll('.lang-btn');
+      for (var j = 0; j < buttons.length; j++) {
+        buttons[j].classList.toggle('active', buttons[j] === btn);
+      }
+    }
+  </script>
+</body>
+</html>
