@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grab — Offline Voice Pitch &amp; Resonance Training Studio</title>
+  <meta name="description" content="Grab v14.1 for Android: 100% offline 48 kHz voice pitch, formant resonance (F1/F2/F3), apparent vocal tract length (VTL), and glottal vocal weight (H1-H2) training studio." />
+  <meta property="og:title" content="Grab — Offline Voice Pitch &amp; Resonance Training Studio" />
+  <meta property="og:description" content="Native 48 kHz capture, real-time YIN pitch contour, 16th-order LPC 2D vowel resonance map, apparent VTL, glottal weight (H1-H2), reference pitch drone, and multi-factor acoustic coaching. 100% offline." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://cchikachika.github.io/Grab/" />
+  <meta property="og:image" content="screenshots/01-live-monitor.png" />
+  <meta name="release-revision" content="v14.1-48khz-voice-studio" />
+  <link rel="icon" type="image/svg+xml" href="otter-favicon.svg?v=14.1" />
+  <link rel="icon" type="image/png" sizes="64x64" href="otter-icon-64.png?v=14.1" />
+  <link rel="shortcut icon" href="favicon.ico?v=14.1" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=14.1" />
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --bg-alt: #eef0f4;
+      --surface: #ffffff;
+      --ink: #111317;
+      --ink-soft: #2a2e37;
+      --muted: #5a606d;
+      --border: #dfe3eb;
+      --border-strong: #c8ceda;
+      --dark-surface: #121419;
+      --dark-card: #1a1d24;
+      --dark-border: #2a2f3a;
+      --amber: #d99b00;
+      --amber-bright: #f0b929;
+      --amber-soft: #fff8e5;
+      --amber-border: #e7c15a;
+      --signal: #15803d;
+      --signal-soft: #eafaf0;
+      --signal-border: #86efac;
+      --warn-bg: #fff5f5;
+      --warn-border: #dc4c4c;
+      --warn-ink: #8f1919;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --shadow-soft: 0 12px 32px rgba(17, 19, 23, 0.06);
+      --shadow-device: 0 26px 60px rgba(17, 19, 23, 0.16);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Noto Sans HK", "PingFang HK", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      max-width: 100%;
+      overflow-x: clip;
+      -webkit-text-size-adjust: 100%;
+    }
+    body {
+      margin: 0;
+      max-width: 100%;
+      overflow-x: clip;
+      font-family: var(--sans);
+      background:
+        radial-gradient(960px 420px at 12% -6%, rgba(21, 128, 61, 0.08), transparent 60%),
+        radial-gradient(840px 400px at 88% 0%, rgba(230, 180, 34, 0.10), transparent 58%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Sticky Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(246, 247, 249, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+      padding: 10px 0;
+      flex-wrap: wrap;
+    }
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 2px 6px rgba(17, 19, 23, 0.12));
+    }
+    .brand-name {
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    .version-pill {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: #6b4c00;
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      transition: color 0.16s ease;
+    }
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .lang-bar {
+      display: inline-flex;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      background: var(--surface);
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .lang-btn:hover {
+      color: var(--ink);
+    }
+    .lang-btn.active {
+      background: var(--ink);
+      color: #ffffff;
+    }
+    .lang-short {
+      display: none;
+    }
+
+    .gh-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .gh-nav-btn:hover {
+      border-color: var(--ink);
+      transform: translateY(-1px);
+    }
+
+    /* Vibe-Coded Disclaimer Strip */
+    .warranty-banner {
+      margin-top: 20px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.89rem;
+      line-height: 1.55;
+    }
+    .warranty-icon {
+      width: 20px;
+      height: 20px;
+      color: var(--warn-ink);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .warranty-banner strong {
+      color: var(--warn-ink);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 36px 0 44px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 40px;
+      align-items: center;
+    }
+    .hero > * {
+      min-width: 0;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 100%;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--signal-soft);
+      border: 1px solid var(--signal-border);
+      color: var(--signal);
+      margin-bottom: 16px;
+    }
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--signal);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .hero h1 {
+      margin: 0 0 16px;
+      font-size: clamp(2.05rem, 4.1vw, 3.15rem);
+      line-height: 1.14;
+      letter-spacing: -0.035em;
+      font-weight: 850;
+      overflow-wrap: break-word;
+    }
+    .hero-lead {
+      margin: 0 0 26px;
+      font-size: 1.07rem;
+      color: var(--muted);
+      max-width: 58ch;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 14px 22px;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+    .btn-primary {
+      background: var(--ink);
+      color: #ffffff;
+      border: 1px solid var(--ink);
+      box-shadow: 0 10px 24px rgba(17, 19, 23, 0.16);
+    }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+    }
+    .btn-secondary:hover {
+      border-color: var(--ink);
+    }
+
+    .checksum-strip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow-soft);
+    }
+    .checksum-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .checksum-label {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .checksum-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .mini-btn {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink-soft);
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .mini-btn:hover {
+      border-color: var(--ink);
+    }
+    .checksum-code {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+      word-break: break-all;
+      background: var(--bg);
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    /* Interactive Phone Stage */
+    .stage-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .phone-shell {
+      width: 100%;
+      max-width: 318px;
+      background: #14171d;
+      border-radius: 38px;
+      padding: 12px;
+      box-shadow: var(--shadow-device);
+      border: 1px solid #2d323e;
+    }
+    .phone-notch {
+      width: 84px;
+      height: 6px;
+      background: #2b303c;
+      border-radius: 999px;
+      margin: 2px auto 10px;
+    }
+    .phone-screen-wrap {
+      border-radius: 26px;
+      overflow: hidden;
+      background: #ffffff;
+      aspect-ratio: 9 / 19.5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .phone-screen-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .stage-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 16px;
+    }
+    .stage-tab {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .stage-tab:hover {
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+    .stage-tab.active {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+    .stage-caption {
+      margin-top: 9px;
+      font-size: 0.83rem;
+      color: var(--muted);
+      text-align: center;
+      font-weight: 600;
+      min-height: 1.4em;
+    }
+
+    /* Telemetry Strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 8px 0 56px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-soft);
+    }
+    .stat-value {
+      font-family: var(--mono);
+      font-size: 1.36rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+    .stat-label {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    /* Section Headers */
+    .section {
+      padding: 28px 0 44px;
+    }
+    .section-head {
+      max-width: 740px;
+      margin-bottom: 26px;
+    }
+    .section-kicker {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--signal);
+      margin-bottom: 6px;
+    }
+    .section-title {
+      margin: 0 0 10px;
+      font-size: clamp(1.55rem, 2.8vw, 2.1rem);
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+    .section-sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    /* Feature Bento Grid */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .feature-card.featured {
+      background: linear-gradient(180deg, #f5fbf7 0%, #ffffff 100%);
+      border-color: var(--signal-border);
+    }
+    .feature-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--bg-alt);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+    }
+    .feature-card.featured .feature-icon {
+      background: var(--signal-soft);
+      color: var(--signal);
+    }
+    .feature-card h3 {
+      margin: 0;
+      font-size: 1.08rem;
+      letter-spacing: -0.015em;
+    }
+    .feature-card p {
+      margin: 0;
+      font-size: 0.91rem;
+      color: var(--muted);
+    }
+    .feature-tag {
+      margin-top: auto;
+      padding-top: 8px;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+
+    /* Dark DSP Pipeline Architecture Band */
+    .dsp-band {
+      margin: 20px 0 48px;
+      background: var(--dark-surface);
+      color: #f3f5f8;
+      border-radius: 28px;
+      padding: 36px 32px;
+      border: 1px solid var(--dark-border);
+    }
+    .dsp-band .section-kicker {
+      color: var(--amber-bright);
+    }
+    .dsp-band .section-sub {
+      color: #9da5b4;
+    }
+    .pipeline-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 24px;
+    }
+    .pipe-step {
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      border-radius: 18px;
+      padding: 18px;
+    }
+    .pipe-num {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--amber-bright);
+      margin-bottom: 6px;
+    }
+    .pipe-step h4 {
+      margin: 0 0 8px;
+      font-size: 0.98rem;
+      color: #ffffff;
+    }
+    .pipe-step p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: #9da5b4;
+      line-height: 1.55;
+    }
+
+    /* 5-Screen Synthetic Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+    .shot-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 10px;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .shot-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--ink);
+      box-shadow: var(--shadow-soft);
+    }
+    .shot-card img {
+      width: 100%;
+      height: auto;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+    .shot-title {
+      margin-top: 9px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: center;
+      color: var(--ink);
+    }
+    .shot-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Release & Sideload Spec Card */
+    .release-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 32px;
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 28px;
+    }
+    .release-panel > * {
+      min-width: 0;
+    }
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      font-size: 0.88rem;
+    }
+    .spec-table tr {
+      border-bottom: 1px solid var(--border);
+    }
+    .spec-table tr:last-child {
+      border-bottom: none;
+    }
+    .spec-table th {
+      text-align: left;
+      padding: 10px 10px 10px 0;
+      color: var(--muted);
+      font-weight: 600;
+      width: 36%;
+      vertical-align: top;
+    }
+    .spec-table td {
+      padding: 10px 0;
+      font-family: var(--mono);
+      font-size: 0.83rem;
+      font-weight: 600;
+      word-break: normal;
+      overflow-wrap: anywhere;
+    }
+    .install-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+    .install-box h3 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+    .install-steps {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 0.89rem;
+      color: var(--ink-soft);
+    }
+    .install-steps li {
+      margin-bottom: 8px;
+      overflow-wrap: break-word;
+    }
+    .terminal-box {
+      background: #14171d;
+      color: #e5e9f0;
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-family: var(--mono);
+      font-size: 0.77rem;
+      max-width: 100%;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+      overflow-wrap: anywhere;
+      line-height: 1.55;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 56px;
+      padding: 34px 0 54px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+    .footer-legal {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* Language visibility */
+    [data-i18n] { display: none; }
+    html[data-active-lang="en"] [data-i18n="en"],
+    html[data-active-lang="jp"] [data-i18n="jp"],
+    html[data-active-lang="hk"] [data-i18n="hk"] {
+      display: revert;
+    }
+
+    .stats-grid > *,
+    .bento-grid > *,
+    .pipeline-grid > *,
+    .gallery-grid > * {
+      min-width: 0;
+    }
+
+    @media (max-width: 960px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+        padding-top: 24px;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .bento-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .pipeline-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .gallery-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .release-panel {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 16px;
+      }
+      .topbar-inner {
+        flex-wrap: nowrap;
+        min-height: 56px;
+        padding: 8px 0;
+        gap: 8px;
+      }
+      .brand-link {
+        gap: 7px;
+        min-width: 0;
+      }
+      .brand-mark {
+        width: 32px;
+        height: 32px;
+      }
+      .brand-name {
+        font-size: 1.15rem;
+      }
+      .version-pill {
+        font-size: 0.68rem;
+        padding: 2px 7px;
+      }
+      .nav-links {
+        display: none;
+      }
+      .nav-controls {
+        gap: 6px;
+        flex-wrap: nowrap;
+        flex-shrink: 0;
+      }
+      .lang-bar {
+        padding: 2px;
+        gap: 1px;
+      }
+      .lang-btn {
+        padding: 5px 8px;
+        font-size: 0.73rem;
+        white-space: nowrap;
+      }
+      .gh-nav-btn {
+        width: 34px;
+        height: 34px;
+        padding: 0;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .gh-nav-btn .gh-text {
+        display: none;
+      }
+      .warranty-banner {
+        margin-top: 14px;
+        padding: 12px 14px;
+        font-size: 0.82rem;
+        gap: 10px;
+      }
+      .hero {
+        padding: 18px 0 28px;
+        gap: 26px;
+      }
+      .eyebrow {
+        border-radius: 12px;
+        font-size: 0.7rem;
+        padding: 6px 10px;
+        line-height: 1.4;
+      }
+      .hero h1 {
+        font-size: clamp(1.66rem, 6.8vw, 2.08rem);
+        line-height: 1.2;
+        margin-bottom: 12px;
+      }
+      .hero-lead {
+        font-size: 0.95rem;
+        line-height: 1.58;
+        margin-bottom: 18px;
+      }
+      .cta-group {
+        flex-direction: column;
+        gap: 10px;
+      }
+      .cta-group .btn {
+        width: 100%;
+        min-height: 48px;
+        padding: 13px 16px;
+        font-size: 0.92rem;
+      }
+      .checksum-strip {
+        padding: 11px 12px;
+      }
+      .checksum-code {
+        font-size: 0.73rem;
+        padding: 7px 9px;
+      }
+      .phone-shell {
+        max-width: 264px;
+        padding: 10px;
+        border-radius: 34px;
+      }
+      .phone-screen-wrap {
+        border-radius: 24px;
+      }
+      .stage-tabs {
+        gap: 6px;
+        margin-top: 14px;
+      }
+      .stage-tab {
+        font-size: 0.75rem;
+        padding: 6px 10px;
+      }
+      .stage-caption {
+        font-size: 0.8rem;
+        padding: 0 6px;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin: 4px 0 36px;
+      }
+      .stat-card {
+        padding: 14px;
+        border-radius: 14px;
+      }
+      .stat-value {
+        font-size: 1.02rem;
+      }
+      .stat-label {
+        font-size: 0.78rem;
+        line-height: 1.44;
+      }
+      .section {
+        padding: 20px 0 32px;
+      }
+      .section-head {
+        margin-bottom: 18px;
+      }
+      .section-title {
+        font-size: 1.42rem;
+        line-height: 1.25;
+      }
+      .section-sub {
+        font-size: 0.91rem;
+      }
+      .bento-grid,
+      .pipeline-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+      }
+      .feature-card {
+        padding: 18px;
+        border-radius: 18px;
+      }
+      .dsp-band {
+        padding: 22px 16px;
+        border-radius: 20px;
+        margin: 12px 0 34px;
+      }
+      .pipe-step {
+        padding: 16px;
+        border-radius: 15px;
+      }
+      .gallery-grid {
+        display: grid;
+        grid-auto-flow: column;
+        grid-template-columns: none;
+        grid-auto-columns: 64%;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        gap: 12px;
+        padding: 2px 2px 10px;
+      }
+      .shot-card {
+        scroll-snap-align: start;
+      }
+      .release-panel {
+        padding: 18px 16px;
+        border-radius: 20px;
+        gap: 20px;
+      }
+      .spec-table tr {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        padding: 10px 0;
+      }
+      .spec-table th {
+        width: 100%;
+        padding: 0;
+        font-size: 0.74rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .spec-table td {
+        padding: 0;
+        font-size: 0.83rem;
+      }
+      .install-box {
+        padding: 16px;
+        border-radius: 15px;
+      }
+      .terminal-box {
+        padding: 11px 12px;
+        font-size: 0.72rem;
+      }
+      footer {
+        margin-top: 36px;
+        padding: 24px 0 40px;
+      }
+      .footer-links {
+        gap: 10px 14px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .lang-full {
+        display: none;
+      }
+      .lang-short {
+        display: inline;
+      }
+      .lang-btn {
+        padding: 5px 7px;
+        font-size: 0.71rem;
+      }
+      .gallery-grid {
+        grid-auto-columns: 72%;
+      }
+    }
+
+    @media (max-width: 345px) {
+      .stats-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .version-pill {
+        display: none;
+      }
+    }
+  </style>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var q = (params.get('lang') || '').toLowerCase();
+      var saved = '';
+      try { saved = localStorage.getItem('grab_lang') || ''; } catch (e) {}
+      var nav = (navigator.language || '').toLowerCase();
+      var initial = 'en';
+      if (q === 'en' || q === 'jp' || q === 'hk') {
+        initial = q;
+      } else if (saved === 'en' || saved === 'jp' || saved === 'hk') {
+        initial = saved;
+      } else if (nav.indexOf('ja') === 0) {
+        initial = 'jp';
+      } else if (nav.indexOf('zh') === 0) {
+        initial = 'hk';
+      }
+      document.documentElement.setAttribute('data-active-lang', initial);
+    })();
+  </script>
+</head>
+<body>
+  <!-- Sticky Top Navbar -->
+  <nav class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand-link" href="#">
+        <svg class="brand-mark" viewBox="0 0 72 72" fill="none" aria-hidden="true">
+          <defs>
+            <clipPath id="navOtterIconMask">
+              <rect x="0" y="0" width="72" height="72" rx="18" />
+            </clipPath>
+          </defs>
+          <g clip-path="url(#navOtterIconMask)">
+            <rect x="0" y="0" width="72" height="72" fill="#7B5B46" />
+            <g transform="translate(-1.76 -1.76) scale(1.18)">
+              <path fill="#5A4031" fill-opacity="0.85" d="M 10.2 19.2 C 10.2 13.9 13.9 10.2 19.2 10.2 C 18.5 15.5 15.5 18.5 10.2 19.2 Z M 53.8 19.2 C 53.8 13.9 50.1 10.2 44.8 10.2 C 45.5 15.5 48.5 18.5 53.8 19.2 Z" />
+              <path fill="#FFFFFF" d="M -16 31.4 L 4 31.4 C 9.4 28.4 14.8 28.8 19.6 31.0 C 24.0 32.6 26.2 27.6 32 27.6 C 37.8 27.6 40.0 32.6 44.4 31.0 C 49.2 28.8 54.6 28.4 60 31.4 L 80 31.4 L 80 84 L -16 84 Z" />
+              <path stroke="#FFFFFF" stroke-linecap="round" stroke-width="2.9" d="M 18.8 17.6 Q 21.4 16.0 24.0 17.4 M 40.0 17.4 Q 42.6 16.0 45.2 17.6" />
+              <path fill="#EE8B7C" fill-opacity="0.86" d="M 15.2 32.4 C 17.2 32.4 18.8 33.3 18.8 34.4 C 18.8 35.5 17.2 36.4 15.2 36.4 C 13.2 36.4 11.6 35.5 11.6 34.4 C 11.6 33.3 13.2 32.4 15.2 32.4 Z M 48.8 32.4 C 50.8 32.4 52.4 33.3 52.4 34.4 C 52.4 35.5 50.8 36.4 48.8 36.4 C 46.8 36.4 45.2 35.5 45.2 34.4 C 45.2 33.3 46.8 32.4 48.8 32.4 Z" />
+              <path fill="#120C0A" d="M 14.9,26.8 a 4.7,4.7 0 1,0 9.4,0 a 4.7,4.7 0 1,0 -9.4,0 Z" />
+              <path fill="#FFFFFF" d="M 16.35,25.1 a 1.65,1.65 0 1,0 3.3,0 a 1.65,1.65 0 1,0 -3.3,0 Z" />
+              <path fill="#FFFFFF" d="M 20.35,28.5 a 0.85,0.85 0 1,0 1.7,0 a 0.85,0.85 0 1,0 -1.7,0 Z" />
+              <path fill="#120C0A" d="M 39.7,26.8 a 4.7,4.7 0 1,0 9.4,0 a 4.7,4.7 0 1,0 -9.4,0 Z" />
+              <path fill="#FFFFFF" d="M 41.15,25.1 a 1.65,1.65 0 1,0 3.3,0 a 1.65,1.65 0 1,0 -3.3,0 Z" />
+              <path fill="#FFFFFF" d="M 45.15,28.5 a 0.85,0.85 0 1,0 1.7,0 a 0.85,0.85 0 1,0 -1.7,0 Z" />
+              <path stroke="#241813" stroke-opacity="0.96" stroke-linecap="round" stroke-width="1.85" d="M 14.0 36.8 Q 9.8 36.0 5.8 36.6 M 14.6 39.8 Q 10.0 40.0 5.8 41.4 M 15.6 42.8 Q 11.2 44.0 7.0 46.0 M 50.0 36.8 Q 54.2 36.0 58.2 36.6 M 49.4 39.8 Q 54.0 40.0 58.2 41.4 M 48.4 42.8 Q 52.8 44.0 57.0 46.0" />
+              <path fill="#EE8B7C" fill-opacity="0.92" d="M 27.2 41.6 Q 32 47.8 36.8 41.6 Z" />
+              <path stroke="#241813" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M 21.0 38.6 C 22.8 44.0 29.4 44.0 32 37.8 C 34.6 44.0 41.2 44.0 43.0 38.6" />
+              <path fill="#241813" d="M 32 37.8 C 27.6 37.8 25.8 35.4 26.5 33.0 C 27.2 30.8 36.8 30.8 37.5 33.0 C 38.2 35.4 36.4 37.8 32 37.8 Z" />
+            </g>
+          </g>
+          <rect x="0.6" y="0.6" width="70.8" height="70.8" rx="17.4" stroke="#241813" stroke-opacity="0.18" stroke-width="1.2" />
+        </svg>
+        <span class="brand-name">Grab</span>
+        <span class="version-pill">v14.1</span>
+      </a>
+
+      <div class="nav-controls">
+        <div class="nav-links">
+          <a href="#features">
+            <span data-i18n="en">Studio Modules</span>
+            <span data-i18n="jp">音響モジュール</span>
+            <span data-i18n="hk">聲學模組</span>
+          </a>
+          <a href="#dsp">
+            <span data-i18n="en">DSP Pipeline</span>
+            <span data-i18n="jp">DSP エンジン</span>
+            <span data-i18n="hk">DSP 引擎</span>
+          </a>
+          <a href="#screens">
+            <span data-i18n="en">Screens</span>
+            <span data-i18n="jp">画面一覧</span>
+            <span data-i18n="hk">介面預覽</span>
+          </a>
+          <a href="#download">
+            <span data-i18n="en">Download APK</span>
+            <span data-i18n="jp">APK入手</span>
+            <span data-i18n="hk">下載 APK</span>
+          </a>
+        </div>
+
+        <div class="lang-bar" role="tablist" aria-label="Language Switcher">
+          <button class="lang-btn" type="button" data-lang-btn="en" onclick="setGrabLang('en')">EN</button>
+          <button class="lang-btn" type="button" data-lang-btn="jp" onclick="setGrabLang('jp')">日本語</button>
+          <button class="lang-btn" type="button" data-lang-btn="hk" onclick="setGrabLang('hk')"><span class="lang-full">香港繁中</span><span class="lang-short">繁中</span></button>
+        </div>
+
+        <a class="gh-nav-btn" href="https://github.com/cchikachika/Grab" target="_blank" rel="noopener noreferrer" aria-label="GitHub Repository">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+          </svg>
+          <span class="gh-text">GitHub</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Vibe-Coded / No-Warranty Notice -->
+    <div class="warranty-banner" role="note">
+      <svg class="warranty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3L2 20h20L12 3Z"/>
+        <line x1="12" y1="9" x2="12" y2="13.5"/>
+        <circle cx="12" cy="17" r="0.8" fill="currentColor"/>
+      </svg>
+      <div>
+        <span data-i18n="en">
+          <strong>VIBE-CODED PROJECT / NO WARRANTY PROVIDED ("AS IS"):</strong>
+          Grab is an experimental vibe-coded software project distributed strictly without warranty of any kind, express or implied. It is not a medical, clinical, or certified speech-therapy instrument. Install and use entirely at your own risk.
+        </span>
+        <span data-i18n="jp">
+          <strong>重要：バイブコーディング（Vibe-Coded）プロジェクト／完全無保証（AS IS）:</strong>
+          Grab はバイブコーディングで制作された実験的プロジェクトであり、明示・黙示を問わず一切の保証（NO WARRANTY）を提供しません。医療機器や公認の言語聴覚療法ツールではありません。導入および利用はすべて自己責任で行ってください。
+        </span>
+        <span data-i18n="hk">
+          <strong>重要免責聲明：VIBE-CODED 實驗項目／概不提供任何保證（AS IS）:</strong>
+          Grab 屬以 Vibe Coding 開發的個人實驗項目，所有程式碼及 APK 均按「現狀（AS IS）」提供，概不附帶任何明示或暗示保證（NO WARRANTY）。本程式並非醫療器材或認證言語治療工具，下載、安裝及使用風險概由用家自行承擔。
+        </span>
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div>
+        <div class="eyebrow">
+          <span class="pulse-dot"></span>
+          <span data-i18n="en">100% On-Device DSP  |  Zero Internet Permission  |  Android 7.0+</span>
+          <span data-i18n="jp">100% 端末内 DSP  |  通信権限ゼロ  |  Android 7.0 以上</span>
+          <span data-i18n="hk">100% 本機離線 DSP  |  零網絡權限  |  Android 7.0+</span>
+        </div>
+
+        <h1>
+          <span data-i18n="en">Precision Offline Voice Pitch &amp; Resonance Training Studio.</span>
+          <span data-i18n="jp">完全オフラインの精密音声ピッチ＆声道共鳴トレーニングスタジオ。</span>
+          <span data-i18n="hk">全離線精準聲音音高與聲道共鳴訓練工作室。</span>
+        </h1>
+
+        <p class="hero-lead">
+          <span data-i18n="en">
+            Train fundamental pitch (F0), vocal tract resonance (F1/F2/F3 &amp; apparent VTL in cm), and glottal vocal weight (H1-H2 dB) together in real time—backed by a 2D vowel formant map, goal-synced harmonic drone, and multi-factor acoustic coaching replay. Zero cloud calls, zero telemetry, zero ads.
+          </span>
+          <span data-i18n="jp">
+            基本周波数（F0）、声道共鳴（F1/F2/F3・推定声道長 VTL cm）、声門ウェイト（H1-H2 dB）を同時にリアルタイム可視化。2D母音フォルマントマップ、目標連動リファレンス基準音、多角的音響プロファイル分析をすべて端末内オフラインで実行します。
+          </span>
+          <span data-i18n="hk">
+            即時同步監測基頻音高（F0）、聲道共鳴（F1/F2/F3 與估算聲道長度 VTL cm）及聲門重量（H1-H2 dB），結合 2D 母音共鳴四邊形地圖、目標同步參考音及多維度錄音達標分析。零雲端連線、零追蹤、零廣告。
+          </span>
+        </p>
+
+        <div class="cta-group">
+          <a class="btn btn-primary" href="apk/Grab-v14.1-release.apk" download="Grab-v14.1-release.apk">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12"/>
+              <path d="m7 10 5 5 5-5"/>
+              <path d="M5 21h14"/>
+            </svg>
+            <span data-i18n="en">Download APK v14.1 (48 kHz, 1.6 MB)</span>
+            <span data-i18n="jp">APK v14.1 をダウンロード (48 kHz / 1.6 MB)</span>
+            <span data-i18n="hk">直接下載 APK v14.1 (48 kHz / 1.6 MB)</span>
+          </a>
+
+          <a class="btn btn-secondary" href="https://github.com/cchikachika/Grab/releases/latest" target="_blank" rel="noopener noreferrer">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82Z"/>
+              <circle cx="7" cy="7" r="1.5" fill="currentColor"/>
+            </svg>
+            <span data-i18n="en">GitHub Releases (v14.1)</span>
+            <span data-i18n="jp">GitHub Releases (v14.1)</span>
+            <span data-i18n="hk">GitHub Releases 專頁 (v14.1)</span>
+          </a>
+        </div>
+
+        <div class="checksum-strip">
+          <div class="checksum-top">
+            <span class="checksum-label">SHA-256  |  APK Signature Scheme v2 Verified</span>
+            <div class="checksum-actions">
+              <button class="mini-btn" type="button" id="copyShaBtn" onclick="copySha256()">
+                <span data-i18n="en">Copy Hash</span>
+                <span data-i18n="jp">コピー</span>
+                <span data-i18n="hk">複製校驗碼</span>
+              </button>
+              <a class="mini-btn" href="apk/Grab-v14.1-release.apk.sha256" download="Grab-v14.1-release.apk.sha256">.sha256</a>
+            </div>
+          </div>
+          <div class="checksum-code" id="shaValue">27f6be4faf2534940e026ef3e077a956a6ddcd63fcbe7d6f460f17f93bf62ca1</div>
+        </div>
+      </div>
+
+      <!-- Interactive Android Phone Stage -->
+      <div class="stage-col">
+        <div class="phone-shell">
+          <div class="phone-notch"></div>
+          <div class="phone-screen-wrap">
+            <img id="heroScreenImg" src="screenshots/01-live-monitor.png" alt="Grab Voice Resonance Studio Preview" />
+          </div>
+        </div>
+
+        <div class="stage-tabs" role="tablist" aria-label="Screen Preview Switcher">
+          <button class="stage-tab active" type="button" onclick="selectScreen(0)">
+            <span data-i18n="en">Live HUD</span>
+            <span data-i18n="jp">Live モニター</span>
+            <span data-i18n="hk">即時監測</span>
+          </button>
+          <button class="stage-tab" type="button" onclick="selectScreen(1)">
+            <span data-i18n="en">2D Vowel Map</span>
+            <span data-i18n="jp">2D 母音マップ</span>
+            <span data-i18n="hk">共鳴地圖</span>
+          </button>
+          <button class="stage-tab" type="button" onclick="selectScreen(2)">
+            <span data-i18n="en">Pitch Drone</span>
+            <span data-i18n="jp">基準ドローン</span>
+            <span data-i18n="hk">參考音</span>
+          </button>
+          <button class="stage-tab" type="button" onclick="selectScreen(3)">
+            <span data-i18n="en">Clips Vault</span>
+            <span data-i18n="jp">録音クリップ</span>
+            <span data-i18n="hk">練習片段</span>
+          </button>
+          <button class="stage-tab" type="button" onclick="selectScreen(4)">
+            <span data-i18n="en">Voice Spec</span>
+            <span data-i18n="jp">音響スペック</span>
+            <span data-i18n="hk">聲學分析</span>
+          </button>
+        </div>
+
+        <div class="stage-caption" id="heroScreenCaption">
+          Live Monitor — Real-time YIN F0 pitch contour, Apparent VTL (cm), and H1-H2 vocal weight
+        </div>
+      </div>
+    </section>
+
+    <!-- Telemetry & Privacy Stats -->
+    <section class="stats-grid" aria-label="Technical Highlights">
+      <div class="stat-card">
+        <div class="stat-value">F0 + VTL + H1-H2</div>
+        <div class="stat-label">
+          <span data-i18n="en">Simultaneous pitch, vocal tract length (cm), and glottal weight tracking</span>
+          <span data-i18n="jp">ピッチ・推定声道長（cm）・声帯ウェイトの3指標を同時計測</span>
+          <span data-i18n="hk">同步追蹤基頻音高、估算聲道長度（cm）與聲帶重量三大指標</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">16th-Order LPC</div>
+        <div class="stat-label">
+          <span data-i18n="en">Levinson-Durbin formant root solver mapping F1, F2, F3 &amp; Delta-F</span>
+          <span data-i18n="jp">Levinson-Durbin 線形予測法による F1・F2・F3・Delta-F 推定</span>
+          <span data-i18n="hk">Levinson-Durbin 線性預測編碼即時解析 F1、F2、F3 與 Delta-F</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">0 Bytes</div>
+        <div class="stat-label">
+          <span data-i18n="en">Network traffic — INTERNET permission omitted from AndroidManifest</span>
+          <span data-i18n="jp">外部通信ゼロ — AndroidManifest から INTERNET 権限を完全除外</span>
+          <span data-i18n="hk">零外部網絡流量 — AndroidManifest 完全不申請 INTERNET 權限</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">1.6 MB</div>
+        <div class="stat-label">
+          <span data-i18n="en">R8-minified, V2-signed native Kotlin &amp; Jetpack Compose APK</span>
+          <span data-i18n="jp">R8 最小化・V2 署名済みの軽量 Kotlin + Jetpack Compose APK</span>
+          <span data-i18n="hk">經 R8 精簡壓縮及 V2 簽署之原生 Kotlin + Compose APK</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Bento Grid (100% Voice Training Modules) -->
+    <section class="section" id="features">
+      <div class="section-head">
+        <div class="section-kicker">VOICE TRAINING MODULES</div>
+        <h2 class="section-title">
+          <span data-i18n="en">Six Acoustic Training Modules, Synchronized Across Every View</span>
+          <span data-i18n="jp">全セクション間で一貫して同期される 6 つの音響トレーニングモジュール</span>
+          <span data-i18n="hk">六大聲音訓練模組，跨分頁設定與目標預設即時一致同步</span>
+        </h2>
+        <p class="section-sub">
+          <span data-i18n="en">Goal presets (Feminizing, Androgynous, Masculinizing, or Custom Hz), noise gate thresholds, smoothing, and resonance overlays stay consistent across Live, Resonance, Drone, and Clips.</span>
+          <span data-i18n="jp">目標プリセット（Feminizing / Androgynous / Masculinizing / カスタム Hz）、ノイズゲート閾値、スムージング、共鳴オーバーレイは全タブ間で自動的に同期・保存されます。</span>
+          <span data-i18n="hk">目標預設範圍（Feminizing、Androgynous、Masculinizing 或自訂 Hz）、雜訊閘門、平滑度與共鳴疊加線在所有訓練分頁之間完全一致保存。</span>
+        </p>
+      </div>
+
+      <div class="bento-grid">
+        <article class="feature-card featured">
+          <div class="feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="2 12 6 12 9 4 13 20 17 9 20 12 22 12"/>
+            </svg>
+          </div>
+          <h3>
+            <span data-i18n="en">Real-Time F0 Pitch &amp; Target Zone Contour</span>
+            <span data-i18n="jp">リアルタイム F0 ピッチ＆目標帯域コンター</span>
+            <span data-i18n="hk">即時基頻音高（F0）與目標區間軌跡圖</span>
+          </h3>
+          <p>
+            <span data-i18n="en">Parabolic-interpolated YIN pitch detection plots your live voice against shaded target Hz bands and musical note lines with configurable smoothing and instant in-zone lock feedback.</span>
+            <span data-i18n="jp">放物線補間付き YIN 基本周波数検出により、目標 Hz 帯域と音名グリッド上に発声ピッチ軌跡をリアルタイム描画。帯域内維持を視覚的にフィードバックします。</span>
+            <span data-i18n="hk">採用拋物線插值 YIN 基頻演算法，於目標 Hz 色帶與音名格線上即時描繪音高曲線，直觀呈現發聲穩定度與達標比例。</span>
+          </p>
+          <div class="feature-tag">YIN Autocorrelation  |  Hz &amp; Note HUD</div>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19V5"/>
+              <path d="M20 19V5"/>
+              <path d="M7 12h10"/>
+              <path d="m14 9 3 3-3 3"/>
+              <path d="m10 9-3 3 3 3"/>
+            </svg>
+          </div>
+          <h3>
+            <span data-i18n="en">Vowel-Invariant Vocal Tract Length (VTL)</span>
+            <span data-i18n="jp">母音に左右されない推定声道長（VTL &amp; Delta-F）</span>
+            <span data-i18n="hk">跨母音穩定估算聲道長度（VTL 與 Delta-F）</span>
+          </h3>
+          <p>
+            <span data-i18n="en">Computes average formant spacing (Delta-F in Hz) across F1, F2, and F3 to estimate apparent vocal tract length in centimeters—separating pharyngeal resonance size from vowel choice.</span>
+            <span data-i18n="jp">F1・F2・F3 の平均フォルマント間隔（Delta-F Hz）から見かけの声道長（cm）を算出し、発音している母音の違いに影響されにくい共鳴サイズを計測します。</span>
+            <span data-i18n="hk">綜合 F1、F2、F3 計算平均共振峰間距（Delta-F Hz）並換算為等效聲道長度（cm），不受當前發音母音影響，準確反映咽腔與口腔空間大小。</span>
+          </p>
+          <div class="feature-tag">Apparent VTL (cm)  |  Delta-F Spacing</div>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 7v5l3 3"/>
+            </svg>
+          </div>
+          <h3>
+            <span data-i18n="en">Glottal Vocal Weight &amp; Tilt (H1 - H2)</span>
+            <span data-i18n="jp">声帯ウェイト＆スペクトル傾斜（H1 - H2）</span>
+            <span data-i18n="hk">聲門閉合重量與諧波斜率（H1 - H2 dB）</span>
+          </h3>
+          <p>
+            <span data-i18n="en">Measures first-to-second harmonic amplitude difference (H1-H2 in dB) and spectral tilt to help balance pressed/heavy vs. light/airy vocal fold closure without straining pitch.</span>
+            <span data-i18n="jp">第1倍音と第2倍音の振幅差（H1-H2 dB）とスペクトル傾斜から声帯閉鎖の重さ／軽さを定量化。無理な高音発声を避け、共鳴と声質のバランスを整えます。</span>
+            <span data-i18n="hk">即時量度第一與第二諧波振幅差（H1-H2 dB）及頻譜斜率，量化聲帶閉合厚重感與輕盈氣音比例，避免盲目拉高音高造成喉部緊繃。</span>
+          </p>
+          <div class="feature-tag">H1-H2 Harmonic Balance  |  Target Ring Gauge</div>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="4 5 20 5 16 19 8 19 4 5"/>
+              <circle cx="13" cy="11" r="2" fill="currentColor"/>
+            </svg>
+          </div>
+          <h3>
+            <span data-i18n="en">2D F1 / F2 Vowel Resonance Map &amp; Drills</span>
+            <span data-i18n="jp">2D F1 / F2 母音共鳴マップ＆ガイド練習</span>
+            <span data-i18n="hk">2D F1 / F2 母音共鳴四邊形與塑形練習</span>
+          </h3>
+          <p>
+            <span data-i18n="en">Projects jaw openness (F1) against oral forwardness (F2) inside an interactive vowel quadrilateral (/i/, /e/, /ae/, /a/, /u/) with live glowing formant trails and guided resonance drills.</span>
+            <span data-i18n="jp">開口度（F1）と口腔の前方明亮度（F2）を母音四辺形（/i/・/e/・/ae/・/a/・/u/）上にプロット。軌跡表示とステップ式の共鳴シェイピング練習を備えています。</span>
+            <span data-i18n="hk">將下顎開口度（F1）與口腔前移明亮度（F2）投射至互動母音四邊形（/i/、/e/、/ae/、/a/、/u/），附設動態軌跡與循序漸進的共鳴塑形訓練。</span>
+          </p>
+          <div class="feature-tag">16th-Order LPC  |  Guided Resonance Drills</div>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 18V5l12-2v13"/>
+              <circle cx="6" cy="18" r="3"/>
+              <circle cx="18" cy="16" r="3"/>
+            </svg>
+          </div>
+          <h3>
+            <span data-i18n="en">Goal-Synced Harmonic Reference Drone</span>
+            <span data-i18n="jp">目標プリセット連動リファレンス・ドローン</span>
+            <span data-i18n="hk">目標預設自動同步諧波參考音</span>
+          </h3>
+          <p>
+            <span data-i18n="en">Phase-continuous Pure Sine, Warm Hum, and Soft Harmonics pitch generator that automatically follows your active preset center Hz or locks to manual semitone/Hz steps during warmups.</span>
+            <span data-i18n="jp">選択中の目標プリセット中心周波数へ自動追従する連続位相ジェネレーター（Pure Sine / Warm Hum / Soft Harmonics）。半音・Hz 単位の手動ロックにも対応。</span>
+            <span data-i18n="hk">提供 Pure Sine、Warm Hum 及 Soft Harmonics 三款連續相位音色，可自動鎖定當前目標預設中心頻率，或於發聲熱身時手動微調半音與 Hz。</span>
+          </p>
+          <div class="feature-tag">Pure Sine / Warm Hum / Soft Harmonics</div>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="3"/>
+              <path d="M7 14l3-3 3 2 4-5"/>
+            </svg>
+          </div>
+          <h3>
+            <span data-i18n="en">Multi-Factor Voice Spec &amp; Coaching Replay</span>
+            <span data-i18n="jp">多角的音響スペック分析＆リプレイ比較</span>
+            <span data-i18n="hk">多維度聲學規格報告與跨預設回放比對</span>
+          </h3>
+          <p>
+            <span data-i18n="en">Record private on-device practice clips, scrub synchronized pitch &amp; resonance contours, re-score any recording against different goal presets, and read automated multi-factor coaching notes.</span>
+            <span data-i18n="jp">端末内保存の練習クリップを録音し、ピッチ＆共鳴軌跡と同期再生。任意の目標プリセットとの適合スコア再計算や、研究指標に基づくコーチング診断を確認できます。</span>
+            <span data-i18n="hk">於本機私密錄製練習片段，支援時間軸同步回放音高與共鳴曲線、切換不同目標預設即時重算契合度評分（% fit），並生成多維度聲學調整建議。</span>
+          </p>
+          <div class="feature-tag">Goal Fit Score (%)  |  Local Room SQLite</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Dark DSP Signal Chain Section -->
+    <section class="dsp-band" id="dsp">
+      <div class="section-kicker">AIR-GAPPED AUDIO ARCHITECTURE</div>
+      <h2 class="section-title">
+        <span data-i18n="en">Zero Cloud Calls. Your Voice Never Leaves Your Device.</span>
+        <span data-i18n="jp">クラウド通信ゼロ。あなたの声は端末の外へ一切出ません。</span>
+        <span data-i18n="hk">零雲端連線。你的聲音數據絕不離開自己的手機。</span>
+      </h2>
+      <p class="section-sub">
+        <span data-i18n="en">Grab declares only a single Android permission — android.permission.RECORD_AUDIO — making external network transmission impossible at the OS sandbox level.</span>
+        <span data-i18n="jp">Grab が要求する Android 権限は android.permission.RECORD_AUDIO の1つのみ。OS サンドボックスレベルで外部通信が物理的に不可能な設計です。</span>
+        <span data-i18n="hk">Grab 於系統層面僅聲明 android.permission.RECORD_AUDIO 一項權限，從 OS 沙盒根源杜絕任何網絡連線與語音外洩可能。</span>
+      </p>
+
+      <div class="pipeline-grid">
+        <div class="pipe-step">
+          <div class="pipe-num">01 / CAPTURE</div>
+          <h4>48 kHz Native Mono PCM16</h4>
+          <p>
+            <span data-i18n="en">Native 48 kHz AudioRecord capture &amp; full-bandwidth 48 kHz WAV clip recording, paired with a 21-tap Blackman-sinc anti-aliasing FIR 3:1 decimator (16 kHz) for optimal LPC conditioning.</span>
+            <span data-i18n="jp">ネイティブ 48 kHz AudioRecord 収録＆フル帯域 48 kHz WAV 録音に加え、21タップ Blackman-sinc アンチエイリアス FIR 3:1 デシメータ（16 kHz）で LPC 解析精度を最適化。</span>
+            <span data-i18n="hk">原生 48 kHz AudioRecord 低延遲收音與全頻寬 48 kHz WAV 錄音，配合 21 階 Blackman-sinc 抗混疊 FIR 3:1 降頻濾波（16 kHz）確保最佳 LPC 共振峰數值穩定度。</span>
+          </p>
+        </div>
+        <div class="pipe-step">
+          <div class="pipe-num">02 / PITCH &amp; WEIGHT</div>
+          <h4>YIN F0 + Harmonic FFT</h4>
+          <p>
+            <span data-i18n="en">Parabolic-interpolated YIN fundamental frequency estimator paired with H1-H2 glottal harmonic amplitude and spectral centroid analysis.</span>
+            <span data-i18n="jp">放物線補間付き YIN 基本周波数推定に加え、H1-H2 声門倍音バランスおよびスペクトル重心を同時解析。</span>
+            <span data-i18n="hk">拋物線插值 YIN 基頻追蹤，同步運算 H1-H2 聲門諧波振幅差與頻譜質心明亮度。</span>
+          </p>
+        </div>
+        <div class="pipe-step">
+          <div class="pipe-num">03 / FORMANTS &amp; VTL</div>
+          <h4>16th-Order LPC Solver</h4>
+          <p>
+            <span data-i18n="en">Pre-emphasized Hamming-windowed Levinson-Durbin autocorrelation (2 poles/kHz across 0–8 kHz) extracting F1, F2, F3, Delta-F spacing, and apparent VTL (cm).</span>
+            <span data-i18n="jp">プリエンファシス＋ハミング窓 16次 Levinson-Durbin 線形予測（0–8 kHz 帯域へ 2極/kHz 配分）により F1・F2・F3・Delta-F・推定声道長（cm）を抽出。</span>
+            <span data-i18n="hk">預加重 Hamming 視窗 16 階 Levinson-Durbin 線性預測（於 0–8 kHz 聲道頻帶精準配置每 kHz 雙極點），即時解算 F1、F2、F3、Delta-F 及等效聲道長度。</span>
+          </p>
+        </div>
+        <div class="pipe-step">
+          <div class="pipe-num">04 / LOCAL VAULT</div>
+          <h4>48 kHz WAV &amp; Room SQLite</h4>
+          <p>
+            <span data-i18n="en">Custom goal presets, 48 kHz reference drone settings, and full-bandwidth 48 kHz WAV practice clips persist exclusively inside app-private device storage.</span>
+            <span data-i18n="jp">カスタム目標プリセット、48 kHz 基準ドローン設定、フル帯域 48 kHz WAV 練習クリップはすべて端末内のアプリ専用領域のみに保存。</span>
+            <span data-i18n="hk">自訂目標預設、48 kHz 參考音設定及全頻寬 48 kHz WAV 練習錄音檔案，全數僅保存於本機應用私有儲存空間。</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Synthetic Screen Captures Gallery (5 Voice Training Studio Screens) -->
+    <section class="section" id="screens">
+      <div class="section-head">
+        <div class="section-kicker">SYNTHETIC COMPOSE UI GALLERY</div>
+        <h2 class="section-title">
+          <span data-i18n="en">Voice Studio Interface Previews</span>
+          <span data-i18n="jp">音声トレーニング画面プレビュー</span>
+          <span data-i18n="hk">聲音訓練工作室介面預覽</span>
+        </h2>
+        <p class="section-sub">
+          <span data-i18n="en">Click any screen below to inspect it inside the interactive phone frame above. All captures are rendered directly from Jetpack Compose code using synthetic acoustic data.</span>
+          <span data-i18n="jp">各カードをクリックすると上部のスマートフォンフレームに拡大表示されます（すべて Jetpack Compose コードから合成音響データで描画）。</span>
+          <span data-i18n="hk">點擊下方任何畫面即可載入至上方手機預覽框（所有畫面均由 Jetpack Compose 程式碼配合模擬聲學數據直接渲染）。</span>
+        </p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="shot-card" onclick="selectScreen(0, true)">
+          <img src="screenshots/01-live-monitor.png" alt="Live Pitch and Resonance Monitor" loading="lazy" />
+          <div class="shot-title">Live Monitor</div>
+          <div class="shot-sub">F0  |  VTL  |  H1-H2</div>
+        </div>
+        <div class="shot-card" onclick="selectScreen(1, true)">
+          <img src="screenshots/02-resonance-map.png" alt="2D F1 F2 Vowel Resonance Map" loading="lazy" />
+          <div class="shot-title">2D Vowel Map</div>
+          <div class="shot-sub">F1 vs F2 LPC Space</div>
+        </div>
+        <div class="shot-card" onclick="selectScreen(2, true)">
+          <img src="screenshots/03-reference-drone.png" alt="Goal-Synced Reference Pitch Drone" loading="lazy" />
+          <div class="shot-title">Reference Drone</div>
+          <div class="shot-sub">Goal-Synced Harmonics</div>
+        </div>
+        <div class="shot-card" onclick="selectScreen(3, true)">
+          <img src="screenshots/04-practice-clips.png" alt="Offline Practice Clips Vault" loading="lazy" />
+          <div class="shot-title">Practice Clips</div>
+          <div class="shot-sub">Hz  |  cm  |  Target %</div>
+        </div>
+        <div class="shot-card" onclick="selectScreen(4, true)">
+          <img src="screenshots/05-voice-spec-detail.png" alt="Multi-Factor Voice Spec Profile" loading="lazy" />
+          <div class="shot-title">Voice Spec Profile</div>
+          <div class="shot-sub">98% Fit &amp; Coaching</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download & Release Spec Section -->
+    <section class="section" id="download">
+      <div class="section-head">
+        <div class="section-kicker">RELEASE v14.1 ARTIFACT (48 KHZ ENGINE)</div>
+        <h2 class="section-title">
+          <span data-i18n="en">Download Compiled APK &amp; Verify Integrity</span>
+          <span data-i18n="jp">コンパイル済み APK のダウンロードと署名・整合性検証</span>
+          <span data-i18n="hk">下載正式編譯版 APK 及驗證檔案完整性</span>
+        </h2>
+      </div>
+
+      <div class="release-panel">
+        <div>
+          <div class="cta-group">
+            <a class="btn btn-primary" href="apk/Grab-v14.1-release.apk" download="Grab-v14.1-release.apk">
+              <span data-i18n="en">Download Grab-v14.1-release.apk</span>
+              <span data-i18n="jp">Grab-v14.1-release.apk を入手</span>
+              <span data-i18n="hk">下載 Grab-v14.1-release.apk</span>
+            </a>
+            <a class="btn btn-secondary" href="https://github.com/cchikachika/Grab/releases/tag/v14.1" target="_blank" rel="noopener noreferrer">
+              <span>GitHub Release v14.1</span>
+            </a>
+          </div>
+
+          <table class="spec-table" aria-label="APK Build Metadata">
+            <tbody>
+              <tr>
+                <th>Application ID</th>
+                <td>com.aistudio.resona.vtxqmn</td>
+              </tr>
+              <tr>
+                <th>Version</th>
+                <td>14.1 (versionCode 15, 48 kHz Native Audio)</td>
+              </tr>
+              <tr>
+                <th>Android Target</th>
+                <td>minSdk 24 (Android 7.0) — targetSdk 37</td>
+              </tr>
+              <tr>
+                <th>Binary Size</th>
+                <td>1,656,295 bytes (~1.6 MB, R8 Shrunk)</td>
+              </tr>
+              <tr>
+                <th>Signature</th>
+                <td>APK Signature Scheme v2 Verified</td>
+              </tr>
+              <tr>
+                <th>Permissions</th>
+                <td>android.permission.RECORD_AUDIO only</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="install-box">
+          <h3>
+            <span data-i18n="en">Android Sideload &amp; Checksum Verification</span>
+            <span data-i18n="jp">インストール手順と SHA-256 検証コマンド</span>
+            <span data-i18n="hk">Android 安裝步驟與 SHA-256 校驗指令</span>
+          </h3>
+          <ol class="install-steps">
+            <li>
+              <span data-i18n="en">Download <strong>Grab-v14.1-release.apk</strong> directly from this page or the GitHub Releases Assets list.</span>
+              <span data-i18n="jp">本ページまたは GitHub Releases の Assets から <strong>Grab-v14.1-release.apk</strong> をダウンロードします。</span>
+              <span data-i18n="hk">由本頁或 GitHub Releases 的 Assets 清單下載 <strong>Grab-v14.1-release.apk</strong>。</span>
+            </li>
+            <li>
+              <span data-i18n="en">If upgrading from an older sideloaded build, uninstall the previous build first, then open <strong>Grab-v14.1-release.apk</strong> on Android 7.0+.</span>
+              <span data-i18n="jp">旧バージョンを導入済みの場合は一度アンインストールしてから、Android 7.0 以上の端末で APK を開いてインストールします。</span>
+              <span data-i18n="hk">如裝置曾安裝舊版測試 APK，請先解除安裝舊版，再於 Android 7.0+ 裝置開啟此 APK 安裝。</span>
+            </li>
+            <li>
+              <span data-i18n="en">Grant microphone permission when starting live 48 kHz pitch and resonance monitoring.</span>
+              <span data-i18n="jp">起動後、リアルタイム 48 kHz 音高・共鳴モニターを開始する際にマイク権限を許可してください。</span>
+              <span data-i18n="hk">啟動後於開始即時 48 kHz 音高與共鳴監測時授權咪高峰權限即可離線使用。</span>
+            </li>
+          </ol>
+
+          <div class="terminal-box">sha256sum -c Grab-v14.1-release.apk.sha256
+# Expected:
+# 27f6be4faf2534940e026ef3e077a956a6ddcd63fcbe7d6f460f17f93bf62ca1  Grab-v14.1-release.apk</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-row">
+        <div><strong>Grab v14.1</strong> — Offline 48 kHz Voice Pitch &amp; Resonance Training Studio</div>
+        <div class="footer-links">
+          <a href="https://github.com/cchikachika/Grab" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+          <a href="https://github.com/cchikachika/Grab/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>
+          <a href="https://github.com/cchikachika/Grab/blob/main/README.md" target="_blank" rel="noopener noreferrer">README (EN)</a>
+          <a href="https://github.com/cchikachika/Grab/blob/main/README.ja.md" target="_blank" rel="noopener noreferrer">README (JP)</a>
+          <a href="https://github.com/cchikachika/Grab/blob/main/README.zh-HK.md" target="_blank" rel="noopener noreferrer">README (HK)</a>
+        </div>
+      </div>
+
+      <div class="footer-legal">
+        <span data-i18n="en">
+          DISCLAIMER: This is a vibe-coded experimental project provided "AS IS", WITHOUT WARRANTY OF ANY KIND, express or implied, including but not limited to the warranties of merchantability, fitness for a particular purpose, accuracy, or non-infringement. Not a medical device or clinical speech-therapy product.
+        </span>
+        <span data-i18n="jp">
+          免責事項：本ソフトウェアはバイブコーディングによる実験的プロジェクトであり、「現状有姿（AS IS）」で提供され、明示・黙示を問わず一切の保証（NO WARRANTY）を伴いません。医療機器または臨床言語聴覚療法プログラムではありません。
+        </span>
+        <span data-i18n="hk">
+          免責聲明：本軟件屬 Vibe Coding 實驗性質項目，純粹按「現狀（AS IS）」提供，概不附帶任何形式之明示或暗示保證（NO WARRANTY）。本程式並非醫療器材或臨床言語治療工具。
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    var SCREENS = [
+      {
+        src: 'screenshots/01-live-monitor.png',
+        en: 'Live Monitor — Real-time YIN F0 pitch contour, Apparent VTL (cm), and H1-H2 vocal weight',
+        jp: 'リアルタイムモニター — YIN 基本周波数軌跡・推定声道長（VTL）・声帯ウェイト（H1-H2）',
+        hk: '即時監測 — YIN 基頻音高軌跡、估算聲道長度（VTL cm）與 H1-H2 聲帶重量'
+      },
+      {
+        src: 'screenshots/02-resonance-map.png',
+        en: '2D Vowel Resonance Map — Live 16th-order LPC F1 (openness) vs F2 (oral brightness) & guided drills',
+        jp: '2D 母音共鳴マップ — 16次 LPC による開口度（F1）× 口腔明亮度（F2）と共鳴シェイピング練習',
+        hk: '2D 母音共鳴地圖 — 16 階 LPC 即時追蹤開口度（F1）與口腔明亮度（F2）及共鳴塑形練習'
+      },
+      {
+        src: 'screenshots/03-reference-drone.png',
+        en: 'Reference Pitch Drone — Goal-synced Pure Sine, Warm Hum, and Soft Harmonics generator',
+        jp: 'リファレンス基準音 — 目標プリセットに連動する Pure Sine / Warm Hum / Soft Harmonics',
+        hk: '目標同步參考音 — 自動對齊目標預設中心頻率之 Pure Sine / Warm Hum / Soft Harmonics'
+      },
+      {
+        src: 'screenshots/04-practice-clips.png',
+        en: 'Practice Clips Vault — Private on-device recordings tagged with median Hz, VTL (cm), and target %',
+        jp: '練習クリップ管理 — 中央値 Hz・推定声道長（cm）・目標達成率付きの端末内プライベート録音',
+        hk: '本機練習錄音庫 — 自動標記中位數 Hz、估算聲道長度（cm）與目標達成率之私密錄音'
+      },
+      {
+        src: 'screenshots/05-voice-spec-detail.png',
+        en: 'Multi-Factor Voice Spec — Synchronized contour replay, cross-preset comparison, and 98% fit coaching',
+        jp: '多角的音響スペック分析 — 同期コンター再生・プリセット間比較・適合度スコアとコーチング診断',
+        hk: '多維度聲學分析報告 — 時間軸同步軌跡回放、跨預設比對、98% 契合度評分與發聲建議'
+      }
+    ];
+
+    var currentScreenIdx = 0;
+
+    function syncLangButtons() {
+      var code = document.documentElement.getAttribute('data-active-lang') || 'en';
+      var btns = document.querySelectorAll('[data-lang-btn]');
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.toggle('active', btns[i].getAttribute('data-lang-btn') === code);
+      }
+      updateCaption();
+    }
+
+    function setGrabLang(code) {
+      document.documentElement.setAttribute('data-active-lang', code);
+      try { localStorage.setItem('grab_lang', code); } catch (e) {}
+      syncLangButtons();
+    }
+
+    function updateCaption() {
+      var code = document.documentElement.getAttribute('data-active-lang') || 'en';
+      var cap = document.getElementById('heroScreenCaption');
+      if (cap && SCREENS[currentScreenIdx]) {
+        cap.textContent = SCREENS[currentScreenIdx][code] || SCREENS[currentScreenIdx].en;
+      }
+    }
+
+    function selectScreen(idx, scrollHero) {
+      if (!SCREENS[idx]) return;
+      currentScreenIdx = idx;
+      var img = document.getElementById('heroScreenImg');
+      if (img) img.src = SCREENS[idx].src;
+      var tabs = document.querySelectorAll('.stage-tab');
+      for (var i = 0; i < tabs.length; i++) {
+        tabs[i].classList.toggle('active', i === idx);
+      }
+      updateCaption();
+      if (scrollHero) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function copySha256() {
+      var sha = '27f6be4faf2534940e026ef3e077a956a6ddcd63fcbe7d6f460f17f93bf62ca1';
+      var btn = document.getElementById('copyShaBtn');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(sha).then(function () {
+          if (btn) {
+            btn.textContent = 'Copied';
+            setTimeout(function () {
+              btn.innerHTML = '<span data-i18n="en">Copy Hash</span><span data-i18n="jp">コピー</span><span data-i18n="hk">複製校驗碼</span>';
+              syncLangButtons();
+            }, 1600);
+          }
+        });
+      }
+    }
+
+    syncLangButtons();
+  </script>
+</body>
+</html>
