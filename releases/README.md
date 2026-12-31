@@ -14,24 +14,24 @@
 
 ---
 
-## Latest Release: Grab v14.0 (`versionCode 14`)
+## Latest Release: Grab v14.1 (`versionCode 15`, 48 kHz Native Audio Engine)
 
 ### Direct Download Assets
 
 | Asset | Size | Description |
 | :--- | :--- | :--- |
-| **[`Grab-v14.0-release.apk`](./Grab-v14.0-release.apk)** | `1.6 MB` | Compiled universal Android Release APK (R8-minified, resource-shrunk, V2-signed, Android 7.0+ / API 24–37) |
-| **[`Grab-v14.0-release.apk.sha256`](./Grab-v14.0-release.apk.sha256)** | `89 B` | SHA-256 integrity checksum file |
-| **[`RELEASE_NOTES_v14.0.md`](./RELEASE_NOTES_v14.0.md)** | `5.0 KB` | Full EN / JP / HK release notes used for GitHub Releases |
+| **[`Grab-v14.1-release.apk`](./Grab-v14.1-release.apk)** | `1.6 MB` | Compiled universal Android Release APK (48 kHz Native Audio Engine, R8-minified, resource-shrunk, V2-signed, Android 7.0+ / API 24–37) |
+| **[`Grab-v14.1-release.apk.sha256`](./Grab-v14.1-release.apk.sha256)** | `89 B` | SHA-256 integrity checksum file |
+| **[`RELEASE_NOTES_v14.1.md`](./RELEASE_NOTES_v14.1.md)** | `6.8 KB` | Full EN / JP / HK release notes used for GitHub Releases |
 
 ### SHA-256 Checksum Verification
 
 ```text
-c9bf05ff1a8b3a99012f07934d94060b4f900f631a2476d7577d671ef1afa08a  Grab-v14.0-release.apk
+27f6be4faf2534940e026ef3e077a956a6ddcd63fcbe7d6f460f17f93bf62ca1  Grab-v14.1-release.apk
 ```
 
 ```bash
-sha256sum -c Grab-v14.0-release.apk.sha256
+sha256sum -c Grab-v14.1-release.apk.sha256
 ```
 
 ---

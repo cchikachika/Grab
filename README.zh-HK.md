@@ -2,7 +2,7 @@
 
 **語言切換:** [English](README.md#english) | [日本語](README.ja.md) | **繁體中文（香港）**
 
-**官方網站 (`github.io`) 與 APK 下載:** [官方網站 (`cchikachika.github.io/Grab`)](https://cchikachika.github.io/Grab/) | [GitHub Releases (`v14.0`)](https://github.com/cchikachika/Grab/releases/latest) | [編譯版 APK (`releases/Grab-v14.0-release.apk`)](releases/Grab-v14.0-release.apk) | [網頁原始碼 (`docs/index.html`)](docs/index.html)
+**官方網站 (`github.io`) 與 APK 下載:** [官方網站 (`cchikachika.github.io/Grab`)](https://cchikachika.github.io/Grab/) | [GitHub Releases (`v14.1`)](https://github.com/cchikachika/Grab/releases/latest) | [編譯版 APK (`releases/Grab-v14.1-release.apk`)](releases/Grab-v14.1-release.apk) | [網頁原始碼 (`docs/index.html`)](docs/index.html)
 
 ---
 
@@ -31,12 +31,12 @@
 ## 下載編譯版 Release APK
 
 - **官方網站 (`github.io`)：** [`https://cchikachika.github.io/Grab/`](https://cchikachika.github.io/Grab/)
-- **GitHub Releases 專頁 (`v14.0`)：** [`https://github.com/cchikachika/Grab/releases/latest`](https://github.com/cchikachika/Grab/releases/latest)
-- **儲存庫內置編譯版 APK：** [`releases/Grab-v14.0-release.apk`](releases/Grab-v14.0-release.apk)
-  - 版本：`v14.0`（`versionCode = 14`，經 R8 壓縮與資源精簡，檔案大小約 1.6 MB）
+- **GitHub Releases 專頁 (`v14.1`)：** [`https://github.com/cchikachika/Grab/releases/latest`](https://github.com/cchikachika/Grab/releases/latest)
+- **儲存庫內置編譯版 APK：** [`releases/Grab-v14.1-release.apk`](releases/Grab-v14.1-release.apk)
+  - 版本：`v14.1`（`versionCode = 15`，原生 48 kHz 音訊引擎，經 R8 壓縮與資源精簡，檔案大小約 1.6 MB）
   - 系統需求：Android 7.0 或以上（`minSdk 24` 至 `targetSdk 37`）
   - 簽章驗證：已通過 APK Signature Scheme v2 驗證
-  - SHA-256 校驗碼：[`releases/Grab-v14.0-release.apk.sha256`](releases/Grab-v14.0-release.apk.sha256)
+  - SHA-256 校驗碼（`27f6be4faf2534940e026ef3e077a956a6ddcd63fcbe7d6f460f17f93bf62ca1`）：[`releases/Grab-v14.1-release.apk.sha256`](releases/Grab-v14.1-release.apk.sha256)
 
 ---
 

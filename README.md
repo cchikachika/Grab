@@ -2,7 +2,7 @@
 
 **Languages:** [English](#english) | [日本語 (Japanese)](#日本語-japanese) ([README.ja.md](README.ja.md)) | [繁體中文（香港）](#繁體中文香港) ([README.zh-HK.md](README.zh-HK.md))
 
-**Official Website (`github.io`) & Release APK:** [Live Landing Page (`cchikachika.github.io/Grab`)](https://cchikachika.github.io/Grab/) | [GitHub Releases (`v14.0`)](https://github.com/cchikachika/Grab/releases/latest) | [Direct APK (`releases/Grab-v14.0-release.apk`)](releases/Grab-v14.0-release.apk) | [Landing Page Source (`docs/index.html`)](docs/index.html)
+**Official Website (`github.io`) & Release APK:** [Live Landing Page (`cchikachika.github.io/Grab`)](https://cchikachika.github.io/Grab/) | [GitHub Releases (`v14.1`)](https://github.com/cchikachika/Grab/releases/latest) | [Direct APK (`releases/Grab-v14.1-release.apk`)](releases/Grab-v14.1-release.apk) | [Landing Page Source (`docs/index.html`)](docs/index.html)
 
 ---
 
@@ -33,11 +33,11 @@ All screen captures below are rendered directly from Jetpack Compose code using 
 ## Compiled Release APK & Official Website
 
 - **Live `github.io` Landing Page:** [`https://cchikachika.github.io/Grab/`](https://cchikachika.github.io/Grab/) (source in [`docs/index.html`](docs/index.html))
-- **Official GitHub Releases Page (`v14.0`):** [`https://github.com/cchikachika/Grab/releases/latest`](https://github.com/cchikachika/Grab/releases/latest)
+- **Official GitHub Releases Page (`v14.1`):** [`https://github.com/cchikachika/Grab/releases/latest`](https://github.com/cchikachika/Grab/releases/latest)
 - **Repository Release Folder:** [`releases/README.md`](releases/README.md)
-  - APK: [`releases/Grab-v14.0-release.apk`](releases/Grab-v14.0-release.apk) (`v14.0`, `versionCode 14`, R8-minified & resource-shrunk, APK Signature Scheme v2 verified, ~1.6 MB, Android 7.0+ / `minSdk 24`)
-  - SHA-256 Checksum (`c9bf05ff1a8b3a99012f07934d94060b4f900f631a2476d7577d671ef1afa08a`): [`releases/Grab-v14.0-release.apk.sha256`](releases/Grab-v14.0-release.apk.sha256)
-  - Release Notes: [`releases/RELEASE_NOTES_v14.0.md`](releases/RELEASE_NOTES_v14.0.md)
+  - APK: [`releases/Grab-v14.1-release.apk`](releases/Grab-v14.1-release.apk) (`v14.1`, `versionCode 15`, 48 kHz Native Audio Engine, R8-minified & resource-shrunk, APK Signature Scheme v2 verified, ~1.6 MB, Android 7.0+ / `minSdk 24`)
+  - SHA-256 Checksum (`27f6be4faf2534940e026ef3e077a956a6ddcd63fcbe7d6f460f17f93bf62ca1`): [`releases/Grab-v14.1-release.apk.sha256`](releases/Grab-v14.1-release.apk.sha256)
+  - Release Notes: [`releases/RELEASE_NOTES_v14.1.md`](releases/RELEASE_NOTES_v14.1.md)
 
 ---
 

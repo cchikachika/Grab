@@ -4,14 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Grab — Offline Voice Pitch &amp; Resonance Training Studio</title>
-  <meta name="description" content="Grab v14.0 for Android: 100% offline voice pitch, formant resonance (F1/F2/F3), apparent vocal tract length (VTL), and glottal vocal weight (H1-H2) training studio." />
+  <meta name="description" content="Grab v14.1 for Android: 100% offline 48 kHz voice pitch, formant resonance (F1/F2/F3), apparent vocal tract length (VTL), and glottal vocal weight (H1-H2) training studio." />
   <meta property="og:title" content="Grab — Offline Voice Pitch &amp; Resonance Training Studio" />
-  <meta property="og:description" content="Real-time YIN pitch contour, 16th-order LPC 2D vowel resonance map, apparent VTL, glottal weight (H1-H2), reference pitch drone, and multi-factor acoustic coaching. 100% offline, zero INTERNET permission." />
+  <meta property="og:description" content="Native 48 kHz capture, real-time YIN pitch contour, 16th-order LPC 2D vowel resonance map, apparent VTL, glottal weight (H1-H2), reference pitch drone, and multi-factor acoustic coaching. 100% offline." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://cchikachika.github.io/Grab/" />
   <meta property="og:image" content="screenshots/01-live-monitor.png" />
-  <meta name="release-revision" content="v14.0-voice-studio" />
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <meta name="release-revision" content="v14.1-48khz-voice-studio" />
+  <link rel="icon" type="image/svg+xml" href="otter-favicon.svg?v=14.1" />
+  <link rel="icon" type="image/png" sizes="64x64" href="otter-icon-64.png?v=14.1" />
+  <link rel="shortcut icon" href="favicon.ico?v=14.1" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=14.1" />
   <style>
     :root {
       --bg: #f6f7f9;
@@ -44,9 +47,16 @@
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      max-width: 100%;
+      overflow-x: clip;
+      -webkit-text-size-adjust: 100%;
+    }
     body {
       margin: 0;
+      max-width: 100%;
+      overflow-x: clip;
       font-family: var(--sans);
       background:
         radial-gradient(960px 420px at 12% -6%, rgba(21, 128, 61, 0.08), transparent 60%),
@@ -160,6 +170,9 @@
       background: var(--ink);
       color: #ffffff;
     }
+    .lang-short {
+      display: none;
+    }
 
     .gh-nav-btn {
       display: inline-flex;
@@ -207,14 +220,18 @@
     .hero {
       padding: 36px 0 44px;
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
       gap: 40px;
       align-items: center;
+    }
+    .hero > * {
+      min-width: 0;
     }
     .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      max-width: 100%;
       font-family: var(--mono);
       font-size: 0.76rem;
       font-weight: 700;
@@ -233,13 +250,15 @@
       border-radius: 50%;
       background: var(--signal);
       display: inline-block;
+      flex-shrink: 0;
     }
     .hero h1 {
       margin: 0 0 16px;
       font-size: clamp(2.05rem, 4.1vw, 3.15rem);
-      line-height: 1.12;
+      line-height: 1.14;
       letter-spacing: -0.035em;
       font-weight: 850;
+      overflow-wrap: break-word;
     }
     .hero-lead {
       margin: 0 0 26px;
@@ -615,8 +634,11 @@
       padding: 32px;
       box-shadow: var(--shadow-soft);
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
       gap: 28px;
+    }
+    .release-panel > * {
+      min-width: 0;
     }
     .spec-table {
       width: 100%;
@@ -632,17 +654,19 @@
     }
     .spec-table th {
       text-align: left;
-      padding: 10px 8px 10px 0;
+      padding: 10px 10px 10px 0;
       color: var(--muted);
       font-weight: 600;
-      width: 38%;
+      width: 36%;
+      vertical-align: top;
     }
     .spec-table td {
       padding: 10px 0;
       font-family: var(--mono);
       font-size: 0.83rem;
       font-weight: 600;
-      word-break: break-all;
+      word-break: normal;
+      overflow-wrap: anywhere;
     }
     .install-box {
       background: var(--bg);
@@ -652,6 +676,7 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
+      min-width: 0;
     }
     .install-box h3 {
       margin: 0;
@@ -665,6 +690,7 @@
     }
     .install-steps li {
       margin-bottom: 8px;
+      overflow-wrap: break-word;
     }
     .terminal-box {
       background: #14171d;
@@ -673,7 +699,11 @@
       padding: 13px 15px;
       font-family: var(--mono);
       font-size: 0.77rem;
+      max-width: 100%;
       overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+      overflow-wrap: anywhere;
       line-height: 1.55;
     }
 
@@ -720,42 +750,273 @@
       display: revert;
     }
 
+    .stats-grid > *,
+    .bento-grid > *,
+    .pipeline-grid > *,
+    .gallery-grid > * {
+      min-width: 0;
+    }
+
     @media (max-width: 960px) {
       .hero {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         padding-top: 24px;
       }
       .stats-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
       .bento-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
       .pipeline-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
       .gallery-grid {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
       .release-panel {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
     }
 
-    @media (max-width: 620px) {
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 16px;
+      }
+      .topbar-inner {
+        flex-wrap: nowrap;
+        min-height: 56px;
+        padding: 8px 0;
+        gap: 8px;
+      }
+      .brand-link {
+        gap: 7px;
+        min-width: 0;
+      }
+      .brand-mark {
+        width: 32px;
+        height: 32px;
+      }
+      .brand-name {
+        font-size: 1.15rem;
+      }
+      .version-pill {
+        font-size: 0.68rem;
+        padding: 2px 7px;
+      }
       .nav-links {
         display: none;
       }
-      .stats-grid,
+      .nav-controls {
+        gap: 6px;
+        flex-wrap: nowrap;
+        flex-shrink: 0;
+      }
+      .lang-bar {
+        padding: 2px;
+        gap: 1px;
+      }
+      .lang-btn {
+        padding: 5px 8px;
+        font-size: 0.73rem;
+        white-space: nowrap;
+      }
+      .gh-nav-btn {
+        width: 34px;
+        height: 34px;
+        padding: 0;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .gh-nav-btn .gh-text {
+        display: none;
+      }
+      .warranty-banner {
+        margin-top: 14px;
+        padding: 12px 14px;
+        font-size: 0.82rem;
+        gap: 10px;
+      }
+      .hero {
+        padding: 18px 0 28px;
+        gap: 26px;
+      }
+      .eyebrow {
+        border-radius: 12px;
+        font-size: 0.7rem;
+        padding: 6px 10px;
+        line-height: 1.4;
+      }
+      .hero h1 {
+        font-size: clamp(1.66rem, 6.8vw, 2.08rem);
+        line-height: 1.2;
+        margin-bottom: 12px;
+      }
+      .hero-lead {
+        font-size: 0.95rem;
+        line-height: 1.58;
+        margin-bottom: 18px;
+      }
+      .cta-group {
+        flex-direction: column;
+        gap: 10px;
+      }
+      .cta-group .btn {
+        width: 100%;
+        min-height: 48px;
+        padding: 13px 16px;
+        font-size: 0.92rem;
+      }
+      .checksum-strip {
+        padding: 11px 12px;
+      }
+      .checksum-code {
+        font-size: 0.73rem;
+        padding: 7px 9px;
+      }
+      .phone-shell {
+        max-width: 264px;
+        padding: 10px;
+        border-radius: 34px;
+      }
+      .phone-screen-wrap {
+        border-radius: 24px;
+      }
+      .stage-tabs {
+        gap: 6px;
+        margin-top: 14px;
+      }
+      .stage-tab {
+        font-size: 0.75rem;
+        padding: 6px 10px;
+      }
+      .stage-caption {
+        font-size: 0.8rem;
+        padding: 0 6px;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin: 4px 0 36px;
+      }
+      .stat-card {
+        padding: 14px;
+        border-radius: 14px;
+      }
+      .stat-value {
+        font-size: 1.02rem;
+      }
+      .stat-label {
+        font-size: 0.78rem;
+        line-height: 1.44;
+      }
+      .section {
+        padding: 20px 0 32px;
+      }
+      .section-head {
+        margin-bottom: 18px;
+      }
+      .section-title {
+        font-size: 1.42rem;
+        line-height: 1.25;
+      }
+      .section-sub {
+        font-size: 0.91rem;
+      }
       .bento-grid,
       .pipeline-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+      }
+      .feature-card {
+        padding: 18px;
+        border-radius: 18px;
+      }
+      .dsp-band {
+        padding: 22px 16px;
+        border-radius: 20px;
+        margin: 12px 0 34px;
+      }
+      .pipe-step {
+        padding: 16px;
+        border-radius: 15px;
       }
       .gallery-grid {
-        grid-template-columns: repeat(2, 1fr);
+        display: grid;
+        grid-auto-flow: column;
+        grid-template-columns: none;
+        grid-auto-columns: 64%;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        gap: 12px;
+        padding: 2px 2px 10px;
+      }
+      .shot-card {
+        scroll-snap-align: start;
       }
       .release-panel {
-        padding: 20px;
+        padding: 18px 16px;
+        border-radius: 20px;
+        gap: 20px;
+      }
+      .spec-table tr {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        padding: 10px 0;
+      }
+      .spec-table th {
+        width: 100%;
+        padding: 0;
+        font-size: 0.74rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .spec-table td {
+        padding: 0;
+        font-size: 0.83rem;
+      }
+      .install-box {
+        padding: 16px;
+        border-radius: 15px;
+      }
+      .terminal-box {
+        padding: 11px 12px;
+        font-size: 0.72rem;
+      }
+      footer {
+        margin-top: 36px;
+        padding: 24px 0 40px;
+      }
+      .footer-links {
+        gap: 10px 14px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .lang-full {
+        display: none;
+      }
+      .lang-short {
+        display: inline;
+      }
+      .lang-btn {
+        padding: 5px 7px;
+        font-size: 0.71rem;
+      }
+      .gallery-grid {
+        grid-auto-columns: 72%;
+      }
+    }
+
+    @media (max-width: 345px) {
+      .stats-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .version-pill {
+        display: none;
       }
     }
   </style>
@@ -785,15 +1046,15 @@
   <nav class="topbar">
     <div class="container topbar-inner">
       <a class="brand-link" href="#">
-        <svg class="brand-mark" viewBox="18 18 72 72" fill="none" aria-hidden="true">
+        <svg class="brand-mark" viewBox="0 0 72 72" fill="none" aria-hidden="true">
           <defs>
             <clipPath id="navOtterIconMask">
-              <rect x="18" y="18" width="72" height="72" rx="18" />
+              <rect x="0" y="0" width="72" height="72" rx="18" />
             </clipPath>
           </defs>
           <g clip-path="url(#navOtterIconMask)">
-            <rect x="18" y="18" width="72" height="72" fill="#7B5B46" />
-            <g transform="translate(16.24 16.24) scale(1.18)">
+            <rect x="0" y="0" width="72" height="72" fill="#7B5B46" />
+            <g transform="translate(-1.76 -1.76) scale(1.18)">
               <path fill="#5A4031" fill-opacity="0.85" d="M 10.2 19.2 C 10.2 13.9 13.9 10.2 19.2 10.2 C 18.5 15.5 15.5 18.5 10.2 19.2 Z M 53.8 19.2 C 53.8 13.9 50.1 10.2 44.8 10.2 C 45.5 15.5 48.5 18.5 53.8 19.2 Z" />
               <path fill="#FFFFFF" d="M -16 31.4 L 4 31.4 C 9.4 28.4 14.8 28.8 19.6 31.0 C 24.0 32.6 26.2 27.6 32 27.6 C 37.8 27.6 40.0 32.6 44.4 31.0 C 49.2 28.8 54.6 28.4 60 31.4 L 80 31.4 L 80 84 L -16 84 Z" />
               <path stroke="#FFFFFF" stroke-linecap="round" stroke-width="2.9" d="M 18.8 17.6 Q 21.4 16.0 24.0 17.4 M 40.0 17.4 Q 42.6 16.0 45.2 17.6" />
@@ -810,10 +1071,10 @@
               <path fill="#241813" d="M 32 37.8 C 27.6 37.8 25.8 35.4 26.5 33.0 C 27.2 30.8 36.8 30.8 37.5 33.0 C 38.2 35.4 36.4 37.8 32 37.8 Z" />
             </g>
           </g>
-          <rect x="18.6" y="18.6" width="70.8" height="70.8" rx="17.4" stroke="#241813" stroke-opacity="0.18" stroke-width="1.2" />
+          <rect x="0.6" y="0.6" width="70.8" height="70.8" rx="17.4" stroke="#241813" stroke-opacity="0.18" stroke-width="1.2" />
         </svg>
         <span class="brand-name">Grab</span>
-        <span class="version-pill">v14.0</span>
+        <span class="version-pill">v14.1</span>
       </a>
 
       <div class="nav-controls">
@@ -843,14 +1104,14 @@
         <div class="lang-bar" role="tablist" aria-label="Language Switcher">
           <button class="lang-btn" type="button" data-lang-btn="en" onclick="setGrabLang('en')">EN</button>
           <button class="lang-btn" type="button" data-lang-btn="jp" onclick="setGrabLang('jp')">日本語</button>
-          <button class="lang-btn" type="button" data-lang-btn="hk" onclick="setGrabLang('hk')">香港繁中</button>
+          <button class="lang-btn" type="button" data-lang-btn="hk" onclick="setGrabLang('hk')"><span class="lang-full">香港繁中</span><span class="lang-short">繁中</span></button>
         </div>
 
-        <a class="gh-nav-btn" href="https://github.com/cchikachika/Grab" target="_blank" rel="noopener noreferrer">
+        <a class="gh-nav-btn" href="https://github.com/cchikachika/Grab" target="_blank" rel="noopener noreferrer" aria-label="GitHub Repository">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
           </svg>
-          <span>GitHub</span>
+          <span class="gh-text">GitHub</span>
         </a>
       </div>
     </div>
@@ -909,15 +1170,15 @@
         </p>
 
         <div class="cta-group">
-          <a class="btn btn-primary" href="apk/Grab-v14.0-release.apk" download="Grab-v14.0-release.apk">
+          <a class="btn btn-primary" href="apk/Grab-v14.1-release.apk" download="Grab-v14.1-release.apk">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 3v12"/>
               <path d="m7 10 5 5 5-5"/>
               <path d="M5 21h14"/>
             </svg>
-            <span data-i18n="en">Download APK v14.0 (1.6 MB)</span>
-            <span data-i18n="jp">APK v14.0 をダウンロード (1.6 MB)</span>
-            <span data-i18n="hk">直接下載 APK v14.0 (1.6 MB)</span>
+            <span data-i18n="en">Download APK v14.1 (48 kHz, 1.6 MB)</span>
+            <span data-i18n="jp">APK v14.1 をダウンロード (48 kHz / 1.6 MB)</span>
+            <span data-i18n="hk">直接下載 APK v14.1 (48 kHz / 1.6 MB)</span>
           </a>
 
           <a class="btn btn-secondary" href="https://github.com/cchikachika/Grab/releases/latest" target="_blank" rel="noopener noreferrer">
@@ -925,9 +1186,9 @@
               <path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82Z"/>
               <circle cx="7" cy="7" r="1.5" fill="currentColor"/>
             </svg>
-            <span data-i18n="en">GitHub Releases Page</span>
-            <span data-i18n="jp">GitHub Releases ページ</span>
-            <span data-i18n="hk">前往 GitHub Releases 專頁</span>
+            <span data-i18n="en">GitHub Releases (v14.1)</span>
+            <span data-i18n="jp">GitHub Releases (v14.1)</span>
+            <span data-i18n="hk">GitHub Releases 專頁 (v14.1)</span>
           </a>
         </div>
 
@@ -940,10 +1201,10 @@
                 <span data-i18n="jp">コピー</span>
                 <span data-i18n="hk">複製校驗碼</span>
               </button>
-              <a class="mini-btn" href="apk/Grab-v14.0-release.apk.sha256" download="Grab-v14.0-release.apk.sha256">.sha256</a>
+              <a class="mini-btn" href="apk/Grab-v14.1-release.apk.sha256" download="Grab-v14.1-release.apk.sha256">.sha256</a>
             </div>
           </div>
-          <div class="checksum-code" id="shaValue">c9bf05ff1a8b3a99012f07934d94060b4f900f631a2476d7577d671ef1afa08a</div>
+          <div class="checksum-code" id="shaValue">27f6be4faf2534940e026ef3e077a956a6ddcd63fcbe7d6f460f17f93bf62ca1</div>
         </div>
       </div>
 
@@ -1270,7 +1531,7 @@
     <!-- Download & Release Spec Section -->
     <section class="section" id="download">
       <div class="section-head">
-        <div class="section-kicker">RELEASE v14.0 ARTIFACT</div>
+        <div class="section-kicker">RELEASE v14.1 ARTIFACT (48 KHZ ENGINE)</div>
         <h2 class="section-title">
           <span data-i18n="en">Download Compiled APK &amp; Verify Integrity</span>
           <span data-i18n="jp">コンパイル済み APK のダウンロードと署名・整合性検証</span>
@@ -1281,13 +1542,13 @@
       <div class="release-panel">
         <div>
           <div class="cta-group">
-            <a class="btn btn-primary" href="apk/Grab-v14.0-release.apk" download="Grab-v14.0-release.apk">
-              <span data-i18n="en">Download Grab-v14.0-release.apk</span>
-              <span data-i18n="jp">Grab-v14.0-release.apk を入手</span>
-              <span data-i18n="hk">下載 Grab-v14.0-release.apk</span>
+            <a class="btn btn-primary" href="apk/Grab-v14.1-release.apk" download="Grab-v14.1-release.apk">
+              <span data-i18n="en">Download Grab-v14.1-release.apk</span>
+              <span data-i18n="jp">Grab-v14.1-release.apk を入手</span>
+              <span data-i18n="hk">下載 Grab-v14.1-release.apk</span>
             </a>
-            <a class="btn btn-secondary" href="https://github.com/cchikachika/Grab/releases/tag/v14.0" target="_blank" rel="noopener noreferrer">
-              <span>GitHub Release v14.0</span>
+            <a class="btn btn-secondary" href="https://github.com/cchikachika/Grab/releases/tag/v14.1" target="_blank" rel="noopener noreferrer">
+              <span>GitHub Release v14.1</span>
             </a>
           </div>
 
@@ -1299,7 +1560,7 @@
               </tr>
               <tr>
                 <th>Version</th>
-                <td>14.0 (versionCode 14)</td>
+                <td>14.1 (versionCode 15, 48 kHz Native Audio)</td>
               </tr>
               <tr>
                 <th>Android Target</th>
@@ -1329,25 +1590,25 @@
           </h3>
           <ol class="install-steps">
             <li>
-              <span data-i18n="en">Download <strong>Grab-v14.0-release.apk</strong> directly from this page or the GitHub Releases Assets list.</span>
-              <span data-i18n="jp">本ページまたは GitHub Releases の Assets から <strong>Grab-v14.0-release.apk</strong> をダウンロードします。</span>
-              <span data-i18n="hk">由本頁或 GitHub Releases 的 Assets 清單下載 <strong>Grab-v14.0-release.apk</strong>。</span>
+              <span data-i18n="en">Download <strong>Grab-v14.1-release.apk</strong> directly from this page or the GitHub Releases Assets list.</span>
+              <span data-i18n="jp">本ページまたは GitHub Releases の Assets から <strong>Grab-v14.1-release.apk</strong> をダウンロードします。</span>
+              <span data-i18n="hk">由本頁或 GitHub Releases 的 Assets 清單下載 <strong>Grab-v14.1-release.apk</strong>。</span>
             </li>
             <li>
-              <span data-i18n="en">Open the APK on your Android 7.0+ phone or tablet and allow installation from your browser/files app if prompted.</span>
-              <span data-i18n="jp">Android 7.0 以上の端末で APK を開き、必要に応じて「不明なアプリのインストール」を許可します。</span>
-              <span data-i18n="hk">於 Android 7.0+ 裝置開啟 APK，如系統提示請允許瀏覽器或檔案管理員安裝應用程式。</span>
+              <span data-i18n="en">If upgrading from an older sideloaded build, uninstall the previous build first, then open <strong>Grab-v14.1-release.apk</strong> on Android 7.0+.</span>
+              <span data-i18n="jp">旧バージョンを導入済みの場合は一度アンインストールしてから、Android 7.0 以上の端末で APK を開いてインストールします。</span>
+              <span data-i18n="hk">如裝置曾安裝舊版測試 APK，請先解除安裝舊版，再於 Android 7.0+ 裝置開啟此 APK 安裝。</span>
             </li>
             <li>
-              <span data-i18n="en">Grant microphone permission when starting live pitch and resonance monitoring.</span>
-              <span data-i18n="jp">起動後、リアルタイム音高・共鳴モニターを開始する際にマイク権限を許可してください。</span>
-              <span data-i18n="hk">啟動後於開始即時音高與共鳴監測時授權咪高峰權限即可離線使用。</span>
+              <span data-i18n="en">Grant microphone permission when starting live 48 kHz pitch and resonance monitoring.</span>
+              <span data-i18n="jp">起動後、リアルタイム 48 kHz 音高・共鳴モニターを開始する際にマイク権限を許可してください。</span>
+              <span data-i18n="hk">啟動後於開始即時 48 kHz 音高與共鳴監測時授權咪高峰權限即可離線使用。</span>
             </li>
           </ol>
 
-          <div class="terminal-box">sha256sum -c Grab-v14.0-release.apk.sha256
+          <div class="terminal-box">sha256sum -c Grab-v14.1-release.apk.sha256
 # Expected:
-# c9bf05ff1a8b3a99012f07934d94060b4f900f631a2476d7577d671ef1afa08a  Grab-v14.0-release.apk</div>
+# 27f6be4faf2534940e026ef3e077a956a6ddcd63fcbe7d6f460f17f93bf62ca1  Grab-v14.1-release.apk</div>
         </div>
       </div>
     </section>
@@ -1356,7 +1617,7 @@
   <footer>
     <div class="container">
       <div class="footer-row">
-        <div><strong>Grab v14.0</strong> — Offline Voice Pitch &amp; Resonance Training Studio</div>
+        <div><strong>Grab v14.1</strong> — Offline 48 kHz Voice Pitch &amp; Resonance Training Studio</div>
         <div class="footer-links">
           <a href="https://github.com/cchikachika/Grab" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
           <a href="https://github.com/cchikachika/Grab/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>
@@ -1455,7 +1716,7 @@
     }
 
     function copySha256() {
-      var sha = 'c9bf05ff1a8b3a99012f07934d94060b4f900f631a2476d7577d671ef1afa08a';
+      var sha = '27f6be4faf2534940e026ef3e077a956a6ddcd63fcbe7d6f460f17f93bf62ca1';
       var btn = document.getElementById('copyShaBtn');
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(sha).then(function () {

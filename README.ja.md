@@ -2,7 +2,7 @@
 
 **言語切替:** [English](README.md#english) | **日本語** | [繁體中文（香港）](README.zh-HK.md)
 
-**公式サイト (`github.io`) ＆ APKダウンロード:** [公式ランディングページ (`cchikachika.github.io/Grab`)](https://cchikachika.github.io/Grab/) | [GitHub Releases (`v14.0`)](https://github.com/cchikachika/Grab/releases/latest) | [コンパイル済み APK (`releases/Grab-v14.0-release.apk`)](releases/Grab-v14.0-release.apk) | [ページソース (`docs/index.html`)](docs/index.html)
+**公式サイト (`github.io`) ＆ APKダウンロード:** [公式ランディングページ (`cchikachika.github.io/Grab`)](https://cchikachika.github.io/Grab/) | [GitHub Releases (`v14.1`)](https://github.com/cchikachika/Grab/releases/latest) | [コンパイル済み APK (`releases/Grab-v14.1-release.apk`)](releases/Grab-v14.1-release.apk) | [ページソース (`docs/index.html`)](docs/index.html)
 
 ---
 
@@ -31,12 +31,12 @@
 ## コンパイル済み Release APK のダウンロード
 
 - **公式サイト (`github.io`):** [`https://cchikachika.github.io/Grab/`](https://cchikachika.github.io/Grab/)
-- **GitHub Releases (`v14.0`):** [`https://github.com/cchikachika/Grab/releases/latest`](https://github.com/cchikachika/Grab/releases/latest)
-- **リポジトリ同梱版 APK:** [`releases/Grab-v14.0-release.apk`](releases/Grab-v14.0-release.apk)
-  - バージョン: `v14.0` (`versionCode = 14`, R8 最適化・リソース圧縮済み、約 1.6 MB)
+- **GitHub Releases (`v14.1`):** [`https://github.com/cchikachika/Grab/releases/latest`](https://github.com/cchikachika/Grab/releases/latest)
+- **リポジトリ同梱版 APK:** [`releases/Grab-v14.1-release.apk`](releases/Grab-v14.1-release.apk)
+  - バージョン: `v14.1` (`versionCode = 15`, 48 kHz ネイティブ音響エンジン、R8 最適化・リソース圧縮済み、約 1.6 MB)
   - 対応 OS: Android 7.0 以上 (`minSdk 24` – `targetSdk 37`)
   - 署名: APK Signature Scheme v2 検証済み
-  - SHA-256: [`releases/Grab-v14.0-release.apk.sha256`](releases/Grab-v14.0-release.apk.sha256)
+  - SHA-256 (`27f6be4faf2534940e026ef3e077a956a6ddcd63fcbe7d6f460f17f93bf62ca1`): [`releases/Grab-v14.1-release.apk.sha256`](releases/Grab-v14.1-release.apk.sha256)
 
 ---
 

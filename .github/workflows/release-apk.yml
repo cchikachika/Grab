@@ -10,9 +10,9 @@ on:
   workflow_dispatch:
     inputs:
       tag_name:
-        description: "Release tag to publish (for example: v14.0)"
+        description: "Release tag to publish (for example: v14.1)"
         required: true
-        default: "v14.0"
+        default: "v14.1"
 
 permissions:
   contents: write
@@ -26,7 +26,7 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v6
 
-      - name: Check pre-compiled Release APK
+      - name: Resolve Release Tag and Check Pre-Compiled APK / Shards
         id: check_apk
         run: |
           if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then
@@ -35,24 +35,41 @@ jobs:
             SAFE_TAG="${GITHUB_REF_NAME}"
           else
             VER_NAME="$(sed -n 's/.*versionName = "\([^"]*\)".*/\1/p' app/build.gradle.kts | head -n 1)"
-            SAFE_TAG="v${VER_NAME:-14.0}"
+            SAFE_TAG="v${VER_NAME:-14.1}"
           fi
 
           APK_OUT="Grab-${SAFE_TAG}-release.apk"
           PREBUILT_APK="releases/${APK_OUT}"
-
-          if [ -f "${PREBUILT_APK}" ]; then
-            echo "prebuilt_exists=true" >> "${GITHUB_OUTPUT}"
-          else
-            echo "prebuilt_exists=false" >> "${GITHUB_OUTPUT}"
+          PREBUILT_SHA_FILE="releases/${APK_OUT}.sha256"
+          EXPECTED_SHA=""
+          if [ -f "${PREBUILT_SHA_FILE}" ]; then
+            EXPECTED_SHA="$(awk '{print $1}' "${PREBUILT_SHA_FILE}" | head -n 1)"
           fi
 
+          READY_MODE="build"
+          if [ -f "${PREBUILT_APK}" ]; then
+            ACTUAL_SHA="$(sha256sum "${PREBUILT_APK}" | awk '{print $1}')"
+            if [ -z "${EXPECTED_SHA}" ] || [ "${ACTUAL_SHA}" = "${EXPECTED_SHA}" ]; then
+              READY_MODE="prebuilt"
+            fi
+          fi
+
+          if [ "${READY_MODE}" != "prebuilt" ] && ls releases/apk-shards/part-*.b64 >/dev/null 2>&1; then
+            cat releases/apk-shards/part-*.b64 | base64 --decode > "/tmp/${APK_OUT}"
+            SHARD_SHA="$(sha256sum "/tmp/${APK_OUT}" | awk '{print $1}')"
+            if [ -z "${EXPECTED_SHA}" ] || [ "${SHARD_SHA}" = "${EXPECTED_SHA}" ]; then
+              READY_MODE="shards"
+            fi
+          fi
+
+          echo "ready_mode=${READY_MODE}" >> "${GITHUB_OUTPUT}"
           echo "release_tag=${SAFE_TAG}" >> "${GITHUB_OUTPUT}"
           echo "apk_file=${APK_OUT}" >> "${GITHUB_OUTPUT}"
           echo "prebuilt_path=${PREBUILT_APK}" >> "${GITHUB_OUTPUT}"
+          echo "expected_sha=${EXPECTED_SHA}" >> "${GITHUB_OUTPUT}"
 
       - name: Set up JDK 17 for fallback source build
-        if: steps.check_apk.outputs.prebuilt_exists != 'true'
+        if: steps.check_apk.outputs.ready_mode == 'build'
         uses: actions/setup-java@v5
         with:
           distribution: temurin
@@ -62,18 +79,23 @@ jobs:
       - name: Prepare and Verify Signed APK Asset
         id: prepare_apk
         env:
+          READY_MODE: ${{ steps.check_apk.outputs.ready_mode }}
           SAFE_TAG: ${{ steps.check_apk.outputs.release_tag }}
           APK_OUT: ${{ steps.check_apk.outputs.apk_file }}
           PREBUILT_APK: ${{ steps.check_apk.outputs.prebuilt_path }}
+          EXPECTED_SHA: ${{ steps.check_apk.outputs.expected_sha }}
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           SECRET_STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
           SECRET_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
-          if [ -f "${PREBUILT_APK}" ]; then
-            echo "Using pre-compiled release APK from ${PREBUILT_APK}"
+          if [ "${READY_MODE}" = "prebuilt" ]; then
+            echo "Using verified pre-compiled release APK from ${PREBUILT_APK}"
             cp "${PREBUILT_APK}" "${APK_OUT}"
+          elif [ "${READY_MODE}" = "shards" ]; then
+            echo "Reconstructing verified release APK from base64 shards..."
+            cat releases/apk-shards/part-*.b64 | base64 --decode > "${APK_OUT}"
           else
-            echo "Pre-compiled ${PREBUILT_APK} not found; building fresh Release APK..."
+            echo "Building fresh Release APK from source..."
             KEYSTORE_FILE="${RUNNER_TEMP}/release-upload.jks"
             if [ -n "${ANDROID_KEYSTORE_BASE64}" ] && [ -n "${SECRET_STORE_PASSWORD}" ] && [ -n "${SECRET_KEY_PASSWORD}" ]; then
               echo "${ANDROID_KEYSTORE_BASE64}" | base64 --decode > "${KEYSTORE_FILE}"
@@ -100,6 +122,14 @@ jobs:
             cp app/build/outputs/apk/release/app-release.apk "${APK_OUT}"
           fi
 
+          if [ -n "${EXPECTED_SHA}" ] && [ "${READY_MODE}" != "build" ]; then
+            ACTUAL_SHA="$(sha256sum "${APK_OUT}" | awk '{print $1}')"
+            if [ "${ACTUAL_SHA}" != "${EXPECTED_SHA}" ]; then
+              echo "Checksum mismatch: expected ${EXPECTED_SHA}, got ${ACTUAL_SHA}"
+              exit 1
+            fi
+          fi
+
           SDK_DIR="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
           APKSIGNER_BIN=""
           if [ -d "${SDK_DIR}/build-tools" ]; then
@@ -109,7 +139,7 @@ jobs:
           if [ -n "${APKSIGNER_BIN}" ] && [ -x "${APKSIGNER_BIN}" ]; then
             "${APKSIGNER_BIN}" verify --verbose "${APK_OUT}"
           else
-            echo "apksigner not present in ${SDK_DIR}; verifying non-empty ZIP/APK header..."
+            echo "apksigner not present in ${SDK_DIR}; verifying non-empty APK binary..."
             test -s "${APK_OUT}"
           fi
 
@@ -118,13 +148,13 @@ jobs:
 
           NOTES_FILE="releases/RELEASE_NOTES_${SAFE_TAG}.md"
           if [ ! -f "${NOTES_FILE}" ]; then
-            NOTES_FILE="releases/RELEASE_NOTES_v14.0.md"
+            NOTES_FILE="$(ls releases/RELEASE_NOTES_*.md 2>/dev/null | sort -V | tail -n 1 || echo README.md)"
           fi
 
           echo "sha_file=${APK_OUT}.sha256" >> "${GITHUB_OUTPUT}"
           echo "notes_file=${NOTES_FILE}" >> "${GITHUB_OUTPUT}"
 
-      - name: Publish Release Page and APK to GitHub Releases
+      - name: Publish Release Page and 48 kHz APK to GitHub Releases
         env:
           GH_TOKEN: ${{ github.token }}
           SAFE_TAG: ${{ steps.check_apk.outputs.release_tag }}
@@ -132,9 +162,14 @@ jobs:
           SHA_OUT: ${{ steps.prepare_apk.outputs.sha_file }}
           NOTES_FILE: ${{ steps.prepare_apk.outputs.notes_file }}
         run: |
-          RELEASE_TITLE="Grab ${SAFE_TAG} - Compiled Android APK"
+          RELEASE_TITLE="Grab ${SAFE_TAG} - 48 kHz Native Audio Engine & Android APK"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
           if gh release view "${SAFE_TAG}" >/dev/null 2>&1; then
-            echo "Updating existing GitHub Release ${SAFE_TAG}..."
+            echo "Syncing tag ${SAFE_TAG} to ${GITHUB_SHA} and updating GitHub Release..."
+            git tag -fa "${SAFE_TAG}" -m "${RELEASE_TITLE}" "${GITHUB_SHA}"
+            git push origin "refs/tags/${SAFE_TAG}" --force
             gh release edit "${SAFE_TAG}" \
               --title "${RELEASE_TITLE}" \
               --notes-file "${NOTES_FILE}" \
