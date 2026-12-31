@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Die-Cut Sticker Ginger Tabby Cat Icon -->
+    <!-- Cream die-cut patch backing -->
+    <path
+        android:fillColor="#FAF3EA"
+        android:pathData="M 10.0 25.0 L 11.8 8.4 Q 12.2 6.2 14.2 7.5 L 24.4 15.0 Q 32.0 13.4 39.6 15.0 L 49.8 7.5 Q 51.8 6.2 52.2 8.4 L 54.0 25.0 C 58.2 31.8 57.6 43.4 49.4 49.6 C 44.4 53.4 38.4 54.8 32.0 54.8 C 25.6 54.8 19.6 53.4 14.6 49.6 C 6.4 43.4 5.8 31.8 10.0 25.0 Z"
+        android:strokeColor="#FAF3EA"
+        android:strokeLineJoin="round"
+        android:strokeWidth="5.0" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M 14.6 36.8 Q 9.2 35.8 4.8 36.4 M 15.0 39.8 Q 9.4 40.2 5.0 41.8 M 49.4 36.8 Q 54.8 35.8 59.2 36.4 M 49.0 39.8 Q 54.6 40.2 59.0 41.8"
+        android:strokeColor="#FAF3EA"
+        android:strokeLineCap="round"
+        android:strokeWidth="4.4" />
+    <!-- Warm ginger coat base -->
+    <path
+        android:fillColor="#EC9544"
+        android:pathData="M 10.0 25.0 L 11.8 8.4 Q 12.2 6.2 14.2 7.5 L 24.4 15.0 Q 32.0 13.4 39.6 15.0 L 49.8 7.5 Q 51.8 6.2 52.2 8.4 L 54.0 25.0 C 58.2 31.8 57.6 43.4 49.4 49.6 C 44.4 53.4 38.4 54.8 32.0 54.8 C 25.6 54.8 19.6 53.4 14.6 49.6 C 6.4 43.4 5.8 31.8 10.0 25.0 Z" />
+    <!-- Inner pink ears -->
+    <path
+        android:fillColor="#F4A59A"
+        android:pathData="M 13.0 22.8 L 14.3 11.2 L 22.2 17.2 Q 17.4 19.6 13.0 22.8 Z" />
+    <path
+        android:fillColor="#F4A59A"
+        android:pathData="M 51.0 22.8 L 49.7 11.2 L 41.8 17.2 Q 46.6 19.6 51.0 22.8 Z" />
+    <!-- Cream lower muzzle and chin -->
+    <path
+        android:fillColor="#FFF8EE"
+        android:pathData="M 13.2 38.4 C 17.0 34.4 23.4 34.8 27.6 35.8 C 29.8 33.8 34.2 33.8 36.4 35.8 C 40.6 34.8 47.0 34.4 50.8 38.4 C 50.4 47.8 42.6 54.4 32.0 54.4 C 21.4 54.4 13.6 47.8 13.2 38.4 Z" />
+    <!-- Classic tabby forehead M stripes & cheek stripes -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M 25.6 20.6 L 27.8 15.8 L 32.0 19.4 L 36.2 15.8 L 38.4 20.6"
+        android:strokeColor="#B85A19"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.1" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M 9.6 30.8 Q 13.0 30.2 15.4 31.4 M 9.2 34.0 Q 12.6 33.6 14.8 34.6 M 54.4 30.8 Q 51.0 30.2 48.6 31.4 M 54.8 34.0 Q 51.4 33.6 49.2 34.6"
+        android:strokeColor="#B85A19"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.8" />
+    <!-- Crisp outer ink contour -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M 10.0 25.0 L 11.8 8.4 Q 12.2 6.2 14.2 7.5 L 24.4 15.0 Q 32.0 13.4 39.6 15.0 L 49.8 7.5 Q 51.8 6.2 52.2 8.4 L 54.0 25.0 C 58.2 31.8 57.6 43.4 49.4 49.6 C 44.4 53.4 38.4 54.8 32.0 54.8 C 25.6 54.8 19.6 53.4 14.6 49.6 C 6.4 43.4 5.8 31.8 10.0 25.0 Z"
+        android:strokeColor="#241813"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.85" />
+    <!-- Rosy blush -->
+    <path
+        android:fillAlpha="0.82"
+        android:fillColor="#EE8B7C"
+        android:pathData="M 16.4 34.6 C 18.3 34.6 19.8 35.4 19.8 36.5 C 19.8 37.6 18.3 38.4 16.4 38.4 C 14.5 38.4 13.0 37.6 13.0 36.5 C 13.0 35.4 14.5 34.6 16.4 34.6 Z M 47.6 34.6 C 49.5 34.6 51.0 35.4 51.0 36.5 C 51.0 37.6 49.5 38.4 47.6 38.4 C 45.7 38.4 44.2 37.6 44.2 36.5 C 44.2 35.4 45.7 34.6 47.6 34.6 Z" />
+    <!-- Expressive glossy emerald-amber feline eyes -->
+    <path
+        android:fillColor="#1A120E"
+        android:pathData="M 16.0,28.8 a 4.6,4.6 0 1,0 9.2,0 a 4.6,4.6 0 1,0 -9.2,0 Z" />
+    <path
+        android:fillColor="#52B788"
+        android:pathData="M 17.3,29.0 a 3.3,3.3 0 1,0 6.6,0 a 3.3,3.3 0 1,0 -6.6,0 Z" />
+    <path
+        android:fillColor="#120C0A"
+        android:pathData="M 19.0,28.8 a 1.6,2.8 0 1,0 3.2,0 a 1.6,2.8 0 1,0 -3.2,0 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M 17.6,26.8 a 1.45,1.45 0 1,0 2.9,0 a 1.45,1.45 0 1,0 -2.9,0 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M 21.6,30.4 a 0.72,0.72 0 1,0 1.44,0 a 0.72,0.72 0 1,0 -1.44,0 Z" />
+    <path
+        android:fillColor="#1A120E"
+        android:pathData="M 38.8,28.8 a 4.6,4.6 0 1,0 9.2,0 a 4.6,4.6 0 1,0 -9.2,0 Z" />
+    <path
+        android:fillColor="#52B788"
+        android:pathData="M 40.1,29.0 a 3.3,3.3 0 1,0 6.6,0 a 3.3,3.3 0 1,0 -6.6,0 Z" />
+    <path
+        android:fillColor="#120C0A"
+        android:pathData="M 41.8,28.8 a 1.6,2.8 0 1,0 3.2,0 a 1.6,2.8 0 1,0 -3.2,0 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M 40.4,26.8 a 1.45,1.45 0 1,0 2.9,0 a 1.45,1.45 0 1,0 -2.9,0 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M 44.4,30.4 a 0.72,0.72 0 1,0 1.44,0 a 0.72,0.72 0 1,0 -1.44,0 Z" />
+    <!-- Whiskers -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M 14.6 36.8 Q 9.2 35.8 4.8 36.4 M 15.0 39.8 Q 9.4 40.2 5.0 41.8 M 15.8 42.8 Q 10.8 44.0 6.8 45.8 M 49.4 36.8 Q 54.8 35.8 59.2 36.4 M 49.0 39.8 Q 54.6 40.2 59.0 41.8 M 48.2 42.8 Q 53.2 44.0 57.2 45.8"
+        android:strokeColor="#241813"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.75" />
+    <!-- Happy smiling cat mouth & pink nose -->
+    <path
+        android:fillColor="#F08A7E"
+        android:pathData="M 28.4 41.2 Q 32.0 46.2 35.6 41.2 Z" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M 23.6 39.8 C 25.2 43.6 30.2 43.2 32.0 38.6 C 33.8 43.2 38.8 43.6 40.4 39.8"
+        android:strokeColor="#241813"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.1" />
+    <path
+        android:fillColor="#EE8277"
+        android:pathData="M 28.6 34.8 Q 32.0 33.8 35.4 34.8 Q 34.5 38.0 32.0 38.6 Q 29.5 38.0 28.6 34.8 Z"
+        android:strokeColor="#241813"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.5" />
+</vector>

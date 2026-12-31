@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Maps 64x64 otter face SVG centered at (32, 32) onto 108x108 adaptive canvas centered at (54, 54) -->
+    <group
+        android:scaleX="1.18"
+        android:scaleY="1.18"
+        android:translateX="16.24"
+        android:translateY="16.24">
+        <!-- Corner otter ear accents positioned cleanly within adaptive launcher mask -->
+        <path
+            android:fillAlpha="0.85"
+            android:fillColor="#5A4031"
+            android:pathData="M 10.2 19.2 C 10.2 13.9 13.9 10.2 19.2 10.2 C 18.5 15.5 15.5 18.5 10.2 19.2 Z M 53.8 19.2 C 53.8 13.9 50.1 10.2 44.8 10.2 C 45.5 15.5 48.5 18.5 53.8 19.2 Z" />
+        <!-- Full-bleed wavy white lower cheek & muzzle fur -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M -16 31.4 L 4 31.4 C 9.4 28.4 14.8 28.8 19.6 31.0 C 24.0 32.6 26.2 27.6 32 27.6 C 37.8 27.6 40.0 32.6 44.4 31.0 C 49.2 28.8 54.6 28.4 60 31.4 L 80 31.4 L 80 84 L -16 84 Z" />
+        <!-- White eyebrows -->
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M 18.8 17.6 Q 21.4 16.0 24.0 17.4 M 40.0 17.4 Q 42.6 16.0 45.2 17.6"
+            android:strokeColor="#FFFFFF"
+            android:strokeLineCap="round"
+            android:strokeWidth="2.9" />
+        <!-- Blush cheeks -->
+        <path
+            android:fillAlpha="0.86"
+            android:fillColor="#EE8B7C"
+            android:pathData="M 15.2 32.4 C 17.2 32.4 18.8 33.3 18.8 34.4 C 18.8 35.5 17.2 36.4 15.2 36.4 C 13.2 36.4 11.6 35.5 11.6 34.4 C 11.6 33.3 13.2 32.4 15.2 32.4 Z M 48.8 32.4 C 50.8 32.4 52.4 33.3 52.4 34.4 C 52.4 35.5 50.8 36.4 48.8 36.4 C 46.8 36.4 45.2 35.5 45.2 34.4 C 45.2 33.3 46.8 32.4 48.8 32.4 Z" />
+        <!-- Left eye & catchlights -->
+        <path
+            android:fillColor="#120C0A"
+            android:pathData="M 14.9,26.8 a 4.7,4.7 0 1,0 9.4,0 a 4.7,4.7 0 1,0 -9.4,0 Z" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M 16.35,25.1 a 1.65,1.65 0 1,0 3.3,0 a 1.65,1.65 0 1,0 -3.3,0 Z" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M 20.35,28.5 a 0.85,0.85 0 1,0 1.7,0 a 0.85,0.85 0 1,0 -1.7,0 Z" />
+        <!-- Right eye & catchlights -->
+        <path
+            android:fillColor="#120C0A"
+            android:pathData="M 39.7,26.8 a 4.7,4.7 0 1,0 9.4,0 a 4.7,4.7 0 1,0 -9.4,0 Z" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M 41.15,25.1 a 1.65,1.65 0 1,0 3.3,0 a 1.65,1.65 0 1,0 -3.3,0 Z" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M 45.15,28.5 a 0.85,0.85 0 1,0 1.7,0 a 0.85,0.85 0 1,0 -1.7,0 Z" />
+        <!-- Whiskers -->
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M 14.0 36.8 Q 9.8 36.0 5.8 36.6 M 14.6 39.8 Q 10.0 40.0 5.8 41.4 M 15.6 42.8 Q 11.2 44.0 7.0 46.0 M 50.0 36.8 Q 54.2 36.0 58.2 36.6 M 49.4 39.8 Q 54.0 40.0 58.2 41.4 M 48.4 42.8 Q 52.8 44.0 57.0 46.0"
+            android:strokeAlpha="0.96"
+            android:strokeColor="#241813"
+            android:strokeLineCap="round"
+            android:strokeWidth="1.85" />
+        <!-- Tongue -->
+        <path
+            android:fillAlpha="0.92"
+            android:fillColor="#EE8B7C"
+            android:pathData="M 27.2 41.6 Q 32 47.8 36.8 41.6 Z" />
+        <!-- Mouth -->
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M 21.0 38.6 C 22.8 44.0 29.4 44.0 32 37.8 C 34.6 44.0 41.2 44.0 43.0 38.6"
+            android:strokeColor="#241813"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeWidth="2.4" />
+        <!-- Nose -->
+        <path
+            android:fillColor="#241813"
+            android:pathData="M 32 37.8 C 27.6 37.8 25.8 35.4 26.5 33.0 C 27.2 30.8 36.8 30.8 37.5 33.0 C 38.2 35.4 36.4 37.8 32 37.8 Z" />
+    </group>
+</vector>

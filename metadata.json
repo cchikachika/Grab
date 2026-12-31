@@ -1,0 +1,6 @@
+{
+  "name": "Grab",
+  "description": "Private offline voice training studio with real-time Hz pitch and resonance tracking, live F1/F2 vowel map, reference pitch drone, and voice clip acoustic analysis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

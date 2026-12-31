@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Die-Cut Sticker Fluffy Cream Kitten Icon - Big Oversized Ears & Cute Tongue Blep -->
+    <!-- Cream die-cut patch backing -->
+    <path
+        android:fillColor="#FAF3EA"
+        android:pathData="M 10.6 25.8 L 10.4 7.6 Q 10.6 5.4 12.8 6.8 L 24.8 15.8 C 28.4 14.4 30.4 12.2 32.0 11.4 C 33.6 12.2 35.6 14.4 39.2 15.8 L 51.2 6.8 Q 53.4 5.4 53.6 7.6 L 53.4 25.8 C 57.6 32.4 56.8 43.4 49.0 49.4 C 44.2 53.0 38.2 54.4 32.0 54.4 C 25.8 54.4 19.8 53.0 15.0 49.4 C 7.2 43.4 6.4 32.4 10.6 25.8 Z"
+        android:strokeColor="#FAF3EA"
+        android:strokeLineJoin="round"
+        android:strokeWidth="5.0" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M 15.4 37.6 Q 10.2 36.8 5.8 37.4 M 15.8 40.4 Q 10.4 40.8 6.0 42.2 M 48.6 37.6 Q 53.8 36.8 58.2 37.4 M 48.2 40.4 Q 53.6 40.8 58.0 42.2"
+        android:strokeColor="#FAF3EA"
+        android:strokeLineCap="round"
+        android:strokeWidth="4.4" />
+    <!-- Soft peach-cream kitten fluff -->
+    <path
+        android:fillColor="#FAD7B0"
+        android:pathData="M 10.6 25.8 L 10.4 7.6 Q 10.6 5.4 12.8 6.8 L 24.8 15.8 C 28.4 14.4 30.4 12.2 32.0 11.4 C 33.6 12.2 35.6 14.4 39.2 15.8 L 51.2 6.8 Q 53.4 5.4 53.6 7.6 L 53.4 25.8 C 57.6 32.4 56.8 43.4 49.0 49.4 C 44.2 53.0 38.2 54.4 32.0 54.4 C 25.8 54.4 19.8 53.0 15.0 49.4 C 7.2 43.4 6.4 32.4 10.6 25.8 Z" />
+    <!-- Large rosy kitten inner ears -->
+    <path
+        android:fillColor="#F7A69E"
+        android:pathData="M 13.4 23.8 L 13.2 10.4 L 22.8 17.8 Q 17.8 20.4 13.4 23.8 Z" />
+    <path
+        android:fillColor="#F7A69E"
+        android:pathData="M 50.6 23.8 L 50.8 10.4 L 41.2 17.8 Q 46.2 20.4 50.6 23.8 Z" />
+    <!-- Milky-white kitten cheeks & muzzle -->
+    <path
+        android:fillColor="#FFFDF9"
+        android:pathData="M 13.6 38.8 C 17.6 35.0 23.6 35.2 27.8 36.2 C 30.0 34.4 34.0 34.4 36.2 36.2 C 40.4 35.2 46.4 35.0 50.4 38.8 C 49.8 47.6 42.2 54.0 32.0 54.0 C 21.8 54.0 14.2 47.6 13.6 38.8 Z" />
+    <!-- Crisp outer ink contour -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M 10.6 25.8 L 10.4 7.6 Q 10.6 5.4 12.8 6.8 L 24.8 15.8 C 28.4 14.4 30.4 12.2 32.0 11.4 C 33.6 12.2 35.6 14.4 39.2 15.8 L 51.2 6.8 Q 53.4 5.4 53.6 7.6 L 53.4 25.8 C 57.6 32.4 56.8 43.4 49.0 49.4 C 44.2 53.0 38.2 54.4 32.0 54.4 C 25.8 54.4 19.8 53.0 15.0 49.4 C 7.2 43.4 6.4 32.4 10.6 25.8 Z"
+        android:strokeColor="#241813"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.85" />
+    <!-- Extra-rosy baby kitten blush -->
+    <path
+        android:fillAlpha="0.88"
+        android:fillColor="#F28F85"
+        android:pathData="M 16.6 35.8 C 18.6 35.8 20.2 36.6 20.2 37.8 C 20.2 39.0 18.6 39.8 16.6 39.8 C 14.6 39.8 13.0 39.0 13.0 37.8 C 13.0 36.6 14.6 35.8 16.6 35.8 Z M 47.4 35.8 C 49.4 35.8 51.0 36.6 51.0 37.8 C 51.0 39.0 49.4 39.8 47.4 39.8 C 45.4 39.8 43.8 39.0 43.8 37.8 C 43.8 36.6 45.4 35.8 47.4 35.8 Z" />
+    <!-- Big sparkling baby-blue kitten eyes -->
+    <path
+        android:fillColor="#120C0A"
+        android:pathData="M 15.6,29.8 a 5.1,5.1 0 1,0 10.2,0 a 5.1,5.1 0 1,0 -10.2,0 Z" />
+    <path
+        android:fillColor="#5AA9E6"
+        android:pathData="M 17.0,30.0 a 3.7,3.7 0 1,0 7.4,0 a 3.7,3.7 0 1,0 -7.4,0 Z" />
+    <path
+        android:fillColor="#120C0A"
+        android:pathData="M 18.3,29.8 a 2.4,2.6 0 1,0 4.8,0 a 2.4,2.6 0 1,0 -4.8,0 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M 17.2,27.6 a 1.7,1.7 0 1,0 3.4,0 a 1.7,1.7 0 1,0 -3.4,0 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M 21.6,31.4 a 0.9,0.9 0 1,0 1.8,0 a 0.9,0.9 0 1,0 -1.8,0 Z" />
+    <path
+        android:fillColor="#120C0A"
+        android:pathData="M 38.2,29.8 a 5.1,5.1 0 1,0 10.2,0 a 5.1,5.1 0 1,0 -10.2,0 Z" />
+    <path
+        android:fillColor="#5AA9E6"
+        android:pathData="M 39.6,30.0 a 3.7,3.7 0 1,0 7.4,0 a 3.7,3.7 0 1,0 -7.4,0 Z" />
+    <path
+        android:fillColor="#120C0A"
+        android:pathData="M 40.9,29.8 a 2.4,2.6 0 1,0 4.8,0 a 2.4,2.6 0 1,0 -4.8,0 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M 39.8,27.6 a 1.7,1.7 0 1,0 3.4,0 a 1.7,1.7 0 1,0 -3.4,0 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M 44.2,31.4 a 0.9,0.9 0 1,0 1.8,0 a 0.9,0.9 0 1,0 -1.8,0 Z" />
+    <!-- Short baby kitten whiskers -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M 15.4 37.6 Q 10.2 36.8 5.8 37.4 M 15.8 40.4 Q 10.4 40.8 6.0 42.2 M 48.6 37.6 Q 53.8 36.8 58.2 37.4 M 48.2 40.4 Q 53.6 40.8 58.0 42.2"
+        android:strokeColor="#241813"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.7" />
+    <!-- Tiny pink tongue blep + omega kitten mouth & button nose -->
+    <path
+        android:fillColor="#F48B82"
+        android:pathData="M 29.8 41.2 C 29.8 45.2 34.2 45.2 34.2 41.2 Z"
+        android:strokeColor="#241813"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.35" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M 25.0 40.4 C 26.4 43.2 30.4 42.8 32.0 39.2 C 33.6 42.8 37.6 43.2 39.0 40.4"
+        android:strokeColor="#241813"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.95" />
+    <path
+        android:fillColor="#F2847B"
+        android:pathData="M 29.2 35.8 Q 32.0 35.0 34.8 35.8 Q 34.0 38.6 32.0 39.2 Q 30.0 38.6 29.2 35.8 Z"
+        android:strokeColor="#241813"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.4" />
+</vector>

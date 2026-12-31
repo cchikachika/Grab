@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Grab</string>
+
+    <!-- Navigation -->
+    <string name="nav_live">即時</string>
+    <string name="nav_resonance">共鳴</string>
+    <string name="nav_drone">參考音</string>
+    <string name="nav_otter">水獺</string>
+    <string name="nav_cat">貓咪</string>
+    <string name="nav_clips">片段</string>
+
+    <!-- Permissions & Privacy -->
+    <string name="mic_permission_title">需要咪高峰權限</string>
+    <string name="mic_permission_body">Grab 會於你的裝置本機即時分析音高與共鳴。所有語音資料絕不上載、追蹤或分享。</string>
+    <string name="mic_permission_grant">允許使用咪高峰</string>
+    <string name="mic_permission_denied">咪高峰權限已被拒絕。請到系統應用程式設定中開啟權限，以使用即時語音監測。</string>
+    <string name="privacy_badge">100% 本機運算 · 無追蹤 · 無廣告</string>
+
+    <!-- Top bar & accessibility descriptions -->
+    <string name="cd_goal_presets">目標預設</string>
+    <string name="cd_calibration_settings">校準與私隱</string>
+    <string name="cd_back">返回</string>
+    <string name="cd_toggle_monitor">切換即時語音監測</string>
+    <string name="cd_toggle_record">開始或停止錄製語音片段</string>
+    <string name="cd_toggle_drone">切換參考持續音</string>
+    <string name="cd_play_pause_clip">播放或暫停片段</string>
+    <string name="cd_delete_clip">刪除語音片段</string>
+    <string name="cd_edit_clip">編輯片段詳情</string>
+    <string name="cd_add_preset">新增自訂預設</string>
+    <string name="cd_resonance_ring">共鳴目標環指示</string>
+    <string name="cd_weight_ring">聲帶重量目標環指示</string>
+    <string name="cd_clip_resonance_ring">片段共鳴目標環</string>
+    <string name="cd_clip_weight_ring">片段聲帶重量目標環</string>
+    <string name="cd_target_resonance_range">目標共鳴範圍</string>
+    <string name="cd_customize_preset">自訂%1$s</string>
+    <string name="cd_delete_preset">刪除%1$s</string>
+    <string name="cd_rewind_5s">倒帶 5 秒</string>
+
+    <!-- Live Monitor -->
+    <string name="live_listening">監聽中</string>
+    <string name="live_paused">已暫停</string>
+    <string name="live_recording">錄音中</string>
+    <string name="live_rec_badge">錄音 %1$s</string>
+    <string name="live_start_monitor">繼續</string>
+    <string name="live_stop_monitor">暫停</string>
+    <string name="live_paused_resume">咪高峰已暫停 · 點擊繼續</string>
+    <string name="live_record_clip">錄音</string>
+    <string name="live_stop_save">停止</string>
+    <string name="live_hud_resonance">共鳴</string>
+    <string name="live_hud_vocal_weight">聲帶重量</string>
+    <string name="live_pitch_label">基頻音高</string>
+    <string name="live_resonance_label">共鳴明亮度</string>
+    <string name="live_weight_label">聲帶重量估算</string>
+    <string name="live_contour_title">音高與共鳴走勢</string>
+    <string name="live_in_target">達標範圍內</string>
+    <string name="live_above_target">高於目標</string>
+    <string name="live_below_target">低於目標</string>
+    <string name="live_waiting_voice">發聲或哼鳴以量度音高</string>
+    <string name="live_estimation_note">共鳴與聲帶重量均為即時聲學估算值，會受咪高峰距離及環境聲學影響。</string>
+    <string name="live_clip_saved">片段已儲存並完成分析</string>
+    <string name="live_view_spec">檢視分析</string>
+    <string name="chart_drone_label">參考音 %1$d Hz</string>
+
+    <!-- Resonance Tab -->
+    <string name="res_map_title">即時元音共鳴圖</string>
+    <string name="res_map_subtitle">即時追蹤估算 F1（口腔開合度）及 F2（口腔明亮度）</string>
+    <string name="res_listen">監聽</string>
+    <string name="res_axis_bright">明亮 / 靠前</string>
+    <string name="res_axis_dark">低沉 / 靠後</string>
+    <string name="res_axis_closed">閉口</string>
+    <string name="res_axis_open">開口</string>
+    <string name="res_legend_bright">實線：較明亮聲道（約 14.4 cm）</string>
+    <string name="res_legend_dark">虛線：較低沉聲道（約 17.3 cm）</string>
+    <string name="res_tile_f1">F1 開合度</string>
+    <string name="res_tile_f2">F2 明亮度</string>
+    <string name="res_tile_f3">F3 音色</string>
+    <string name="res_tile_vtl">估算聲道</string>
+    <string name="res_drills_title">共鳴塑形練習</string>
+    <string name="res_clear_trail">清除軌跡</string>
+    <string name="res_target_brightness_fmt">目標 %1$d-%2$d%%</string>
+    <string name="vowel_label_i">/i/ 衣</string>
+    <string name="vowel_label_u">/u/ 烏</string>
+    <string name="vowel_label_e">/e/ 誒</string>
+    <string name="vowel_label_ae">/ae/ had</string>
+    <string name="vowel_label_a">/a/ 呀</string>
+
+    <!-- Resonance Drills -->
+    <string name="drill_bright_slide_title">明亮 /u/ 滑向 /i/</string>
+    <string name="drill_bright_slide_cue">保持同一音高，由「烏」(/u/) 慢慢滑向「衣」(/i/)</string>
+    <string name="drill_bright_slide_tip">留意圓點向左移動：當口腔空間縮小、舌位向上前拱起時，共鳴會變得更明亮。</string>
+    <string name="drill_forward_e_title">靠前 /e/ 持續音</string>
+    <string name="drill_forward_e_cue">放鬆下顎並保持舌前位較高，持續發出 head 的 /e/ 音</string>
+    <string name="drill_forward_e_tip">嘗試將圓點保持在中央偏左位置，同時避免刻意推高音高或擠壓喉嚨。</string>
+    <string name="drill_open_bright_title">開口 /ae/ 至 /a/</string>
+    <string name="drill_open_bright_cue">交替讀出 had (/ae/) 與「呀」(/a/)，同時維持相若明亮度</string>
+    <string name="drill_open_bright_tip">開口元音會令圓點向下移動（F1 較高）；保持圓點稍微偏左可維持明亮清晰的音色。</string>
+    <string name="drill_dark_expand_title">低沉 /i/ 滑向 /u/</string>
+    <string name="drill_dark_expand_cue">由「衣」(/i/) 滑向「烏」(/u/)，同時放鬆並打開喉部空間</string>
+    <string name="drill_dark_expand_tip">適合男性化或較低沉的共鳴控制：觀察共振峰圓點向右移動至較低的 F2 區域。</string>
+
+    <!-- Drone Tab -->
+    <string name="drone_title">參考持續音</string>
+    <string name="drone_play">播放參考音</string>
+    <string name="drone_stop">停止參考音</string>
+    <string name="drone_snap_target">對齊目標中心</string>
+    <string name="drone_goal_hz">目標 %1$d Hz</string>
+    <string name="drone_timbre_label">參考音色</string>
+    <string name="drone_timbre_pure_sine">純淨正弦波</string>
+    <string name="drone_timbre_warm_hum">柔和哼鳴</string>
+    <string name="drone_timbre_soft_harmonics">輕柔泛音</string>
+    <string name="drone_volume_label">參考音音量</string>
+    <string name="drone_match_title">即時音準比對</string>
+    <string name="drone_match_hint">開啟咪高峰以檢查你的聲音與參考音的距離</string>
+    <string name="drone_match_start_mic">開啟咪高峰以比對 %1$d Hz 參考音</string>
+    <string name="drone_match_hum_prompt">哼鳴或發聲以比較音高</string>
+    <string name="drone_match_live_reading">%1$d Hz · %2$s</string>
+    <string name="drone_match_action">比對</string>
+    <string name="drone_meter_flat">-50 音分偏低</string>
+    <string name="drone_meter_in_tune">音準吻合</string>
+    <string name="drone_meter_sharp">+50 音分偏高</string>
+    <string name="pitch_match_locked">音準鎖定</string>
+    <string name="pitch_match_close">接近目標</string>
+    <string name="pitch_match_sharp">偏高</string>
+    <string name="pitch_match_flat">偏低</string>
+
+    <!-- Clips & Voice Spec -->
+    <string name="clips_title">語音片段</string>
+    <string name="clips_empty_title">尚未有語音片段</string>
+    <string name="clips_empty_body">在即時監測畫面或點擊上方的錄音按鈕錄製一段朗讀或練習句子，即可重播並檢視完整語音規格分析。</string>
+    <string name="clips_quick_record">快速錄音</string>
+    <string name="clips_record_card_title">錄製語音片段</string>
+    <string name="clips_record_card_subtitle">私密儲存於本機裝置，方便重播及查看完整聲學規格</string>
+    <string name="clips_recording_elapsed">錄音中 · %1$s</string>
+    <string name="clips_recording_subtitle">正在本機擷取音高、共鳴與共振峰</string>
+    <string name="clips_no_voice">沒有人聲</string>
+    <string name="clips_target_pct">%1$d%% 達標</string>
+    <string name="clip_default_title_format">%1$s 錄音 · %2$s</string>
+    <string name="spec_title">語音規格分析</string>
+    <string name="spec_not_found">找不到此錄音片段</string>
+    <string name="spec_back_to_clips">返回片段列表</string>
+    <string name="spec_replay_title">重播與音高走勢</string>
+    <string name="spec_replay">重播</string>
+    <string name="spec_compare_goal">對比其他目標預設</string>
+    <string name="spec_profile_title">多維度聲學概覽</string>
+    <string name="spec_profile_subtitle">加權指標：基頻音高 F0、共鳴/聲道長度及 H1-H2 聲帶重量</string>
+    <string name="spec_fit_score">%1$d%% 契合</string>
+    <string name="spec_factor_f0_zone">F0 音域：%1$s</string>
+    <string name="spec_factor_tract_size">聲道規模：%1$s</string>
+    <string name="spec_factor_glottal_weight">聲帶重量：%1$s</string>
+    <string name="spec_factor_intonation">語調起伏：%1$s</string>
+    <string name="spec_reference_norms">參考研究基準：Leung, Oates &amp; Chan (2018, 2021) JSLHR；Hillenbrand et al. (1995) JASA；Klatt &amp; Klatt (1990)。</string>
+    <string name="spec_metric_median_pitch">中位數音高 (F0)</string>
+    <string name="spec_metric_note_mean">音符 %1$s · 平均 %2$d Hz</string>
+    <string name="spec_metric_mean_only">平均 %1$d Hz</string>
+    <string name="spec_recorded_goal_fmt">錄製時目標：%1$s</string>
+    <string name="spec_no_voiced_audio">沒有偵測到濁音語聲</string>
+    <string name="spec_metric_in_target">目標區間佔比</string>
+    <string name="spec_metric_hz_target">目標 %1$d-%2$d Hz</string>
+    <string name="spec_metric_inflection">音高起伏</string>
+    <string name="spec_metric_semitones_sd">%1$.1f 半音 · 標準差 %2$.1f Hz</string>
+    <string name="spec_metric_resonance">共鳴（聲道長度 / Delta-F）</string>
+    <string name="spec_metric_formants">共振峰 (F1 / F2 / F3)</string>
+    <string name="spec_metric_formants_sub">平均聲道共振峰 (Hz)</string>
+    <string name="spec_metric_weight">聲帶重量 (H1-H2)</string>
+    <string name="spec_metric_voiced_pct">有聲比例 %1$d%%</string>
+    <string name="spec_practice_notes">練習備註</string>
+    <string name="spec_notes_placeholder">加入練習備註（例如：姿勢、飲水狀況、練習例句）</string>
+    <string name="spec_edit_dialog_title">編輯片段詳情</string>
+    <string name="spec_edit_clip_title">片段標題</string>
+    <string name="spec_edit_notes">備註</string>
+    <string name="spec_delete_confirm_title">刪除此語音片段？</string>
+    <string name="spec_delete_confirm_body">此操作會從這部裝置永久刪除錄音檔案及其聲學分析資料。</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_delete">刪除</string>
+    <string name="action_save">儲存</string>
+    <string name="action_done">完成</string>
+
+    <!-- Acoustic Research Descriptors & Coaching Notes -->
+    <string name="norm_f0_none">沒有偵測到音高</string>
+    <string name="norm_f0_masc">典型男聲 F0 範圍（85-145 Hz）</string>
+    <string name="norm_f0_upper_masc">男聲 F0 上緣區間</string>
+    <string name="norm_f0_andro">中性／跨性別交界區間（145-165 Hz）</string>
+    <string name="norm_f0_lower_fem">女聲 F0 偏低區間</string>
+    <string name="norm_f0_fem">典型女聲 F0 範圍（165-255 Hz）</string>
+    <string name="norm_f0_high">偏高／高音域 F0 範圍</string>
+
+    <string name="norm_vtl_insufficient">共振峰數據不足</string>
+    <string name="norm_vtl_dark">較大／較低沉聲道特徵（約 16.6-18.5 cm）</string>
+    <string name="norm_vtl_neutral">中性／平衡聲道特徵（約 15.3-16.6 cm）</string>
+    <string name="norm_vtl_bright">較短／較明亮聲道特徵（約 13.5-15.3 cm）</string>
+
+    <string name="norm_weight_light">輕盈／較柔和的聲門閉合（H1-H2 較高）</string>
+    <string name="norm_weight_balanced">平衡的自然聲門閉合</string>
+    <string name="norm_weight_heavy">飽滿／較厚重的聲帶內收（H1-H2 較低）</string>
+
+    <string name="norm_intonation_steady">平穩持續單音</string>
+    <string name="norm_intonation_narrow">語調較平緩（&lt; 3.5 半音）</string>
+    <string name="norm_intonation_moderate">自然對話語調起伏（3.5-7.5 半音）</string>
+    <string name="norm_intonation_expressive">豐富抑揚頓挫（&gt; 7.5 半音）</string>
+
+    <string name="coach_no_voice">請先錄製一小段說話內容，以獲取聲學要素建議。</string>
+    <string name="coach_all_aligned">音高與聲道共鳴均與此目標高度契合。建議繼續保持放鬆的氣息支撐及自然穩定的語調。</string>
+    <string name="coach_res_darker">音高已達標，但共鳴較目標偏暗。根據 Leung 等人 (2018) 研究，透過舌位前移提升 F2/F3，比單純拉高音高更能明顯改變共鳴聽感。</string>
+    <string name="coach_res_brighter">音高已達標，但共鳴較目標偏亮。放鬆喉部並稍微放大口腔空間，可降低 F2/F3 以呈現較厚實低沉的聲學特徵。</string>
+    <string name="coach_both_below">音高與共鳴目前均低於此目標。建議先在持續的 /i/ 與 /e/ 元音上提亮聲道共鳴，再配合較輕盈的聲帶重量柔和提升音高。</string>
+    <string name="coach_both_above">音高與共鳴目前均高於此目標。向下放鬆喉結並擴寬咽腔空間，有助同步降低共振峰與音高。</string>
+    <string name="coach_pitch_below">共鳴表現相當吻合；可配合參考持續音將中位數 F0 柔和提升至 %1$d Hz 附近，讓音高進入目標區間。</string>
+    <string name="coach_pitch_above">共鳴表現相當吻合；以較飽滿的聲帶閉合將中位數 F0 放鬆下移至 %1$d Hz 附近，即可進入目標區間。</string>
+    <string name="coach_weight_heavy">聲門閉合偏厚重（H1-H2 為 %1$.1f dB）。嘗試令起音更輕柔，讓較輕盈的聲帶重量配合明亮共鳴。</string>
+    <string name="coach_close_to_target">你的整體聲學特徵已非常接近目標。可跨片段比較 F1/F2 元音位置及 H1-H2 聲帶重量，進一步提升穩定度。</string>
+
+    <!-- Built-in Goal Presets -->
+    <string name="preset_feminizing_name">女性化聲線</string>
+    <string name="preset_feminizing_desc">參考 Leung 等人與 Hillenbrand 基準：165-255 Hz、較短估算聲道（約 13.8-15.2 cm）及較輕盈 H1-H2 聲帶重量。</string>
+    <string name="preset_androgynous_name">中性聲線</string>
+    <string name="preset_androgynous_desc">中性交界音域（145-165 Hz）、平衡聲道共鳴（約 15.3-16.5 cm）及適中聲帶重量。</string>
+    <string name="preset_masculinizing_name">男性化聲線</string>
+    <string name="preset_masculinizing_desc">較低基頻 F0（85-145 Hz）、較大低沉聲道（約 16.6-18.2 cm）及較飽滿聲門閉合（較低 H1-H2）。</string>
+    <string name="preset_default_custom_name">自訂目標</string>
+    <string name="preset_default_custom_desc">個人音高與共鳴目標範圍</string>
+
+    <!-- Presets & Calibration -->
+    <string name="presets_sheet_title">目標預設</string>
+    <string name="presets_custom_button">自訂</string>
+    <string name="presets_custom_create">新增自訂預設</string>
+    <string name="preset_editor_customize">自訂 %1$s</string>
+    <string name="preset_editor_name">預設名稱</string>
+    <string name="preset_editor_pitch_range">目標音高範圍</string>
+    <string name="preset_editor_brightness_range">目標共鳴明亮度</string>
+    <string name="preset_editor_note">簡短備註（選填）</string>
+    <string name="calibration_sheet_title">校準與私隱</string>
+    <string name="calibration_noise_gate">雜訊門檻</string>
+    <string name="calibration_noise_gate_live">%1$d dB（咪高峰：%2$d dB）</string>
+    <string name="calibration_noise_gate_hint">在嘈雜環境下可調高門檻；進行輕聲或氣聲練習時則可調低。</string>
+    <string name="calibration_smoothing">音高平滑度</string>
+    <string name="calibration_show_notes">顯示音樂音符名稱</string>
+    <string name="calibration_show_band">標示目標音高與共鳴區間</string>
+    <string name="calibration_show_resonance">顯示共鳴走勢疊加線</string>
+    <string name="privacy_audit_title">零遙測私隱審查</string>
+    <string name="privacy_audit_body">已宣告權限：僅限 RECORD_AUDIO。網絡存取權限：無。儲存空間權限：無。廣告 SDK：無。所有錄音及聲學運算均只保留於本機私密儲存空間內。</string>
+
+    <!-- Audio Errors -->
+    <string name="err_create_audio_file">無法建立本機錄音檔案。</string>
+    <string name="err_mic_unavailable">此裝置無法使用咪高峰硬件。</string>
+    <string name="err_mic_permission_required">需要咪高峰權限。</string>
+    <string name="err_mic_unavailable_wake">喚醒後暫時無法使用咪高峰，請點擊此處重試。</string>
+    <string name="err_mic_resume_failed">無法恢復咪高峰輸入，請點擊此處重試。</string>
+    <string name="err_audio_interrupted_resume">語音擷取已中斷，請點擊此處重試。</string>
+    <string name="err_mic_stalled">咪高峰暫停回應，請點擊此處重試。</string>
+    <string name="err_audio_interrupted">語音擷取已中斷，請點擊此處重試。</string>
+
+    <!-- Talk to an Otter Tab -->
+    <string name="otter_stage_subtitle">對着咪高峰說話，水獺聽完後會隨機合成叫聲回應</string>
+    <string name="otter_status_listening">正在聆聽你的聲音...</string>
+    <string name="otter_status_hearing_user">正在聽你說話...</string>
+    <string name="otter_status_thinking">歪頭思考中...</string>
+    <string name="otter_status_talking">水獺正在回應！</string>
+    <string name="otter_status_paused">自動聆聽已暫停</string>
+    <string name="otter_status_no_mic">輕觸水獺即可發聲，或授權咪高峰進行對話</string>
+    <string name="otter_tap_hint">輕觸水獺立即發聲</string>
+    <string name="otter_turns_badge">已回應 %1$d 次</string>
+    <string name="otter_voice_label">水獺聲線角色</string>
+    <string name="otter_voice_classic">經典</string>
+    <string name="otter_voice_brother">哥哥</string>
+    <string name="otter_voice_sister">妹妹</string>
+    <string name="otter_voice_cousin">表親</string>
+    <string name="otter_voice_scholar">博士表親</string>
+    <string name="otter_voice_crown_nephew">皇冠外甥</string>
+    <string name="otter_voice_bliss_nephew">開心姪仔</string>
+    <string name="otter_action_chatter_now">隨機發聲</string>
+    <string name="otter_action_auto_listen_on">自動聆聽開啟</string>
+    <string name="otter_action_auto_listen_off">自動聆聽關閉</string>
+    <string name="otter_action_allow_mic">開啟咪高峰對話</string>
+    <string name="otter_last_phrase_label">上一句水獺語句</string>
+    <string name="otter_last_phrase_empty">說句話或點擊「隨機發聲」，即可聽見隨機合成的多音節水獺叫聲</string>
+    <string name="otter_syllable_coo">咕嚕</string>
+    <string name="otter_syllable_chirp">啾鳴</string>
+    <string name="otter_syllable_trill">顫音</string>
+    <string name="otter_syllable_squeak">吱吱</string>
+    <string name="otter_syllable_whistle">口哨</string>
+    <string name="otter_params_title">發聲合成參數</string>
+    <string name="otter_param_pitch">音調高低</string>
+    <string name="otter_param_pct">%1$d%%</string>
+    <string name="otter_param_chattiness">話癆程度（音節數量）</string>
+    <string name="otter_param_excitement">興奮度與語調起伏</string>
+    <string name="otter_param_mirror_title">呼應我的語氣與句長</string>
+    <string name="otter_param_mirror_sub">長句會觸發更多音節，上揚疑問語氣亦會令水獺尾音上揚</string>
+    <string name="cd_otter_avatar">互動水獺角色，點擊發聲</string>
+
+    <!-- Talk to a Cat Companion -->
+    <string name="companion_species_cat">貓咪</string>
+    <string name="companion_species_otter">水獺</string>
+    <string name="cat_stage_subtitle">對着咪高峰說話，貓咪聽完後會以單音節「咕喵」叫聲回應</string>
+    <string name="cat_status_thinking">豎起耳朵中...</string>
+    <string name="cat_status_talking">貓咪正在回應！</string>
+    <string name="cat_status_no_mic">輕觸貓咪即可喵叫，或授權咪高峰進行對話</string>
+    <string name="cat_tap_hint">輕觸貓咪立即喵叫</string>
+    <string name="cat_voice_my_cat">愛貓</string>
+    <string name="cat_voice_tabby">橘貓</string>
+    <string name="cat_voice_tuxedo">賓士貓</string>
+    <string name="cat_voice_calico">三花貓</string>
+    <string name="cat_voice_kitten">小奶貓</string>
+    <string name="cat_nap_stage_subtitle">蜷縮熟睡中 — 試試呼喚她的名字，看她搖動尾巴回應你</string>
+    <string name="cat_nap_status_listening">熟睡中... 呼喚她的名字</string>
+    <string name="cat_nap_status_hearing">聽見你呼喚，尾巴微動中...</string>
+    <string name="cat_nap_status_tail_reply">正在搖尾回應你！</string>
+    <string name="cat_nap_status_no_mic">輕觸愛貓看她搖尾，或授權咪高峰呼喚她的名字</string>
+    <string name="cat_nap_tap_hint">呼喚名字或輕觸愛貓，看她搖尾回應</string>
+    <string name="cat_action_call_name">呼喚愛貓</string>
+    <string name="cat_nap_mode_tail_purr">搖尾 + 輕柔呼嚕</string>
+    <string name="cat_nap_mode_tail_only">只搖尾巴（熟睡）</string>
+    <string name="cat_action_meow_now">隨機喵叫</string>
+    <string name="cat_last_phrase_label">上一聲貓叫（單音節）</string>
+    <string name="cat_last_phrase_empty">說句話或點擊「隨機喵叫」，即可聽見單音節「咕喵」回應</string>
+    <string name="cat_syllable_meow">喵嗚</string>
+    <string name="cat_syllable_mrrow">咕喵</string>
+    <string name="cat_syllable_chirrup">呼嚕顫音</string>
+    <string name="cat_syllable_mew">咪咪</string>
+    <string name="cat_syllable_purr">呼嚕</string>
+    <string name="cat_syllable_chatter">咔咔</string>
+    <string name="cat_param_meow_length">咕喵拖音長度（單音節）</string>
+    <string name="cat_param_purriness">呼嚕與顫音濃度</string>
+    <string name="cat_param_mirror_sub">長句會拉長單音節「咕喵」尾音，上揚疑問語氣亦會令貓咪尾音上揚</string>
+    <string name="cd_cat_avatar">互動貓咪角色，點擊喵叫</string>
+</resources>
